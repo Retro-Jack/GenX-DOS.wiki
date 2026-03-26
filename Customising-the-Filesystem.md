@@ -24,21 +24,20 @@ Find the directory you want to add to and add a new entry to its `files` array:
 { name: 'GITHUB.COM', link: 'https://github.com/yourname' }
 ```
 
-**Example** — adding a GitHub link to `C:\LGR`:
+**Example** — adding a new emulator to `C:\EMULATORS\DOS`:
 
 ```js
 {
-    name: 'LGR',
-    directories: [],
-    files: [
-        { name: 'YOUTUBE.COM', link: 'https://www.youtube.com/@LGR' },
-        { name: 'GITHUB.COM',  link: 'https://github.com/yourname' },  // added
+    name: 'DOS',
+    directories: [
         ...
-    ]
+        { name: 'QUAKE', directories: [], files: [{ name: 'quake.exe', link: 'https://archive.org/details/quake106' }] },  // added
+    ],
+    files: [...]
 }
 ```
 
-The user can then type `github` or `github.com` at the prompt to open it.
+The user can then `cd\emulators\dos\quake` and type `quake` to launch it.
 
 ---
 
@@ -75,28 +74,30 @@ Add an entry to the `directories` array of the parent directory:
 }
 ```
 
-**Example** — adding `C:\MUSIC` alongside the existing `C:\LGR` and `C:\GAMES`:
+**Example** — adding a `C:\EMULATORS\ARCADE` platform directory:
 
 ```js
 var fs = [{
     name: 'c',
     directories: [
-        { name: 'LGR',   ... },
-        { name: 'GAMES', ... },
-        {                           // added
-            name: 'MUSIC',
-            directories: [],
-            files: [
-                { name: 'SPOTIFY.COM',  link: 'https://open.spotify.com/...' },
-                { name: 'BANDCAMP.COM', link: 'https://yourname.bandcamp.com' }
-            ]
-        }
+        { name: 'LGR',       ... },
+        { name: 'EMULATORS', directories: [
+            { name: 'DOS',    ... },
+            {                           // added
+                name: 'ARCADE',
+                directories: [],
+                files: [
+                    { name: 'mame.exe',    link: 'https://archive.org/details/...' },
+                    { name: 'pacman.exe',  link: 'https://archive.org/details/...' }
+                ]
+            }
+        ], files: [...] }
     ],
     ...
 }];
 ```
 
-The user can then type `cd\music` and `dir` to browse it.
+The user can then type `cd\emulators\arcade` and `dir` to browse it.
 
 ---
 
@@ -305,10 +306,10 @@ files: [
 ]
 ```
 
-To boot into a different directory, change `cd lgr` to the directory name you want:
+To boot into a different directory, change `cd emulators` to the path you want:
 
 ```js
-{ name: 'autoexec.bat', data: 'c:\ncd music\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'c:\ncd emulators\\dos\ncls\ndir/w/o\n' }
 ```
 
 ---
@@ -336,17 +337,31 @@ See the [[Font System]] page for the full 16-color palette reference.
 
 ## Full Example
 
-A complete custom directory added to the filesystem:
+A new platform added to the emulator library with its own subdirectories:
 
 ```js
 {
-    name: 'PORTFOLIO',
-    directories: [],
+    name: 'ARCADE',
+    directories: [
+        {
+            name: 'CAPCOM',
+            directories: [],
+            files: [
+                { name: 'sf2.exe',     link: 'https://archive.org/details/...' },
+                { name: 'ghosts.exe',  link: 'https://archive.org/details/...' }
+            ]
+        },
+        {
+            name: 'NAMCO',
+            directories: [],
+            files: [
+                { name: 'pacman.exe',  link: 'https://archive.org/details/...' },
+                { name: 'galaga.exe',  link: 'https://archive.org/details/...' }
+            ]
+        }
+    ],
     files: [
-        { name: 'WEBSITE.COM',  link: 'https://yoursite.com' },
-        { name: 'GITHUB.COM',   link: 'https://github.com/yourname' },
-        { name: 'LINKEDIN.COM', link: 'https://linkedin.com/in/yourname' },
-        { name: 'README.BAT',   data: 'echo off\nsetcol 0b\necho Welcome to my portfolio!\nsetcol 07\necho on' }
+        { name: 'sw.bat', data: 'cls\ncd\\EMULATORS\\ARCADE\ndir/w/o\n' }
     ]
 }
 ```
@@ -354,5 +369,5 @@ A complete custom directory added to the filesystem:
 Boot straight into it by updating `AUTOEXEC.BAT`:
 
 ```js
-{ name: 'autoexec.bat', data: 'c:\ncd portfolio\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'c:\ncd emulators\\arcade\ncls\ndir/w/o\n' }
 ```
