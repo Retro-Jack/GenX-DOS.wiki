@@ -199,6 +199,101 @@ Users can then type `action` from anywhere to jump straight in.
 
 ---
 
+## Executing Files in Nested Subdirectories
+
+Files can only be executed from the directory they live in — there is no `PATH` support. To run a file, the user must first `cd` into its directory.
+
+### Running a URL from a Nested Directory
+
+Given this filesystem:
+
+```js
+{
+    name: 'GAMES',
+    directories: [
+        {
+            name: 'ACTION',
+            directories: [
+                {
+                    name: 'FPS',
+                    directories: [],
+                    files: [
+                        { name: 'doom.exe', link: 'https://archive.org/details/The_Ultimate_Doom' }
+                    ]
+                }
+            ],
+            files: []
+        }
+    ],
+    files: []
+}
+```
+
+To open `doom.exe` the user navigates to it first:
+
+```
+cd\games\action\fps
+doom
+```
+
+Or using chained commands on one line:
+
+```
+cd\games\action\fps & doom
+```
+
+### Running a BAT from a Nested Directory
+
+Batch files work the same way — navigate to the directory, then type the filename.
+
+Given:
+
+```js
+{
+    name: 'GAMES',
+    directories: [
+        {
+            name: 'ACTION',
+            directories: [],
+            files: [
+                { name: 'fps.bat', data: 'cls\ncd\\GAMES\\ACTION\\FPS\ndir/w/o\n' }
+            ]
+        }
+    ],
+    files: []
+}
+```
+
+To run `fps.bat`:
+
+```
+cd\games\action
+fps
+```
+
+### Using a BAT to Launch a File from Anywhere
+
+Because `cd` works inside batch scripts, you can write a launcher `.BAT` that navigates and runs a file in one step. Place it anywhere convenient (e.g. the drive root or a top-level directory):
+
+```js
+// In C:\ root files:
+{ name: 'doom.bat', data: 'cd\\games\\action\\fps\ndoom\n' }
+```
+
+The user can then type `doom` from any directory and it will navigate and launch automatically.
+
+### Absolute vs Relative Paths in BAT Files
+
+| Syntax | Behaviour |
+|--------|-----------|
+| `cd\\games\\action` | Absolute — always goes to `C:\GAMES\ACTION` regardless of current location |
+| `cd action` | Relative — only works if `ACTION` is a child of the current directory |
+| `cd ..` | Relative — goes up one level |
+
+Always use absolute paths (starting with `\\`) in `.BAT` files to avoid broken navigation when the script is run from an unexpected location.
+
+---
+
 ## Changing the Boot Directory
 
 `AUTOEXEC.BAT` runs automatically on load. It's defined in the root `files` array:
