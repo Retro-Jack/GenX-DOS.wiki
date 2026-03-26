@@ -11,3 +11,4 @@ Welcome to the **LGR-DOS** wiki — a browser-based DOS prompt simulator for [La
 | [[Virtual Filesystem]] | The simulated C: drive and its contents |
 | [[Commands]] | All supported DOS commands |
 | [[Font System]] | How the bitmap font renderer works |
+| [[Customising the Filesystem]] | Adding directories, links, batch files, and boot settings |
