@@ -100,6 +100,105 @@ The user can then type `cd\music` and `dir` to browse it.
 
 ---
 
+## Adding Nested Subdirectories
+
+Directories can be nested to any depth. Each directory object has its own `directories` array — just keep nesting.
+
+**Structure:**
+
+```js
+{
+    name: 'PARENT',
+    directories: [
+        {
+            name: 'CHILD',
+            directories: [
+                {
+                    name: 'GRANDCHILD',
+                    directories: [],
+                    files: [
+                        { name: 'DEEP.COM', link: 'https://example.com' }
+                    ]
+                }
+            ],
+            files: [
+                { name: 'CHILD.COM', link: 'https://example.com' }
+            ]
+        }
+    ],
+    files: [
+        { name: 'PARENT.COM', link: 'https://example.com' }
+    ]
+}
+```
+
+The user navigates into nested directories exactly like real DOS:
+
+```
+cd\parent
+cd child
+cd grandchild
+```
+
+Or in one step using an absolute path:
+
+```
+cd\parent\child\grandchild
+```
+
+**Example** — a `C:\GAMES` tree with genre subdirectories:
+
+```js
+{
+    name: 'GAMES',
+    directories: [
+        {
+            name: 'ACTION',
+            directories: [
+                {
+                    name: 'FPS',
+                    directories: [],
+                    files: [
+                        { name: 'doom.exe',   link: 'https://archive.org/details/The_Ultimate_Doom' },
+                        { name: 'quake.exe',  link: 'https://archive.org/details/quake106.html' }
+                    ]
+                },
+                {
+                    name: 'PLATFORM',
+                    directories: [],
+                    files: [
+                        { name: 'keen4e.exe', link: 'https://archive.org/details/CommanderKeenGoodbyeGalaxy' }
+                    ]
+                }
+            ],
+            files: [
+                { name: 'sw.bat', data: 'cls\ncd\\GAMES\\ACTION\ndir/w/o\n' }
+            ]
+        },
+        {
+            name: 'STRATEGY',
+            directories: [],
+            files: [
+                { name: 'sc2000.exe', link: 'https://archive.org/details/msdos_SimCity_2000_-_CD_Collection_1994' }
+            ]
+        }
+    ],
+    files: [
+        { name: 'sw.bat', data: 'cls\ncd\\GAMES\ndir/w/o\n' }
+    ]
+}
+```
+
+**Tip:** Add a `.BAT` file at each level to make navigation easier:
+
+```js
+{ name: 'ACTION.BAT', data: 'cls\ncd\\GAMES\\ACTION\ndir/w/o\n' }
+```
+
+Users can then type `action` from anywhere to jump straight in.
+
+---
+
 ## Changing the Boot Directory
 
 `AUTOEXEC.BAT` runs automatically on load. It's defined in the root `files` array:
