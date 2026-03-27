@@ -27,7 +27,7 @@ C:\
     │   ├── TYRIAN\
     │   ├── SC2KCD\
     │   ├── WOLF3D\
-    │   └── SHAREWRE\           (150+ titles via ClassicDOSGames.com)
+    │   └── SHAREWRE\           (208 titles via ClassicDOSGames.com)
     │
     ├── CONSOLE\
     │   ├── ATARI\              2600 ✓, 5200 ✓, 7800 ✓, LYNX ✓, JAGUAR —

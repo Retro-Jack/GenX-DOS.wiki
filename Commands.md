@@ -1,6 +1,6 @@
 # Commands
 
-LGR-DOS supports a subset of DOS commands plus some easter eggs. Commands are case-insensitive. Multiple commands can be chained with ` & ` (e.g. `cd\games & dir/w/o`).
+LGR-DOS supports a subset of DOS commands plus some easter eggs. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\games && dir/w/o`).
 
 ## Navigation
 

@@ -240,7 +240,7 @@ doom
 Or using chained commands on one line:
 
 ```
-cd\games\action\fps & doom
+cd\games\action\fps && doom
 ```
 
 ### Running a BAT from a Nested Directory
