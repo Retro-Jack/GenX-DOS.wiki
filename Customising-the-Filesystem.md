@@ -30,8 +30,8 @@ Find the directory you want to add to and add a new entry to its `files` array:
 {
     name: 'DOS',
     directories: [
-        ...
-        { name: 'QUAKE', directories: [], files: [{ name: 'quake.exe', link: 'https://archive.org/details/quake106' }] },  // added
+        ...,
+        { name: 'QUAKE', directories: [], files: [{ name: 'quake.exe', link: 'https://archive.org/details/quake106' }] },
     ],
     files: [...]
 }
@@ -74,78 +74,87 @@ Add an entry to the `directories` array of the parent directory:
 }
 ```
 
-**Example** — adding a `C:\EMULATORS\ARCADE` platform directory:
+---
+
+## Adding a System with a Games Submenu
+
+Console systems use a two-level structure: a system directory containing a `GAMES\` subdirectory. This is the same pattern used by all the built-in console entries (2600, NES, INTV, etc.).
 
 ```js
-var fs = [{
-    name: 'c',
+{
+    name: 'SYSTEM',
     directories: [
-        { name: 'LGR',       ... },
-        { name: 'EMULATORS', directories: [
-            { name: 'DOS',    ... },
-            {                           // added
-                name: 'ARCADE',
-                directories: [],
-                files: [
-                    { name: 'mame.exe',    link: 'https://archive.org/details/...' },
-                    { name: 'pacman.exe',  link: 'https://archive.org/details/...' }
-                ]
-            }
-        ], files: [...] }
+        {
+            name: 'GAMES',
+            directories: [],
+            files: [
+                { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho º              SYSTEM  GAMES                  º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º                                             º\necho º   1.  GAME1     First Game Title            º\necho º   2.  GAME2     Second Game Title           º\necho º                                             º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º   0.  BACK      System Menu                 º\necho ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\n' },
+                { name: '0.bat', data: 'cd ..\nmenu\n' },
+                { name: '1.bat', data: 'game1\n' },
+                { name: '2.bat', data: 'game2\n' },
+                { name: 'game1.bat', link: 'https://example.com/game1' },
+                { name: 'game2.bat', link: 'https://example.com/game2' }
+            ]
+        }
     ],
-    ...
-}];
+    files: [
+        { name: 'launch.exe', link: 'https://example.com/emulator' },
+        { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho º                  SYSTEM                     º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º                                             º\necho º   1.  LAUNCH    Launch Emulator             º\necho º   2.  GAMES     Browse Game Titles          º\necho º                                             º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º   0.  BACK      Parent Menu                 º\necho ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\n' },
+        { name: '1.bat', data: 'launch\n' },
+        { name: '2.bat', data: 'cd games\nmenu\n' },
+        { name: '0.bat', data: 'cd ..\nmenu\n' }
+    ]
+}
 ```
 
-The user can then type `cd\emulators\arcade` and `dir` to browse it.
+The user navigates like this:
+
+```
+menu        → system menu (Launch / Browse Games / Back)
+2           → cd games && menu
+1           → runs game1.bat (opens link)
+0           → cd .. && menu (back to system menu)
+```
+
+---
+
+## Box-Drawing Menu Format
+
+Menus use the CP437 box-drawing character set. The content area inside the box is exactly **45 characters wide**.
+
+```
+ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»    ← top border
+º              CENTERED HEADER               º    ← 45 chars between º
+ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶    ← separator
+º                                             º    ← blank row
+º   1.  CMDNAME   Title padded to 28 chars   º    ← entry row
+º                                             º    ← blank row
+ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶    ← separator
+º   0.  BACK      Go Back                    º    ← back row
+ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼    ← bottom border
+```
+
+**Entry row layout** (45 chars total inside the `º` borders):
+
+| Segment | Width | Example |
+|---------|-------|---------|
+| Number prefix | 7 | `   1.  ` |
+| Command name (padded) | 10 | `DOOM19S   ` |
+| Title (padded) | 28 | `Doom v1.9                   ` |
+
+Single-digit: `   N.  ` (7 chars) · Double-digit: `  NN.  ` (7 chars)
+
+**Apostrophes** in titles must be escaped as `\'` inside JS single-quoted data strings:
+
+```js
+{ name: 'menu.bat', data: '...echo º   2.  KRAZYCH   K.C.\'s Krazy Chase!        º\n...' }
+```
 
 ---
 
 ## Adding Nested Subdirectories
 
-Directories can be nested to any depth. Each directory object has its own `directories` array — just keep nesting.
-
-**Structure:**
-
-```js
-{
-    name: 'PARENT',
-    directories: [
-        {
-            name: 'CHILD',
-            directories: [
-                {
-                    name: 'GRANDCHILD',
-                    directories: [],
-                    files: [
-                        { name: 'DEEP.COM', link: 'https://example.com' }
-                    ]
-                }
-            ],
-            files: [
-                { name: 'CHILD.COM', link: 'https://example.com' }
-            ]
-        }
-    ],
-    files: [
-        { name: 'PARENT.COM', link: 'https://example.com' }
-    ]
-}
-```
-
-The user navigates into nested directories exactly like real DOS:
-
-```
-cd\parent
-cd child
-cd grandchild
-```
-
-Or in one step using an absolute path:
-
-```
-cd\parent\child\grandchild
-```
+Directories can be nested to any depth. Each directory object has its own `directories` array.
 
 **Example** — a `C:\GAMES` tree with genre subdirectories:
 
@@ -163,24 +172,10 @@ cd\parent\child\grandchild
                         { name: 'doom.exe',   link: 'https://archive.org/details/The_Ultimate_Doom' },
                         { name: 'quake.exe',  link: 'https://archive.org/details/quake106.html' }
                     ]
-                },
-                {
-                    name: 'PLATFORM',
-                    directories: [],
-                    files: [
-                        { name: 'keen4e.exe', link: 'https://archive.org/details/CommanderKeenGoodbyeGalaxy' }
-                    ]
                 }
             ],
             files: [
                 { name: 'sw.bat', data: 'cls\ncd\\GAMES\\ACTION\ndir/w/o\n' }
-            ]
-        },
-        {
-            name: 'STRATEGY',
-            directories: [],
-            files: [
-                { name: 'sc2000.exe', link: 'https://archive.org/details/msdos_SimCity_2000_-_CD_Collection_1994' }
             ]
         }
     ],
@@ -190,108 +185,34 @@ cd\parent\child\grandchild
 }
 ```
 
-**Tip:** Add a `.BAT` file at each level to make navigation easier:
-
-```js
-{ name: 'ACTION.BAT', data: 'cls\ncd\\GAMES\\ACTION\ndir/w/o\n' }
-```
-
-Users can then type `action` from anywhere to jump straight in.
-
----
-
-## Executing Files in Nested Subdirectories
-
-Files can only be executed from the directory they live in — there is no `PATH` support. To run a file, the user must first `cd` into its directory.
-
-### Running a URL from a Nested Directory
-
-Given this filesystem:
-
-```js
-{
-    name: 'GAMES',
-    directories: [
-        {
-            name: 'ACTION',
-            directories: [
-                {
-                    name: 'FPS',
-                    directories: [],
-                    files: [
-                        { name: 'doom.exe', link: 'https://archive.org/details/The_Ultimate_Doom' }
-                    ]
-                }
-            ],
-            files: []
-        }
-    ],
-    files: []
-}
-```
-
-To open `doom.exe` the user navigates to it first:
+Navigate using absolute paths:
 
 ```
 cd\games\action\fps
 doom
 ```
 
-Or using chained commands on one line:
+**Tip:** Files can only be executed from the directory they live in — there is no `PATH` support.
 
-```
-cd\games\action\fps && doom
-```
+---
 
-### Running a BAT from a Nested Directory
+## Executing Files via Batch
 
-Batch files work the same way — navigate to the directory, then type the filename.
-
-Given:
+Because `cd` works inside batch scripts, a `.BAT` can navigate and run a file in one step:
 
 ```js
-{
-    name: 'GAMES',
-    directories: [
-        {
-            name: 'ACTION',
-            directories: [],
-            files: [
-                { name: 'fps.bat', data: 'cls\ncd\\GAMES\\ACTION\\FPS\ndir/w/o\n' }
-            ]
-        }
-    ],
-    files: []
-}
-```
-
-To run `fps.bat`:
-
-```
-cd\games\action
-fps
-```
-
-### Using a BAT to Launch a File from Anywhere
-
-Because `cd` works inside batch scripts, you can write a launcher `.BAT` that navigates and runs a file in one step. Place it anywhere convenient (e.g. the drive root or a top-level directory):
-
-```js
-// In C:\ root files:
 { name: 'doom.bat', data: 'cd\\games\\action\\fps\ndoom\n' }
 ```
 
-The user can then type `doom` from any directory and it will navigate and launch automatically.
-
-### Absolute vs Relative Paths in BAT Files
+Place it anywhere convenient and the user can type `doom` from any directory.
 
 | Syntax | Behaviour |
 |--------|-----------|
-| `cd\\games\\action` | Absolute — always goes to `C:\GAMES\ACTION` regardless of current location |
-| `cd action` | Relative — only works if `ACTION` is a child of the current directory |
-| `cd ..` | Relative — goes up one level |
+| `cd\\games\\action` | Absolute — always goes to `C:\GAMES\ACTION` |
+| `cd action` | Relative — only works if `ACTION` is a child of the current dir |
+| `cd ..` | Goes up one level |
 
-Always use absolute paths (starting with `\\`) in `.BAT` files to avoid broken navigation when the script is run from an unexpected location.
+Always use absolute paths (starting with `\\`) in `.BAT` files to avoid broken navigation.
 
 ---
 
@@ -306,7 +227,7 @@ files: [
 ]
 ```
 
-To boot into a different directory, change `cd emulators` to the path you want:
+To boot into a different directory:
 
 ```js
 { name: 'autoexec.bat', data: 'c:\ncd emulators\\dos\ncls\ndir/w/o\n' }
@@ -332,42 +253,3 @@ Use `setcol` in `AUTOEXEC.BAT` to set colors on boot. The argument is two hex di
 | `0f` | Black | White |
 
 See the [[Font System]] page for the full 16-color palette reference.
-
----
-
-## Full Example
-
-A new platform added to the emulator library with its own subdirectories:
-
-```js
-{
-    name: 'ARCADE',
-    directories: [
-        {
-            name: 'CAPCOM',
-            directories: [],
-            files: [
-                { name: 'sf2.exe',     link: 'https://archive.org/details/...' },
-                { name: 'ghosts.exe',  link: 'https://archive.org/details/...' }
-            ]
-        },
-        {
-            name: 'NAMCO',
-            directories: [],
-            files: [
-                { name: 'pacman.exe',  link: 'https://archive.org/details/...' },
-                { name: 'galaga.exe',  link: 'https://archive.org/details/...' }
-            ]
-        }
-    ],
-    files: [
-        { name: 'sw.bat', data: 'cls\ncd\\EMULATORS\\ARCADE\ndir/w/o\n' }
-    ]
-}
-```
-
-Boot straight into it by updating `AUTOEXEC.BAT`:
-
-```js
-{ name: 'autoexec.bat', data: 'c:\ncd emulators\\arcade\ncls\ndir/w/o\n' }
-```

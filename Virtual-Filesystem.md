@@ -31,13 +31,20 @@ C:\
     │
     ├── CONSOLE\
     │   ├── ATARI\              2600 ✓, 5200 ✓, 7800 ✓, LYNX ✓, JAGUAR —
+    │   │   ├── 2600\           menu → launch + GAMES\ (8 titles)
+    │   │   ├── 5200\           menu → launch + GAMES\ (7 titles)
+    │   │   └── 7800\           menu → launch + GAMES\ (5 titles)
     │   ├── NINTENDO\           NES ✓, SNES —, GB —, GBC —, VB —, N64 —
+    │   │   └── NES\            menu → launch + GAMES\ (8 titles)
     │   ├── SEGA\               SMS ✓, GENESIS ✓, 32X ✓, GG ✓, SCD —, SATURN —
     │   ├── NEC\                PCENGINE ✓, PCFX —
     │   ├── SNK\                NEOGEO —
     │   ├── MATTEL\             INTV ✓
+    │   │   └── INTV\           menu → launch + GAMES\ (6 titles)
     │   ├── COLECO\             CVISION ✓
+    │   │   └── CVISION\        menu → launch + GAMES\ (5 titles)
     │   ├── MAGNAVOX\           ODYSSEY2 ✓
+    │   │   └── ODYSSEY2\       menu → launch + GAMES\ (5 titles)
     │   ├── PHILIPS\            CDI —
     │   ├── 3DO\                3DO —
     │   └── BANDAI\             WSWAN ✓, WSWANC ✓
@@ -63,19 +70,49 @@ C:\
 `✓` = working in-browser emulator available
 `—` = no in-browser emulator; directory exists but nothing can be launched
 
-## Launcher Links
+## Console System Layout
 
-Each system with a `✓` above contains a `launch.exe` that opens its online emulator, plus individual game files (`.bat`) for quick access to specific titles.
+Each console system with a `✓` follows a two-level structure:
+
+```
+SYSTEM\
+├── launch.exe          opens the main emulator library page
+├── menu.bat            box-drawing menu: 1. Launch  2. Browse Games  0. Back
+├── 1.bat               runs launch.exe
+├── 2.bat               cd games && menu
+├── 0.bat               cd .. && menu
+└── GAMES\
+    ├── menu.bat        numbered box-drawing menu of all game titles
+    ├── 0.bat           cd .. && menu  (back to system menu)
+    ├── 1.bat           runs game 1
+    ├── 2.bat           runs game 2
+    ├── ...
+    ├── adventure.bat   link → online game page
+    ├── asteroids.bat   link → online game page
+    └── ...
+```
+
+Navigation example from the ATARI menu:
+
+```
+1           → cd 2600 / menu    (system menu)
+2           → cd games / menu   (game title list)
+1           → adventure         (launches Adventure)
+0           → cd .. / menu      (back to system menu)
+0           → cd .. / menu      (back to ATARI menu)
+```
+
+## Emulator Sources
 
 ### Console Systems
 
-| Emulator | Systems | Individual Games |
-|----------|---------|-----------------|
-| [Javatari](https://javatari.org/) | Atari 2600 | virtualatari.org (Adventure, Asteroids, Frogger, Pac-Man, Pitfall, Space Invaders…) |
-| [Free80sArcade — 5200](https://www.free80sarcade.com/all5200games.php) | Atari 5200 | Pitfall, Donkey Kong, Zaxxon, River Raid, Galaxian, Crystal Castles, Frogger II |
+| Emulator | System | Game Titles |
+|----------|--------|-------------|
+| [Javatari](https://javatari.org/) | Atari 2600 | Adventure, Asteroids, Defender, Donkey Kong, Frogger, Pac-Man, Pitfall!, Space Invaders |
+| [Free80sArcade — 5200](https://www.free80sarcade.com/all5200games.php) | Atari 5200 | Pitfall!, Donkey Kong, Zaxxon, River Raid, Galaxian, Crystal Castles, Frogger II |
 | [Free80sArcade — 7800](https://www.free80sarcade.com/all7800games.php) | Atari 7800 | Galaga, Joust, Space Invaders, Donkey Kong, Robotron 2084 |
 | [RetroGames.cc — NES](https://www.retrogames.cc/nes-games) | NES | Contra, Tetris, Mega Man, Excitebike, Pac-Man, Bomberman, 1942, Battle City |
-| [Vizzed — Intellivision](https://www.vizzed.com/play-intv/) | Intellivision | AD&D, BurgerTime, TRON Deadly Discs, Lock 'N' Chase, Astrosmash, Demon Attack |
+| [Vizzed — Intellivision](https://www.vizzed.com/play-intv/) | Intellivision | Advanced D&D, BurgerTime!, TRON: Deadly Discs, Lock N Chase, Astrosmash, Demon Attack |
 | [Free80sArcade — ColecoVision](https://www.free80sarcade.com/allcolecogames.php) | ColecoVision | Pac-Man, Donkey Kong, Frogger, Zaxxon, BurgerTime |
 | [Vizzed — Odyssey 2](https://www.vizzed.com/play-mo2/) | Odyssey 2 | K.C. Munchkin!, K.C.'s Krazy Chase!, Killer Bees, UFO!, Alien Invaders-Plus! |
 | [Archive.org — Lynx Library](https://archive.org/details/lynx-library) | Atari Lynx | — |
@@ -104,7 +141,7 @@ Each system with a `✓` above contains a `launch.exe` that opens its online emu
 
 ## Systems Without Launchers
 
-The following directories exist in the filesystem but have no in-browser emulator available. Their `launch.exe` is absent — the directory is browsable but nothing can be launched from it.
+These directories exist in the filesystem but have no working in-browser emulator. They are browsable but nothing can be launched.
 
 | Manufacturer | Systems |
 |--------------|---------|
@@ -128,6 +165,6 @@ The following directories exist in the filesystem but have no in-browser emulato
 
 | Property | Type | Description |
 |----------|------|-------------|
-| `name` | string | Filename (e.g. `launch.exe`, `sw.bat`) |
-| `link` | string | Online emulator URL — opens in a new tab |
-| `data` | string | Batch script commands (newline-separated) |
+| `name` | string | Filename (e.g. `launch.exe`, `menu.bat`, `1.bat`) |
+| `link` | string | Online emulator URL — opens in a new tab when executed |
+| `data` | string | Batch script commands (newline-separated `\n`) |
