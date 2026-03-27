@@ -60,18 +60,36 @@ C:\
         └── ORIC\               ORIC1 —, ATMOS —, ORIC16 —
 ```
 
-`✓` = working in-browser emulator collection available
-`—` = no Archive.org in-browser collection; directory exists but has no launcher
+`✓` = working in-browser emulator available
+`—` = no in-browser emulator; directory exists but nothing can be launched
 
 ## Launcher Links
 
-Each system with a `✓` above contains a `launch.exe` that opens its emulator collection:
+Each system with a `✓` above contains a `launch.exe` that opens its online emulator, plus individual game files (`.bat`) for quick access to specific titles.
+
+### Console Systems
+
+| Emulator | Systems | Individual Games |
+|----------|---------|-----------------|
+| [Javatari](https://javatari.org/) | Atari 2600 | virtualatari.org (Adventure, Asteroids, Frogger, Pac-Man, Pitfall, Space Invaders…) |
+| [Free80sArcade — 5200](https://www.free80sarcade.com/all5200games.php) | Atari 5200 | Pitfall, Donkey Kong, Zaxxon, River Raid, Galaxian, Crystal Castles, Frogger II |
+| [Free80sArcade — 7800](https://www.free80sarcade.com/all7800games.php) | Atari 7800 | Galaga, Joust, Space Invaders, Donkey Kong, Robotron 2084 |
+| [RetroGames.cc — NES](https://www.retrogames.cc/nes-games) | NES | Contra, Tetris, Mega Man, Excitebike, Pac-Man, Bomberman, 1942, Battle City |
+| [Vizzed — Intellivision](https://www.vizzed.com/play-intv/) | Intellivision | AD&D, BurgerTime, TRON Deadly Discs, Lock 'N' Chase, Astrosmash, Demon Attack |
+| [Free80sArcade — ColecoVision](https://www.free80sarcade.com/allcolecogames.php) | ColecoVision | Pac-Man, Donkey Kong, Frogger, Zaxxon, BurgerTime |
+| [Vizzed — Odyssey 2](https://www.vizzed.com/play-mo2/) | Odyssey 2 | K.C. Munchkin!, K.C.'s Krazy Chase!, Killer Bees, UFO!, Alien Invaders-Plus! |
+| [Archive.org — Lynx Library](https://archive.org/details/lynx-library) | Atari Lynx | — |
+| [Archive.org — TurboGrafx-16](https://archive.org/details/tg16_library) | TurboGrafx-16 | — |
+| [Archive.org — SMS Library](https://archive.org/details/sega_sms_library) | Sega Master System | — |
+| [Archive.org — Genesis Library](https://archive.org/details/sega_genesis_library) | Sega Genesis, 32X | — |
+| [Archive.org — Game Gear](https://archive.org/details/gamegear_library) | Game Gear | — |
+| [Archive.org — WonderSwan](https://archive.org/details/wonderswan-library) | WonderSwan, WonderSwan Color | — |
+
+### Home Computers
 
 | Source | Systems |
 |--------|---------|
-| [Archive.org Console Living Room](https://archive.org/details/consolelivingroom) | Atari 2600/5200/7800/Lynx, NES, SMS, Genesis, 32X, GG, TurboGrafx-16, Intellivision, ColecoVision, Odyssey², WonderSwan |
 | [Archive.org — C64 Library](https://archive.org/details/softwarelibrary_c64) | C64, Plus/4, C128 |
-| [Archive.org — VIC-20 Library](https://archive.org/details/softwarelibrary_vic20) | VIC-20 |
 | [Archive.org — Amiga Library](https://archive.org/details/softwarelibrary_amiga) | All Amiga models |
 | [Archive.org — Atari 8-bit Library](https://archive.org/details/softwarelibrary_atari_8bit) | 400, 800, XL/XE |
 | [Archive.org — Atari ST Library](https://archive.org/details/softwarelibrary_atari_st) | ST, STE, TT, Falcon |
@@ -86,7 +104,7 @@ Each system with a `✓` above contains a `launch.exe` that opens its emulator c
 
 ## Systems Without Launchers
 
-The following directories exist in the filesystem but have no in-browser emulation collection on Archive.org. Their `launch.exe` is absent — the directory is browsable but nothing can be launched from it.
+The following directories exist in the filesystem but have no in-browser emulator available. Their `launch.exe` is absent — the directory is browsable but nothing can be launched from it.
 
 | Manufacturer | Systems |
 |--------------|---------|
