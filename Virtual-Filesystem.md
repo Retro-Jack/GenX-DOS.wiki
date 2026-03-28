@@ -31,20 +31,20 @@ C:\
     │
     ├── CONSOLE\
     │   ├── ATARI\              2600 ✓, 5200 ✓, 7800 ✓, LYNX ✓, JAGUAR —
-    │   │   ├── 2600\           menu → launch + GAMES\ (8 titles)
-    │   │   ├── 5200\           menu → launch + GAMES\ (7 titles)
-    │   │   └── 7800\           menu → launch + GAMES\ (5 titles)
+    │   │   ├── 2600\           menu → launch + GAMES\ (18 titles)
+    │   │   ├── 5200\           menu → launch + GAMES\ (17 titles)
+    │   │   └── 7800\           menu → launch + GAMES\ (15 titles)
     │   ├── NINTENDO\           NES ✓, SNES —, GB —, GBC —, VB —, N64 —
-    │   │   └── NES\            menu → launch + GAMES\ (8 titles)
+    │   │   └── NES\            menu → launch + GAMES\ (18 titles)
     │   ├── SEGA\               SMS ✓, GENESIS ✓, 32X ✓, GG ✓, SCD —, SATURN —
     │   ├── NEC\                PCENGINE ✓, PCFX —
     │   ├── SNK\                NEOGEO —
     │   ├── MATTEL\             INTV ✓
-    │   │   └── INTV\           menu → launch + GAMES\ (6 titles)
+    │   │   └── INTV\           menu → launch + GAMES\ (16 titles)
     │   ├── COLECO\             CVISION ✓
-    │   │   └── CVISION\        menu → launch + GAMES\ (5 titles)
+    │   │   └── CVISION\        menu → launch + GAMES\ (15 titles)
     │   ├── MAGNAVOX\           ODYSSEY2 ✓
-    │   │   └── ODYSSEY2\       menu → launch + GAMES\ (5 titles)
+    │   │   └── ODYSSEY2\       menu → launch + GAMES\ (15 titles)
     │   ├── PHILIPS\            CDI —
     │   ├── 3DO\                3DO —
     │   └── BANDAI\             WSWAN ✓, WSWANC ✓
@@ -108,13 +108,13 @@ Navigation example from the ATARI menu:
 
 | Emulator | System | Game Titles |
 |----------|--------|-------------|
-| [Javatari](https://javatari.org/) | Atari 2600 | Adventure, Asteroids, Defender, Donkey Kong, Frogger, Pac-Man, Pitfall!, Space Invaders |
-| [Free80sArcade — 5200](https://www.free80sarcade.com/all5200games.php) | Atari 5200 | Pitfall!, Donkey Kong, Zaxxon, River Raid, Galaxian, Crystal Castles, Frogger II |
-| [Free80sArcade — 7800](https://www.free80sarcade.com/all7800games.php) | Atari 7800 | Galaga, Joust, Space Invaders, Donkey Kong, Robotron 2084 |
-| [RetroGames.cc — NES](https://www.retrogames.cc/nes-games) | NES | Contra, Tetris, Mega Man, Excitebike, Pac-Man, Bomberman, 1942, Battle City |
-| [Vizzed — Intellivision](https://www.vizzed.com/play-intv/) | Intellivision | Advanced D&D, BurgerTime!, TRON: Deadly Discs, Lock N Chase, Astrosmash, Demon Attack |
-| [Free80sArcade — ColecoVision](https://www.free80sarcade.com/allcolecogames.php) | ColecoVision | Pac-Man, Donkey Kong, Frogger, Zaxxon, BurgerTime |
-| [Vizzed — Odyssey 2](https://www.vizzed.com/play-mo2/) | Odyssey 2 | K.C. Munchkin!, K.C.'s Krazy Chase!, Killer Bees, UFO!, Alien Invaders-Plus! |
+| [Javatari](https://javatari.org/) | Atari 2600 | Adventure, Asteroids, Breakout, Berzerk, Centipede, Defender, Donkey Kong, Enduro, Frogger, Kaboom!, Missile Command, Pac-Man, Pitfall!, Q*Bert, River Raid, Seaquest, Space Invaders, Yar's Revenge |
+| [Free80sArcade — 5200](https://www.free80sarcade.com/all5200games.php) | Atari 5200 | Choplifter, Crystal Castles, Donkey Kong, Frogger II, Galaxian, H.E.R.O., Moon Patrol, Montezuma's Revenge, Mr. Do!, Pengo, Pitfall!, River Raid, Robotron 2084, Tapper, Vanguard, Zaxxon, Popeye |
+| [Free80sArcade — 7800](https://www.free80sarcade.com/all7800games.php) | Atari 7800 | Ballblazer, Desert Falcon, Dig Dug, Donkey Kong, Double Dragon, Food Fight, Galaga, Ikari Warriors, Joust, Ms. Pac-Man, Pole Position II, Rampage, Robotron 2084, Space Invaders, Xevious |
+| [RetroGames.cc — NES](https://www.retrogames.cc/nes-games) | NES | 1942, Battle City, Bomberman, Castlevania, Contra, Double Dragon, Duck Hunt, Excitebike, Final Fantasy, Mega Man, Mega Man 2, Metroid, Mike Tyson's Punch-Out!!, Ninja Gaiden, Pac-Man, Super Mario Bros., Super Mario Bros. 3, Tetris |
+| [Vizzed — Intellivision](https://www.vizzed.com/play-intv/) | Intellivision | Advanced D&D, Astrosmash, BurgerTime!, Demon Attack, Donkey Kong, Frogger, Lock N Chase, Night Stalker, Q*bert, Shark! Shark!, Snafu, Space Armada, Thunder Castle, TRON: Deadly Discs, Venture, Zaxxon |
+| [Free80sArcade — ColecoVision](https://www.free80sarcade.com/allcolecogames.php) | ColecoVision | BurgerTime, Centipede, Defender, Donkey Kong, Frogger, Galaxian, Lady Bug, Pac-Man, Pitfall!, Q*bert, River Raid, Space Fury, Time Pilot, Venture, Zaxxon |
+| [Vizzed — Odyssey 2](https://www.vizzed.com/play-mo2/) | Odyssey 2 | Alien Invaders-Plus!, Atlantis, Attack of the Timelord!, Cosmic Conflict!, Demon Attack, K.C. Munchkin!, K.C.'s Krazy Chase!, Killer Bees, Pick Axe Pete!, Popeye, Samurai, Speedway!+Spinout!, Super Bee, UFO!, Volleyball |
 | [Archive.org — Lynx Library](https://archive.org/details/lynx-library) | Atari Lynx | — |
 | [Archive.org — TurboGrafx-16](https://archive.org/details/tg16_library) | TurboGrafx-16 | — |
 | [Archive.org — SMS Library](https://archive.org/details/sega_sms_library) | Sega Master System | — |
