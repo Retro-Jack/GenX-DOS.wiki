@@ -1,255 +1,145 @@
 # Customising the Filesystem
 
-The virtual filesystem is defined in `prompt/index.html` as a JavaScript array called `fs`. Everything — drives, directories, and files — lives in this one structure. No server or database required.
+The virtual filesystem lives in `prompt/javascript/fs.js` as a JS array called `fs`. Every directory and every file is an object in that tree. No server, no database — edit the file, hard-refresh, you're done.
 
-## Finding the Filesystem
-
-Open `prompt/index.html` and search for:
+## Where to look
 
 ```js
 var fs = [{
+  name: 'C',
+  directories: [ ... ],
+  files: [ ... ]
+}];
 ```
 
-Everything between that line and the closing `}];` is the filesystem.
+A node is one of:
+
+| Shape | Means |
+|-------|-------|
+| `{ name, directories, files }` | a directory |
+| `{ name, link }` | a "file" that opens a URL when executed |
+| `{ name, data }` | a "file" whose `data` is run as a batch script when executed |
+
+`hidden: true` on a node hides it from `dir` (still navigable via `cd`).
 
 ---
 
-## Adding a Link File
-
-Link files open a URL in a new tab when executed.
-
-Find the directory you want to add to and add a new entry to its `files` array:
+## Add a link file
 
 ```js
 { name: 'GITHUB.COM', link: 'https://github.com/yourname' }
 ```
 
-**Example** — adding a new emulator to `C:\EMULATORS\DOS`:
-
-```js
-{
-    name: 'DOS',
-    directories: [
-        ...,
-        { name: 'QUAKE', directories: [], files: [{ name: 'quake.exe', link: 'https://archive.org/details/quake106' }] },
-    ],
-    files: [...]
-}
-```
-
-The user can then `cd\emulators\dos\quake` and type `quake` to launch it.
+Drop it into any directory's `files` array. The user can `cd` into the directory and type `github.com` to open it.
 
 ---
 
-## Adding a Batch File
-
-Batch files run a sequence of commands when executed. Commands are separated by `\n`.
+## Add a batch file
 
 ```js
-{ name: 'HELLO.BAT', data: 'echo off\nsetcol 2e\necho Hello, world!\nsetcol 07\necho on' }
+{ name: 'HELLO.BAT',
+  data: 'echo off\nsetcol 2e\necho Hello, world!\nsetcol 07\necho on' }
 ```
 
-**Supported batch commands:** `echo`, `echo off/on`, `cls`, `cd`, `dir`, `setcol`, and any filename that exists in the current directory.
-
-**Example** — a batch file that navigates and lists a directory:
-
-```js
-{ name: 'GAMES.BAT', data: 'cls\ncd\\GAMES\ndir/w/o\n' }
-```
+Lines are separated by `\n`. Supported batch commands: anything in [[Commands]] plus any filename present in the current directory.
 
 ---
 
-## Adding a Directory
-
-Add an entry to the `directories` array of the parent directory:
+## Add a directory
 
 ```js
-{
-    name: 'MUSIC',
-    directories: [],
-    files: [
-        { name: 'SPOTIFY.COM', link: 'https://open.spotify.com/...' },
-        { name: 'BANDCAMP.COM', link: 'https://yourname.bandcamp.com' }
-    ]
+{ name: 'MUSIC',
+  directories: [],
+  files: [
+    { name: 'BANDCAMP.COM', link: 'https://yourname.bandcamp.com' }
+  ]
 }
 ```
 
 ---
 
-## Adding a System with a Games Submenu
+## Add a system menu (numbered list)
 
-Console systems use a two-level structure: a system directory containing a `GAMES\` subdirectory. This is the same pattern used by all the built-in console entries (2600, NES, INTV, etc.).
+The standard pattern for a system with several titles: a directory whose `menu.bat` prints a CP437 box, plus numbered launcher `.bat` files that each run a named link `.bat`.
 
 ```js
-{
-    name: 'SYSTEM',
-    directories: [
-        {
-            name: 'GAMES',
-            directories: [],
-            files: [
-                { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho º              SYSTEM  GAMES                  º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º                                             º\necho º   1.  GAME1     First Game Title            º\necho º   2.  GAME2     Second Game Title           º\necho º                                             º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º   0.  BACK      System Menu                 º\necho ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\n' },
-                { name: '0.bat', data: 'cd ..\nmenu\n' },
-                { name: '1.bat', data: 'game1\n' },
-                { name: '2.bat', data: 'game2\n' },
-                { name: 'game1.bat', link: 'https://example.com/game1' },
-                { name: 'game2.bat', link: 'https://example.com/game2' }
-            ]
-        }
-    ],
-    files: [
-        { name: 'launch.exe', link: 'https://example.com/emulator' },
-        { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»\necho º                  SYSTEM                     º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º                                             º\necho º   1.  LAUNCH    Launch Emulator             º\necho º   2.  GAMES     Browse Game Titles          º\necho º                                             º\necho ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶\necho º   0.  BACK      Parent Menu                 º\necho ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼\n' },
-        { name: '1.bat', data: 'launch\n' },
-        { name: '2.bat', data: 'cd games\nmenu\n' },
-        { name: '0.bat', data: 'cd ..\nmenu\n' }
-    ]
-}
+{ name: 'GAMES', directories: [], files: [
+    { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍ...»\n...echo on\n' },
+    { name: '0.bat',    data: 'echo off\ncd ..\ncd ..\nmenu\n' },
+    { name: '1.bat',    data: 'sonic1\n' },
+    { name: '2.bat',    data: 'sonic2\n' },
+    { name: 'sonic1.bat', link: '../emulators/genesis/play.html?game=sonic1' },
+    { name: 'sonic2.bat', link: '../emulators/genesis/play.html?game=sonic2' },
+] }
 ```
 
-The user navigates like this:
+The user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
 
-```
-menu        → system menu (Launch / Browse Games / Back)
-2           → cd games && menu
-1           → runs game1.bat (opens link)
-0           → cd .. && menu (back to system menu)
-```
+For a real example see the GENESIS or NES blocks in `fs.js`.
 
 ---
 
-## Box-Drawing Menu Format
+## Menu box format
 
-Menus use the CP437 box-drawing character set. The content area inside the box is exactly **45 characters wide**.
+Standard menus use double-rule CP437 borders with a **45-char inner width**.
 
 ```
-ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»    ← top border
-º              CENTERED HEADER               º    ← 45 chars between º
-ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶    ← separator
-º                                             º    ← blank row
-º   1.  CMDNAME   Title padded to 28 chars   º    ← entry row
-º                                             º    ← blank row
-ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶    ← separator
-º   0.  BACK      Go Back                    º    ← back row
-ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼    ← bottom border
+ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»     top
+º              CENTERED HEADER               º     header (45 chars)
+ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶     separator
+º   1.  CMDNAME   Title                      º     entry
+º   0.  Back                                  º     back
+ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼     bottom
 ```
 
-**Entry row layout** (45 chars total inside the `º` borders):
+Entry row layout (45 chars between `º`):
 
-| Segment | Width | Example |
-|---------|-------|---------|
-| Number prefix | 7 | `   1.  ` |
-| Command name (padded) | 10 | `DOOM19S   ` |
-| Title (padded) | 28 | `Doom v1.9                   ` |
+| Segment | Width |
+|---------|-------|
+| Number prefix `   N.  ` / `  NN.  ` | 7 |
+| Code name padded | typically 8 |
+| Title padded to fill | the rest |
 
-Single-digit: `   N.  ` (7 chars) · Double-digit: `  NN.  ` (7 chars)
+Notes:
 
-**Apostrophes** in titles must be escaped as `\'` inside JS single-quoted data strings:
-
-```js
-{ name: 'menu.bat', data: '...echo º   2.  KRAZYCH   K.C.\'s Krazy Chase!        º\n...' }
-```
+- Apostrophes in titles must be escaped: `K.C.\'s Krazy Chase!` inside a `'...'` string.
+- Single rule (`Ú¿À┘─│┬┴`) and double rule (`É»È¼═║`) are both available — see CP437.
 
 ---
 
-## Adding Nested Subdirectories
+## Boot
 
-Directories can be nested to any depth. Each directory object has its own `directories` array.
+`autoexec.bat` runs automatically on load. The default is `c:\ncls\nmenu\n` — change directory to root, clear screen, render the root menu (which is `c:\menu.bat`).
 
-**Example** — a `C:\GAMES` tree with genre subdirectories:
-
-```js
-{
-    name: 'GAMES',
-    directories: [
-        {
-            name: 'ACTION',
-            directories: [
-                {
-                    name: 'FPS',
-                    directories: [],
-                    files: [
-                        { name: 'doom.exe',   link: 'https://archive.org/details/The_Ultimate_Doom' },
-                        { name: 'quake.exe',  link: 'https://archive.org/details/quake106.html' }
-                    ]
-                }
-            ],
-            files: [
-                { name: 'sw.bat', data: 'cls\ncd\\GAMES\\ACTION\ndir/w/o\n' }
-            ]
-        }
-    ],
-    files: [
-        { name: 'sw.bat', data: 'cls\ncd\\GAMES\ndir/w/o\n' }
-    ]
-}
-```
-
-Navigate using absolute paths:
-
-```
-cd\games\action\fps
-doom
-```
-
-**Tip:** Files can only be executed from the directory they live in — there is no `PATH` support.
-
----
-
-## Executing Files via Batch
-
-Because `cd` works inside batch scripts, a `.BAT` can navigate and run a file in one step:
-
-```js
-{ name: 'doom.bat', data: 'cd\\games\\action\\fps\ndoom\n' }
-```
-
-Place it anywhere convenient and the user can type `doom` from any directory.
-
-| Syntax | Behaviour |
-|--------|-----------|
-| `cd\\games\\action` | Absolute — always goes to `C:\GAMES\ACTION` |
-| `cd action` | Relative — only works if `ACTION` is a child of the current dir |
-| `cd ..` | Goes up one level |
-
-Always use absolute paths (starting with `\\`) in `.BAT` files to avoid broken navigation.
-
----
-
-## Changing the Boot Directory
-
-`AUTOEXEC.BAT` runs automatically on load. It's defined in the root `files` array:
-
-```js
-files: [
-    { name: 'autoexec.bat', data: 'c:\ncd lgr\ncls\ndir/w/o\n' },
-    ...
-]
-```
-
-To boot into a different directory:
+To boot to a different starting place:
 
 ```js
 { name: 'autoexec.bat', data: 'c:\ncd emulators\\dos\ncls\ndir/w/o\n' }
 ```
 
----
-
-## Setting a Custom Color Scheme
-
-Use `setcol` in `AUTOEXEC.BAT` to set colors on boot. The argument is two hex digits: background then foreground.
+To set colours at boot, prepend `setcol`:
 
 ```js
-{ name: 'autoexec.bat', data: 'echo off\nsetcol 17\nc:\ncd lgr\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'echo off\nsetcol 02\nc:\ncls\nmenu\n' }
 ```
 
-| Code | Background | Foreground |
-|------|-----------|-----------|
-| `07` | Black | Light Gray (default) |
-| `17` | Dark Blue | Light Gray |
-| `2e` | Dark Green | Yellow |
-| `4e` | Dark Red | Yellow |
-| `0a` | Black | Green |
-| `0f` | Black | White |
+Common combos:
 
-See the [[Font System]] page for the full 16-color palette reference.
+| Code | bg / fg |
+|------|---------|
+| `07` | black / light grey (default) |
+| `0f` | black / white |
+| `17` | dark blue / light grey |
+| `02` | black / dark green |
+| `0a` | black / green |
+| `0e` | black / yellow |
+
+See [[Font System]] for the 16-colour palette.
+
+---
+
+## Tips
+
+- Use absolute paths (`cd\\games\\action`) inside `.bat` files; relative `cd` only works if the target is a direct child.
+- Files can only be executed from the directory they live in — there is no `PATH`.
+- For menu generation it's much easier to write a small Python helper that emits the `echo` lines than to hand-craft the box-drawing characters.

@@ -1,18 +1,19 @@
 # Project Overview
 
-LGR-DOS is a browser-based DOS prompt simulator used as an online emulator launcher. It presents visitors with an interactive DOS environment where they can browse and launch emulated titles running in the browser via Archive.org, ClassicReload, and similar services. It also hosts links to LGR's social channels.
+DOS-Site is a static page that recreates a 1990s DOS prompt in the browser. Visitors land at a fake BIOS POST screen, get dropped into a `C:\>` prompt, and navigate numbered menus to launch emulated games — all running locally in the page.
 
-## How It Works
+## Boot flow
 
-1. `index.html` — Splash page. Auto-redirects to `prompt/index.html` after 2 seconds.
-2. `prompt/index.html` — The full DOS simulator. Loads in the browser, no server-side code required.
-
-On load, `AUTOEXEC.BAT` runs automatically, which navigates to `C:\EMULATORS` and lists its contents — dropping the user straight into the emulator library.
+1. `index.html` — fake Award BIOS POST. Redirects to `prompt/` after 4s.
+2. `prompt/index.html` — the DOS terminal.
+3. On load, `init()` wires up the keyboard and runs `AUTOEXEC.BAT`.
+4. `AUTOEXEC.BAT` does `c:\ncls\nmenu`, which renders the boot configuration table and the root **EMULATOR LAUNCHER** menu.
+5. The user types a number (or a command name) to navigate.
+6. Selecting a game opens the emulator in a new tab via `window.open`.
 
 ## Technology
 
-- Pure HTML + JavaScript, no frameworks or dependencies beyond `classList.min.js` (IE polyfill).
-- Characters are rendered as individual `<div>` elements using a bitmap font sprite sheet (`img/f12.7.png`).
-- The virtual filesystem is a plain JavaScript object tree defined directly in the HTML.
-- Supports keyboard input, command history (up/down arrows), and batch script execution.
-- Launching a title opens the online emulator URL in a new browser tab.
+- Pure HTML + JavaScript. No build step, no frameworks, no dependencies.
+- Each visible character is its own `<div>` styled with a CSS background-position into a 12×12 CP437 sprite sheet.
+- The virtual filesystem is a JS object tree (`prompt/javascript/fs.js`).
+- Three vendored emulators (BBC Micro, NES, Genesis) live under `emulators/` with bundled local ROMs — see [[Emulators]].

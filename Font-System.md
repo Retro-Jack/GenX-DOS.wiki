@@ -1,70 +1,70 @@
 # Font System
 
-LGR-DOS renders all text using a custom bitmap font system. Each character on screen is an individual `<div>` element styled with CSS background-position to show the correct glyph from a sprite sheet.
+Every character on screen is its own `<div>`. CSS picks a 12×12 region of a sprite sheet to show the right glyph.
 
-## Sprite Sheet
-
-`img/f12.7.png` is a 192×192px image containing a 16×16 grid of 12×12px characters, covering the full 256-character ASCII/CP437 set.
+## Sprite sheets
 
 ```
-Grid layout:
-  16 columns × 16 rows = 256 characters
-  Each cell:  12px wide × 12px tall
-  Sheet size: 192px × 192px
+prompt/img/f12.7.png         master  (light grey on transparent)
+prompt/img/f12.<0..15>.png   per-CGA-colour variants
 ```
 
-The base sprite sheet uses white glyphs on a transparent background. Per-color variants (`img/f12.0.png` through `img/f12.15.png`) are pre-rendered PNGs for each of the 16 CGA palette colors.
+Each sheet is 192×192 px — a 16×16 grid of 12×12 px CP437 glyphs, indexed by character code 0–255.
 
-## CSS Generation
+## CSS generation
 
-On `init()`, `goFontGo()` dynamically generates 256 CSS rules and injects them into the page:
+`goFontGo()` (run once on page load) builds one CSS rule per code:
 
 ```css
-.f-65 { background-position: -12px -48px; }  /* 'A' = index 65 */
+.f-65 { background-position: -12px -48px; }   /* 'A' (index 65) */
 ```
 
-Two special classes are also added:
-- `.f-n` — newline marker (zero-width, float:none), used to track line count
-- `.f-cursor` — slight negative margin to position the blinking cursor
+plus:
 
-## Character Rendering
+| Class | Purpose |
+|-------|---------|
+| `.f-n` | zero-width newline marker (used to count visible rows) |
+| `.f-cursor` | slight negative margin so the blinking cursor sits flush |
 
-Every keystroke (and every character echoed by a command) creates a `<div>` like this:
+## A rendered character
 
 ```html
 <div class="font f-65"
      style="background-color:#000000; background-image:url(img/f12.7.png)"
-     v="A">
-</div>
+     v="A"></div>
 ```
 
-- `font` — sets the 12×12px size and float
-- `f-65` — positions the background to show 'A'
-- `background-color` — current background palette color
-- `background-image` — per-color font PNG for the foreground color
-- `v` attribute — stores the raw character value (used for command reading)
+| Attribute | Role |
+|-----------|------|
+| `class="font"` | size + float |
+| `class="f-65"` | background-position (which glyph) |
+| `style="background-color:..."` | active palette background |
+| `style="background-image:..."` | which `f12.<N>.png` for the fg colour |
+| `v="A"` | raw character value (read back when scanning the command line) |
 
-## Colors
+## Palette
 
-The 16-color CGA/EGA palette is stored in the `pal` array (indices 0–15):
+Active colours live in `txtPal = { bg, fg }` (indices into the table below). Change them with `setcol <bg><fg>` — e.g. `setcol 02` is black on green.
 
-| Index | Color | Hex |
-|-------|-------|-----|
-| 0 | Black | `#000000` |
-| 1 | Dark Blue | `#0000aa` |
-| 2 | Dark Green | `#00aa00` |
-| 3 | Dark Cyan | `#00aaaa` |
-| 4 | Dark Red | `#aa0000` |
-| 5 | Dark Magenta | `#aa00aa` |
-| 6 | Brown | `#aa5500` |
-| 7 | Light Gray | `#aaaaaa` |
-| 8 | Dark Gray | `#555555` |
-| 9 | Blue | `#5555ff` |
-| 10 | Green | `#55ff55` |
-| 11 | Cyan | `#55ffff` |
-| 12 | Red | `#ff5555` |
-| 13 | Magenta | `#ff55ff` |
-| 14 | Yellow | `#ffff55` |
-| 15 | White | `#ffffff` |
+| Index | Hex |
+|-------|-----|
+| 0  Black        | `#000000` |
+| 1  Dark Blue    | `#0000aa` |
+| 2  Dark Green   | `#00aa00` |
+| 3  Dark Cyan    | `#00aaaa` |
+| 4  Dark Red     | `#aa0000` |
+| 5  Dark Magenta | `#aa00aa` |
+| 6  Brown        | `#aa5500` |
+| 7  Light Grey   | `#aaaaaa` |
+| 8  Dark Grey    | `#555555` |
+| 9  Blue         | `#5555ff` |
+| 10 Green        | `#55ff55` |
+| 11 Cyan         | `#55ffff` |
+| 12 Red          | `#ff5555` |
+| 13 Magenta      | `#ff55ff` |
+| 14 Yellow       | `#ffff55` |
+| 15 White        | `#ffffff` |
 
-Active colors are tracked in `txtPal = { bg: 0, fg: 7 }` and can be changed with the `setcol` command.
+## Generating new colour variants
+
+`make_fonts.py` (in the repo root) takes `f12.7.png` and writes the other 15 variants by re-tinting the alpha channel. Run it after editing the master sheet.

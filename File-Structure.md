@@ -1,45 +1,53 @@
 # File Structure
 
 ```
-www.lazygamereviews.com/
+dos-site/
+├── README.md                  one-page entry point
+├── CHANGELOG.md
+├── index.html                 fake BIOS POST → redirects to prompt/
+├── favicon.ico
+├── make_fonts.py              generates f12.N.png palette variants
 │
-├── index.html                  # Splash page — Award BIOS boot screen, redirects to prompt/ after 4s
-├── favicon.ico                 # Site favicon
-├── make_fonts.py               # Utility: generates f12.N.png palette images from f12.7.png
+├── prompt/                    the DOS terminal
+│   ├── index.html
+│   ├── favicon.ico
+│   ├── animated_favicon1.gif
+│   ├── javascript/
+│   │   ├── globals.js         shared state (palette, paths, flags)
+│   │   ├── goFontGo.js        builds the 256 CSS rules
+│   │   ├── classUtils.js      add/remove/test class helpers
+│   │   ├── keyboard.js        keypress / keydown handlers
+│   │   ├── terminal.js        echo, executeBatch, prompt rendering
+│   │   ├── fs.js              the virtual C: drive
+│   │   ├── commands-core.js   handleCmd, dir, type, etc.
+│   │   ├── commands.js        echo, cd, cls, setcol, easter eggs
+│   │   └── init.js            entry point
+│   └── img/
+│       ├── f12.7.png          master sprite sheet (light grey)
+│       └── f12.<0-15>.png     CGA palette variants
 │
-└── prompt/
-    ├── index.html              # DOS simulator (all logic lives here)
-    ├── favicon.ico             # Prompt page favicon
-    ├── animated_favicon1.gif   # Animated favicon
-    ├── classList.min.js        # IE classList polyfill
-    ├── ggl.js                  # Google IP detection script
-    └── img/
-        ├── f12.7.png           # Bitmap font sprite sheet — light gray glyphs (default)
-        ├── f12.0.png           # Black
-        ├── f12.1.png           # Dark Blue
-        ├── f12.2.png           # Dark Green
-        ├── f12.3.png           # Dark Cyan
-        ├── f12.4.png           # Dark Red
-        ├── f12.5.png           # Dark Magenta
-        ├── f12.6.png           # Brown
-        ├── f12.8.png           # Dark Gray
-        ├── f12.9.png           # Blue
-        ├── f12.10.png          # Green
-        ├── f12.11.png          # Cyan
-        ├── f12.12.png          # Red
-        ├── f12.13.png          # Magenta
-        ├── f12.14.png          # Yellow
-        └── f12.15.png          # White
+└── emulators/
+    ├── jsbeeb/                BBC Micro (vendored from mattgodbolt/jsbeeb)
+    ├── jsnes/                 NES        (vendored from bfirsh/jsnes)
+    └── genesis/               Sega Genesis (vendored from lrusso/Genesis)
 ```
 
-## Key Files
+## Per-emulator layout
+
+| Emulator | Runtime | Wrapper | ROM dir |
+|----------|---------|---------|---------|
+| `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/` |
+| `jsnes/`  | `dist/jsnes.min.js` | `play.html` | `roms/` |
+| `genesis/` | `Genesis.min.js` | `play.html` | `roms/` |
+
+Each non-jsbeeb emulator also has a `games.json` mapping `<key>` → `{title, rom}` consumed by its `play.html`.
+
+## Notes on individual files
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Splash page — renders an Award BIOS POST screen, auto-redirects after 4 seconds |
-| `prompt/index.html` | The entire DOS simulator — HTML, CSS, and JS in one file |
-| `prompt/img/f12.7.png` | 192×192px sprite sheet, 16×16 grid of 12×12px CP437 characters |
-| `prompt/img/f12.N.png` | Pre-rendered color variants for all 16 CGA palette colors (0–15, skipping 7) |
-| `make_fonts.py` | Generates the f12.N.png set by tinting f12.7.png to each palette color |
-| `classList.min.js` | Polyfill enabling `classList` API in IE9 and below |
-| `ggl.js` | Fetches client IP to pass to Google (avoids abuse flags) |
+| `index.html` | 4-second BIOS POST animation, then `<meta refresh>` to `prompt/` |
+| `prompt/index.html` | Loads the JS modules in order, hosts the terminal `<div>` |
+| `prompt/img/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
+| `prompt/img/f12.<N>.png` | Pre-tinted variant for CGA palette index N |
+| `make_fonts.py` | One-shot PIL script that tints `f12.7.png` into the other variants |

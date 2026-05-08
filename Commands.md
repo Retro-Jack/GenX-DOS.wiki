@@ -1,65 +1,52 @@
 # Commands
 
-LGR-DOS supports a subset of DOS commands plus some easter eggs. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\games && dir/w/o`).
+The prompt understands a small subset of DOS commands plus a few easter-egg stubs. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`).
 
 ## Navigation
 
-| Command | Description |
-|---------|-------------|
-| `dir` | List current directory (details view) |
-| `dir /w` | List current directory (wide view) |
-| `dir /o` | List sorted alphabetically |
+| Command | What it does |
+|---------|--------------|
+| `dir` | List the current directory |
+| `dir /w` | Wide view |
+| `dir /o` | Alphabetical order |
 | `dir /w /o` | Wide + sorted |
 | `cd <dir>` | Change directory |
-| `cd ..` | Go up one directory |
-| `cd \` | Go to drive root |
+| `cd ..` | Go up one level |
+| `cd \` | Jump to drive root |
 | `cls` | Clear the screen |
 
 ## Files
 
-| Command | Description |
-|---------|-------------|
-| `<filename>` | Execute a file (opens link or runs `.bat`) |
-| `type <file>` | Print file contents to screen |
+| Command | What it does |
+|---------|--------------|
+| `<filename>` | Execute. `link:` opens the URL in a new tab; `data:` runs as a batch script |
+| `type <file>` | Print the file's `data` (or `link`) to the screen |
 
 ## Display
 
-| Command | Description |
-|---------|-------------|
-| `echo <text>` | Print text to screen |
-| `echo off` | Suppress prompt display (used in batch scripts) |
-| `echo on` | Restore prompt display |
-| `setcol <BF>` | Set colors — two hex digits: background and foreground (e.g. `setcol 07` = black bg, white fg) |
+| Command | What it does |
+|---------|--------------|
+| `echo <text>` | Print text |
+| `echo off` / `echo on` | Suppress / restore the `C:\>` prompt re-render after each batch line |
+| `setcol <BF>` | Set background + foreground colour by two hex digits (e.g. `07` = black bg, white fg) |
 
-## Stubs (humorous responses)
+## Stub commands
 
-| Command | Response |
-|---------|----------|
-| `exit` | "I'm sorry, Dave, I'm afraid I can't do that." |
-| `del` | "File(s) too important for me to allow you to jeopardize." |
-| `rmdir` | "Bad command or go away." |
-| `format` | "Specified drive does not exist. Anarchist." |
-| `chkdsk` | "*Checking...* Yep, that's a disk." |
-| `edlin` | "Whoa now, this is LGR-DOS not MS-DOS!" |
-| `edit` | "Illegal command: edit." |
-| `debug` | "Program terminated normally (0000)" |
-| `attrib` | "A ttrib is a terrible thing to waste." |
-| `quit` | "You're just gonna quit, huh? Good luck with that." |
-| `help` | Usage hint |
+These print a one-line tongue-in-cheek response and do nothing else: `exit`, `del`, `rmdir`, `format`, `chkdsk`, `edlin`, `edit`, `debug`, `attrib`, `quit`. `help` prints a hint.
 
-## Easter Eggs
+Source: `prompt/javascript/commands.js`.
+
+## Easter eggs
 
 | Command | Effect |
 |---------|--------|
-| `lgr` | Sets text color to green |
-| `zerocool` | Sets colors to cyan-on-blue, prints "HACK THE PLANET!" |
+| `zerocool` | Switches to a cyan-on-blue colour scheme and prints a *Hackers* (1995) reference |
 | `dopefish` | Renders the Dopefish in block characters |
 
-## Keyboard Shortcuts
+## Keyboard
 
 | Key | Action |
 |-----|--------|
-| `Enter` | Submit command |
-| `Backspace` | Delete last character |
-| `↑` | Previous command in history |
-| `↓` | Next command in history |
+| Enter | Submit |
+| Backspace | Delete last character |
+| ↑ / ↓ | Step through command history |
