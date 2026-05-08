@@ -6,7 +6,7 @@ The simulated `C:` drive lives in `prompt/javascript/fs.js` as a JS object tree.
 
 ```
 C:\
-├── AUTOEXEC.BAT          c:\ncls\nmenu  (drops into the root menu)
+├── AUTOEXEC.BAT          runs on boot — clears the screen and renders the root menu
 ├── menu.bat              the boot configuration table + EMULATOR LAUNCHER box
 ├── 1.bat                 cd emulators / menu
 └── EMULATORS\

@@ -7,7 +7,7 @@ DOS-Site is a static page that recreates a 1990s DOS prompt in the browser. Visi
 1. `index.html` — fake Award BIOS POST. Redirects to `prompt/` after 4s.
 2. `prompt/index.html` — the DOS terminal.
 3. On load, `init()` wires up the keyboard and runs `AUTOEXEC.BAT`.
-4. `AUTOEXEC.BAT` does `c:\ncls\nmenu`, which renders the boot configuration table and the root **EMULATOR LAUNCHER** menu.
+4. `AUTOEXEC.BAT` runs three commands in sequence — `c:` (cd to root), `cls` (clear), `menu` (run `menu.bat`) — which renders the boot configuration table and the root **EMULATOR LAUNCHER** menu.
 5. The user types a number (or a command name) to navigate.
 6. Selecting a game opens the emulator in a new tab via `window.open`.
 

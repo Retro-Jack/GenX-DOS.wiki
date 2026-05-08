@@ -109,7 +109,7 @@ Notes:
 
 ## Boot
 
-`autoexec.bat` runs automatically on load. The default is `c:\ncls\nmenu\n` — change directory to root, clear screen, render the root menu (which is `c:\menu.bat`).
+`autoexec.bat` runs automatically on load. Its default `data` is three commands separated by `\n`: `c:` (cd to drive root), `cls` (clear), `menu` (run `menu.bat` — the root menu).
 
 To boot to a different starting place:
 
