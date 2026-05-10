@@ -6,14 +6,13 @@ The simulated `C:` drive lives in `prompt/javascript/fs.js` as a JS object tree.
 
 ```
 C:\
-├── AUTOEXEC.BAT          runs on boot — clears the screen and renders the root menu
-├── menu.bat              the boot configuration table + EMULATOR LAUNCHER box
-├── 1.bat                 cd emulators / menu
+├── AUTOEXEC.BAT          runs on boot — calls `menu`
+├── menu.bat              `cd emulators\nmenu` (drops straight into the EMULATOR LAUNCHER)
 └── EMULATORS\
     ├── DOS\              MS-DOS games (self-hosted, jsdos)
     ├── CONSOLE\          ATARI (2600 / 5200 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
     │                     MATTEL (Intellivision) / COLECO (CVision) / MAGNAVOX (Odyssey 2)
-    └── HOMECOMP\         ACORN (BBC / ARCHIMEDES) / COMMODORE (C64) /
+    └── HOMECOMP\         ACORN (BBC / ARCHIMDS) / COMMODRE (C64) /
                           ATARI (800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
                           TANDY (CoCo) / MSX (MSX1 / MSX2)
 ```
@@ -27,7 +26,7 @@ C:\
 | CONSOLE → SEGA → GENESIS | self-hosted | lrusso/Genesis (`emulators/genesis/`) |
 | CONSOLE → ATARI → 2600 | self-hosted | javatari.js (`emulators/javatari/`) |
 | HOMECOMP → ACORN → BBC | self-hosted | jsbeeb (`emulators/jsbeeb/`) |
-| HOMECOMP → ACORN → ARCHIMEDES | self-hosted | archimedes-live (`emulators/archimedes-live/`) |
+| HOMECOMP → ACORN → ARCHIMDS | self-hosted | archimedes-live (`emulators/archimedes-live/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | self-hosted | WebMSX (`emulators/webmsx/`) |
 | All other CONSOLE / HOMECOMP systems | external link | game-specific URLs on third-party sites |
 

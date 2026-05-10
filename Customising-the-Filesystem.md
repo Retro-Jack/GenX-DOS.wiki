@@ -38,7 +38,7 @@ Drop it into any directory's `files` array. The user can `cd` into the directory
 
 ```js
 { name: 'HELLO.BAT',
-  data: 'echo off\nsetcol 2e\necho Hello, world!\nsetcol 07\necho on' }
+  data: 'echo off\nsetcol 2e\necho Hello, world!\nsetcol 07\necho.' }
 ```
 
 Lines are separated by `\n`. Supported batch commands: anything in [[Commands]] plus any filename present in the current directory.
@@ -64,7 +64,7 @@ The standard pattern for a system with several titles: a directory whose `menu.b
 
 ```js
 { name: 'GAMES', directories: [], files: [
-    { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍ...»\n...echo on\n' },
+    { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍ...»\n...echo.\n' },
     { name: '0.bat',    data: 'echo off\ncd ..\ncd ..\nmenu\n' },
     { name: '1.bat',    data: 'sonic1\n' },
     { name: '2.bat',    data: 'sonic2\n' },
@@ -109,12 +109,12 @@ Notes:
 
 ## Boot
 
-`autoexec.bat` runs automatically on load. Its default `data` is three commands separated by `\n`: `c:` (cd to drive root), `cls` (clear), `menu` (run `menu.bat` — the root menu).
+`autoexec.bat` runs automatically on load. Its default `data` is just `menu\n` — which runs the root `menu.bat`. The root `menu.bat` in turn does `cd emulators\nmenu\n`, dropping the user straight into the EMULATOR LAUNCHER (there used to be a redundant single-option intermediate menu — gone since the project now has one launcher entry point).
 
-To boot to a different starting place:
+To boot to a different starting place, override `menu.bat` (or `autoexec.bat`):
 
 ```js
-{ name: 'autoexec.bat', data: 'c:\ncd emulators\\dos\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'cd emulators\\dos\ncls\ndir/w/o\n' }
 ```
 
 To set colours at boot, prepend `setcol`:

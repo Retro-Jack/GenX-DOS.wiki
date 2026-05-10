@@ -27,7 +27,8 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 | Command | What it does |
 |---------|--------------|
 | `echo <text>` | Print text |
-| `echo off` / `echo on` | Suppress / restore the `C:\>` prompt re-render after each batch line |
+| `echo off` | Suppress the `C:\>` prompt re-render until the end of the current batch (or until `echo.`) |
+| `echo.` | Print a blank line **and** restore prompt re-render — used at the end of menu batches so the `C:\>` appears under the menu |
 | `setcol <BF>` | Set background + foreground colour by two hex digits (e.g. `07` = black bg, white fg) |
 
 ## Stub commands
