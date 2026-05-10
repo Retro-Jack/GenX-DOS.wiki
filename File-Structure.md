@@ -34,7 +34,6 @@ genx-dos/
     ├── javatari/              Atari 2600      (copied from ppeccin/javatari.js)
     ├── jsdos/                 MS-DOS          (copied from caiiiycuk/js-dos)
     ├── webmsx/                MSX/MSX2/MSX2+  (mirror of ppeccin/WebMSX)
-    ├── microvision/           Microvision     (mirror of berrry.app emulator + IIFE bridge)
     └── jsvecx/                Vectrex         (copied from DrSnuggles/jsvecx)
 ```
 
@@ -49,7 +48,6 @@ genx-dos/
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
-| `microvision/` | `app.js` (~57 KB) + `styles.css` (~12 KB) | `index.html` with IIFE-bridge patch in `app.js` (`?game=` autoloader) | `roms/*.bin` (5 P. Robson homebrew titles) |
 | `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~100 ROMs total) |
 
 Each `play.html`-based emulator (NES, Genesis, Atari 2600, jsdos) also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx) take all their config via query string or hash and need no per-site wrapper.

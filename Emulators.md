@@ -1,6 +1,6 @@
 # Emulators
 
-Nine emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running, they need no network — every byte is on the same origin.
+Eight emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running, they need no network — every byte is on the same origin.
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
@@ -11,7 +11,6 @@ Nine emulators are copied under `emulators/` with bundled local ROMs/discs/cartr
 | `emulators/javatari/` | Atari 2600 | ppeccin/javatari.js v5.0.4 | `javatari.js` | 10× `.a26` in `roms/` |
 | `emulators/jsdos/` | MS-DOS | caiiiycuk/js-dos v7.0.0 | `js-dos.js` + `wdosbox.wasm` | 10 flat titles + DUKE submenu (3) + KEEN submenu (7) — 20 `.jsdos` bundles in `bundles/` |
 | `emulators/webmsx/` | MSX / MSX2 / MSX2+ | ppeccin/WebMSX (mirror of webmsx.org) | Single 5 MB `index.html` (engine + UI + BIOSes inlined) | 10× MSX1 zips in `games/msx1/` + 10× MSX2 zips in `games/msx2/` |
-| `emulators/microvision/` | Milton Bradley Microvision (Smith Engineering, 1979) | Berrry-app educational emulator + IIFE-bridge patch | `app.js` + `styles.css` (~80 KB) | 5 P. Robson homebrew `.bin` in `roms/` (commercial cart ROMs not legitimately distributable) |
 | `emulators/jsvecx/` | GCE Vectrex (Smith Engineering, 1982) | DrSnuggles/jsvecx (raz0red's JS port of Valavan Manohararajah's VecX) | `index.html` + `js/jsvecx.js` (~31 MB total) | ~100 commercial+homebrew `.bin` organised by publisher/author folder under `roms/` |
 
 ## How a game launches
@@ -29,7 +28,6 @@ URL patterns vary by emulator:
 | `jsbeeb` | `../emulators/jsbeeb/dist/?disc1=<publisher>/<title>.ssd&autoboot` — `?autoboot` triggers `*EXEC !BOOT`; drop it to land at the BASIC `>` prompt |
 | `archimedes-live` | `../emulators/archimedes-live/#disc=<catalogue-id>&autoboot` — uses URL hash (not query string); `<catalogue-id>` is looked up in the bundled `software/software.json` and per-title `ff-ms` is honoured automatically so games skip the RISC OS boot |
 | `webmsx` | `../emulators/webmsx/?ROM=games/<sub>/<name>.zip[&M=MSX1]` — WebMSX auto-detects the cartridge mapper; MSX1 menu adds `&M=MSX1` for authentic 8KB BIOS; SD Snatcher uses `?ANY=…` because its zip contains 4 .DSK images, not a cart ROM |
-| `microvision` | `../emulators/microvision/?game=<key>` — IIFE-bridge patch in `app.js` reads `?game=`, fetches `roms/<key>.bin`, and pipes it into the IIFE-private `loadROM()` |
 | `jsvecx` | `../emulators/jsvecx/?rom=<dir>/<title>` — note: use `index.html` (the default `/`), **never `seamless.html`**. seamless is iframe-embed-only; standalone it loads the ROM but renders the canvas at zero size due to a sizer/init race |
 
 ## DESKTOP vs PROMPT entries
@@ -60,7 +58,7 @@ Same recipe each time:
 
 ## Multi-model platforms
 
-Some platforms have multiple machines under the same vendor — e.g. ATARI has 800XL and ST as siblings, ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2, SMITH-ENG has MICRO and VECTREX. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape.
+Some platforms have multiple machines under the same vendor — e.g. ATARI has 800XL and ST as siblings, ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape. SMITH-ENG currently has only one entry (VECTREX) but keeps the parent-menu shape against future expansion.
 
 ## Submenu pattern (DOS\DUKE, DOS\KEEN)
 
@@ -92,11 +90,8 @@ SD Snatcher's zip contains 4 .DSK images (3 game disks + USERDISK), not a cart R
 **JSVecX seamless.html only works inside an iframe.**
 The seamless launcher does load ROMs correctly (HTTP fetch succeeds, switchRom runs, `loadRom("roms/<path>.bin")` is called) but renders the canvas at zero size in a standalone tab — the sizer races with init and ends up shrinking the canvas to nothing. Always link `index.html?rom=…` (the bundle's full UI) instead. Validated headlessly: index.html with `?rom=Commercial/Mine Storm_1982` loads canvas at 324×403 with the Mine Storm overlay PNG; same URL on seamless.html shows blank.
 
-**Microvision commercial cart ROMs aren't legitimately distributable.**
-Only Paul Robson's 5 freely-released homebrew titles (Bomber, Invaders, Demo, Speed, Test) are bundled. Original Milton Bradley cartridges remain copyrighted; the emulator's drag-and-drop file input still works for users who have their own dumps.
-
-**Berrry-app's `loadROM` is private to an IIFE.**
-The Microvision emulator wraps its entire app in `(function () { 'use strict'; … })();`, so `loadROM` isn't reachable from the outside. The patch (in `emulators/microvision/app.js` near the IIFE close) adds `window.__mvLoadROM = loadROM;` plus a tiny autoloader that reads `?game=` from the URL, fetches `roms/<game>.bin`, and pipes the buffer into the in-scope `loadROM` directly — no need to synthesise a file-input change event.
+**Microvision attempted and dropped.**
+The bundled JS Microvision emulators all only emulate ONE of the two CPUs the system shipped with: Berrry-app does Intel 8021, Paul Robson's MVEM does TMS1100. Picking one strands the other half of the library. Berrry plus Robson's homebrew was tried first — the bundled ROMs are TMS1100, the bundled emulator only does 8021, so the CPU "ran" garbage opcodes and nothing reached the LCD. Until a JS emulator covers both CPUs (or until a TMS1100 JS port is built and Robson's ROMs are paired with it), Microvision sits out. SMITH-ENG keeps a single-system parent menu shape (one VECTREX row) for if/when this changes.
 
 ## Testing changes
 
