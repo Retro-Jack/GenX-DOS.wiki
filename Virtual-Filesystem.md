@@ -10,8 +10,11 @@ C:\
 ├── menu.bat              `cd emulators\nmenu` (drops straight into the EMULATOR LAUNCHER)
 └── EMULATORS\
     ├── DOS\              MS-DOS games (self-hosted, jsdos)
+    │   ├── DUKE\         Duke Nukem 1, II, 3D
+    │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
     ├── CONSOLE\          ATARI (2600 / 5200 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
-    │                     MATTEL (Intellivision) / COLECO (CVision) / MAGNAVOX (Odyssey 2)
+    │                     MATTEL (Intellivision) / COLECO (CVision) / MAGNAVOX (Odyssey 2) /
+    │                     SMITH-ENG (MICRO / VECTREX)
     └── HOMECOMP\         ACORN (BBC / ARCHIMDS) / COMMODRE (C64) /
                           ATARI (800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
                           TANDY (CoCo) / MSX (MSX1 / MSX2)
@@ -28,6 +31,8 @@ C:\
 | HOMECOMP → ACORN → BBC | self-hosted | jsbeeb (`emulators/jsbeeb/`) |
 | HOMECOMP → ACORN → ARCHIMDS | self-hosted | archimedes-live (`emulators/archimedes-live/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | self-hosted | WebMSX (`emulators/webmsx/`) |
+| CONSOLE → SMITH-ENG → MICRO | self-hosted | Berrry-app + IIFE bridge (`emulators/microvision/`) |
+| CONSOLE → SMITH-ENG → VECTREX | self-hosted | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
 | All other CONSOLE / HOMECOMP systems | external link | game-specific URLs on third-party sites |
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
