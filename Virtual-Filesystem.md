@@ -10,22 +10,28 @@ C:\
 ├── menu.bat              the boot configuration table + EMULATOR LAUNCHER box
 ├── 1.bat                 cd emulators / menu
 └── EMULATORS\
-    ├── DOS\              MS-DOS games (external links)
-    ├── CONSOLE\          ATARI / NINTENDO / SEGA / MATTEL / COLECO / MAGNAVOX
-    └── HOMECOMP\         COMMODORE / ATARI / SINCLAIR / TANDY / TI / SHARP / ACORN
+    ├── DOS\              MS-DOS games (self-hosted, jsdos)
+    ├── CONSOLE\          ATARI (2600 / 5200 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
+    │                     MATTEL (Intellivision) / COLECO (CVision) / MAGNAVOX (Odyssey 2)
+    └── HOMECOMP\         ACORN (BBC / ARCHIMEDES) / COMMODORE (C64) /
+                          ATARI (800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
+                          TANDY (CoCo) / MSX (MSX1 / MSX2)
 ```
 
 ## Self-hosted vs externally-linked systems
 
 | System | Status | Backing emulator |
 |--------|--------|------------------|
-| ACORN → BBC | self-hosted | jsbeeb (`emulators/jsbeeb/`) |
-| NINTENDO → NES | self-hosted | JSNES (`emulators/jsnes/`) |
-| SEGA → GENESIS | self-hosted | lrusso/Genesis (`emulators/genesis/`) |
-| All other CONSOLE systems | external link | game-specific URLs on third-party sites |
-| All other HOMECOMP systems | external link | game-specific URLs on third-party sites |
+| DOS | self-hosted | jsdos (`emulators/jsdos/`) |
+| CONSOLE → NINTENDO → NES | self-hosted | JSNES (`emulators/jsnes/`) |
+| CONSOLE → SEGA → GENESIS | self-hosted | lrusso/Genesis (`emulators/genesis/`) |
+| CONSOLE → ATARI → 2600 | self-hosted | javatari.js (`emulators/javatari/`) |
+| HOMECOMP → ACORN → BBC | self-hosted | jsbeeb (`emulators/jsbeeb/`) |
+| HOMECOMP → ACORN → ARCHIMEDES | self-hosted | archimedes-live (`emulators/archimedes-live/`) |
+| HOMECOMP → MSX → MSX1 / MSX2 | self-hosted | WebMSX (`emulators/webmsx/`) |
+| All other CONSOLE / HOMECOMP systems | external link | game-specific URLs on third-party sites |
 
-Self-hosted systems have 10 games each plus (BBC only) a `PROMPT` entry for the bare BASIC interpreter.
+Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
 
 See [[Emulators]] for the integration recipe and how to add more systems.
 

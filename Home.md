@@ -1,4 +1,4 @@
-# DOS-Site Wiki
+# GenX-DOS Wiki
 
 A browser DOS prompt that boots emulators from numbered menus.
 

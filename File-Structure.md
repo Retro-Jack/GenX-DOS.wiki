@@ -1,7 +1,7 @@
 # File Structure
 
 ```
-dos-site/
+genx-dos/
 ├── README.md                  one-page entry point
 ├── CHANGELOG.md
 ├── index.html                 fake BIOS POST → redirects to prompt/
@@ -27,20 +27,28 @@ dos-site/
 │       └── f12.<0-15>.png     CGA palette variants
 │
 └── emulators/
-    ├── jsbeeb/                BBC Micro (vendored from mattgodbolt/jsbeeb)
-    ├── jsnes/                 NES        (vendored from bfirsh/jsnes)
-    └── genesis/               Sega Genesis (vendored from lrusso/Genesis)
+    ├── jsbeeb/                BBC Micro       (copied from mattgodbolt/jsbeeb)
+    ├── archimedes-live/       Acorn Archimedes (mirror of pdjstone/archimedes-live)
+    ├── jsnes/                 NES             (copied from bfirsh/jsnes)
+    ├── genesis/               Sega Genesis    (copied from lrusso/Genesis)
+    ├── javatari/              Atari 2600      (copied from ppeccin/javatari.js)
+    ├── jsdos/                 MS-DOS          (copied from caiiiycuk/js-dos)
+    └── webmsx/                MSX/MSX2/MSX2+  (mirror of ppeccin/WebMSX)
 ```
 
 ## Per-emulator layout
 
-| Emulator | Runtime | Wrapper | ROM dir |
-|----------|---------|---------|---------|
-| `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/` |
-| `jsnes/`  | `dist/jsnes.min.js` | `play.html` | `roms/` |
-| `genesis/` | `Genesis.min.js` | `play.html` | `roms/` |
+| Emulator | Runtime | Wrapper | Game files |
+|----------|---------|---------|------------|
+| `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/<publisher>/*.ssd` |
+| `archimedes-live/` | mirrored static bundle (HTML/JS/WASM/data + ROMs) | the bundle's own `index.html` (hash-driven) | `software/*.zip` (catalogue: `software/software.json`); ROMs in `emu/roms/` |
+| `jsnes/`  | `dist/jsnes.min.js` | `play.html` | `roms/*.nes` |
+| `genesis/` | `Genesis.min.js` | `play.html` | `roms/*.bin` |
+| `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
+| `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
+| `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 
-Each non-jsbeeb emulator also has a `games.json` mapping `<key>` → `{title, rom}` consumed by its `play.html`.
+Each `play.html`-based emulator (NES, Genesis, Atari 2600, jsdos) also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx) take all their config via query string or hash and need no per-site wrapper.
 
 ## Notes on individual files
 

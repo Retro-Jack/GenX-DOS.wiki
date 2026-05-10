@@ -1,6 +1,6 @@
 # Project Overview
 
-DOS-Site is a static page that recreates a 1990s DOS prompt in the browser. Visitors land at a fake BIOS POST screen, get dropped into a `C:\>` prompt, and navigate numbered menus to launch emulated games — all running locally in the page.
+GenX-DOS is a static page that recreates a 1990s DOS prompt in the browser. Visitors land at a fake BIOS POST screen, get dropped into a `C:\>` prompt, and navigate numbered menus to launch emulated games — all running locally in the page.
 
 ## Boot flow
 
@@ -16,4 +16,4 @@ DOS-Site is a static page that recreates a 1990s DOS prompt in the browser. Visi
 - Pure HTML + JavaScript. No build step, no frameworks, no dependencies.
 - Each visible character is its own `<div>` styled with a CSS background-position into a 12×12 CP437 sprite sheet.
 - The virtual filesystem is a JS object tree (`prompt/javascript/fs.js`).
-- Three vendored emulators (BBC Micro, NES, Genesis) live under `emulators/` with bundled local ROMs — see [[Emulators]].
+- Seven copied emulators live under `emulators/` with bundled local ROMs/discs — BBC Micro, Acorn Archimedes, NES, Sega Genesis, Atari 2600, MS-DOS, and MSX (MSX1/MSX2/MSX2+). See [[Emulators]].
