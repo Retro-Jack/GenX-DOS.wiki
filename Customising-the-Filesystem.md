@@ -73,6 +73,8 @@ The standard pattern for a system with several titles: a directory whose `menu.b
 ] }
 ```
 
+The `menu.bat` data string would render rows like `º   1.  Sonic the Hedgehog            SONIC1   º` — **title first, code last** is the project convention (see Menu box format below).
+
 The user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
 
 For a real example see the GENESIS or NES blocks in `fs.js`.
@@ -87,18 +89,20 @@ Standard menus use double-rule CP437 borders with a **45-char inner width**.
 ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»     top
 º              CENTERED HEADER               º     header (45 chars)
 ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶     separator
-º   1.  CMDNAME   Title                      º     entry
+º   1.  Title                      CMDNAME   º     entry
 º   0.  Back                                  º     back
 ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼     bottom
 ```
 
-Entry row layout (45 chars between `º`):
+Entry row layout (45 chars between `º`): **title comes first, code last.**
 
 | Segment | Width |
 |---------|-------|
 | Number prefix `   N.  ` / `  NN.  ` | 7 |
-| Code name padded | typically 8 |
-| Title padded to fill | the rest |
+| Title padded | most of the row |
+| Code name padded to fill | typically 8–10 |
+
+The code column always ends with at least 1 trailing space so the code doesn't touch the closing `º`. Titles can start with all-caps words (e.g. `MS-DOS Software`, `BBC Micro`) — that's fine; the visual column position is what matters, not the case of the first letter.
 
 Notes:
 
