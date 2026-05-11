@@ -1,6 +1,6 @@
 # Emulators
 
-Eight emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running, they need no network — every byte is on the same origin.
+13 emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
@@ -9,9 +9,14 @@ Eight emulators are copied under `emulators/` with bundled local ROMs/discs/cart
 | `emulators/jsnes/` | NES | bfirsh/jsnes v2.1.0 | `dist/jsnes.min.js` (~135 KB) | 10× `.nes` in `roms/` |
 | `emulators/genesis/` | Sega Genesis | lrusso/Genesis (Emscripten port of PicoDrive) | `Genesis.min.js` (~2.1 MB) | 10× `.bin` in `roms/` |
 | `emulators/javatari/` | Atari 2600 | ppeccin/javatari.js v5.0.4 | `javatari.js` | 10× `.a26` in `roms/` |
+| `emulators/js7800/` | Atari 7800 | raz0red/JS7800 v0.0.9 | `js/js7800.min.js` + `js/bupboop.wasm` (YM-2151 sound chip, ~590 KB) | 10× `.a78` in `roms/` |
 | `emulators/jsdos/` | MS-DOS | caiiiycuk/js-dos v7.0.0 | `js-dos.js` + `wdosbox.wasm` | 10 flat titles + DUKE submenu (3) + KEEN submenu (7) — 20 `.jsdos` bundles in `bundles/` |
 | `emulators/webmsx/` | MSX / MSX2 / MSX2+ | ppeccin/WebMSX (mirror of webmsx.org) | Single 5 MB `index.html` (engine + UI + BIOSes inlined) | 10× MSX1 zips in `games/msx1/` + 10× MSX2 zips in `games/msx2/` |
 | `emulators/jsvecx/` | GCE Vectrex (Smith Engineering, 1982) | DrSnuggles/jsvecx (raz0red's JS port of Valavan Manohararajah's VecX) | `index.html` + `js/jsvecx.js` (~31 MB total) | ~100 commercial+homebrew `.bin` organised by publisher/author folder under `roms/` |
+| `emulators/estyjs/` | Atari ST | Kai Eckert / Darren Coles' EstyJS 2.0 (GPL-2.0+) | 14 pure-JS modules in `estyjs/` (~456 KB) + `etos256us.img` (EmuTOS) | 10× `.st` floppy images in `disks/` |
+| `emulators/jsspeccy/` | Sinclair Spectrum | Matt Westcott / gasman's JSSpeccy 3 v3.2 (GPL-3.0) | WASM Z80 core in Web Worker (`jsspeccy-core.wasm` 139 KB + `jsspeccy-worker.js`) + `jsspeccy.js` shell | 10× `.z80` snapshots in `games/`, 5 ROMs + 5 tape-loader SZX in `jsspeccy/` |
+| `emulators/jtyone/` | Sinclair ZX81 | Simon Holdsworth's JtyOne (port of Mike Wynne's EightyOne) | Pure-JS Z80 core `zx81_emu.js` (141 KB) + `roms/zx81.rom` (8 KB) | 10× `.p.hex` tapes in `tapes/` (raw bytes hex-encoded — JtyOne's load format) |
+| `emulators/xroar/` | Tandy Color Computer | Ciaran Anscomb's XRoar v1.10 (GPL-3.0+) | `xroar.js` (180 KB) + `xroar.wasm` (1.2 MB) + 9 system ROMs | 10× `.ccc` cartridges in `roms/` |
 
 ## How a game launches
 
@@ -24,7 +29,7 @@ URL patterns vary by emulator:
 
 | Emulator | URL pattern |
 |----------|-------------|
-| `jsnes`, `genesis`, `javatari`, `jsdos` | `../emulators/<name>/play.html?game=<key>` — wrapper reads `?game=<key>`, looks up `{title, rom}` in `games.json`, fetches `roms/<key>.<ext>` (or `bundles/<key>.jsdos`), starts the emulator |
+| `jsnes`, `genesis`, `javatari`, `js7800`, `jsdos`, `estyjs`, `jsspeccy`, `jtyone`, `xroar` | `../emulators/<name>/play.html?game=<key>` — wrapper reads `?game=<key>`, looks up `{title, rom}` in `games.json`, fetches the ROM, starts the emulator |
 | `jsbeeb` | `../emulators/jsbeeb/dist/?disc1=<publisher>/<title>.ssd&autoboot` — `?autoboot` triggers `*EXEC !BOOT`; drop it to land at the BASIC `>` prompt |
 | `archimedes-live` | `../emulators/archimedes-live/#disc=<catalogue-id>&autoboot` — uses URL hash (not query string); `<catalogue-id>` is looked up in the bundled `software/software.json` and per-title `ff-ms` is honoured automatically so games skip the RISC OS boot |
 | `webmsx` | `../emulators/webmsx/?ROM=games/<sub>/<name>.zip[&M=MSX1]` — WebMSX auto-detects the cartridge mapper; MSX1 menu adds `&M=MSX1` for authentic 8KB BIOS; SD Snatcher uses `?ANY=…` because its zip contains 4 .DSK images, not a cart ROM |
@@ -34,7 +39,7 @@ URL patterns vary by emulator:
 
 Each self-hosted emulator's GAMES menu has a "boot a clean machine" entry as item N+1:
 
-- **PROMPT** for command-line systems — labels match what the user actually sees: `BBC` boots to BBC BASIC `>`, `MSX1`/`MSX2` boots to MSX BASIC `Ok`.
+- **PROMPT** for command-line systems — labels match what the user actually sees: `BBC` boots to BBC BASIC `>`, `MSX1`/`MSX2` boots to MSX BASIC `Ok`, `COCO` boots to Color BASIC.
 - **DESKTOP** for GUI systems — only `archimedes-live` so far, boots a stock A3000 to the RISC OS desktop.
 
 Convention going forward: PROMPT for `>` / `Ok` style command-line, DESKTOP for graphical OS shells.
@@ -43,22 +48,24 @@ Convention going forward: PROMPT for `>` / `Ok` style command-line, DESKTOP for 
 
 Same recipe each time:
 
-1. **Copy** the emulator's deployed bundle into `emulators/<name>/` (mirror with `wget` if it's hosted, or build from source if you must — archimedes-live and webmsx were both straightforward `wget` mirrors of the public deployment). Drop the upstream `node_modules`, the inner `.git`, and any `.gitignore` that excludes deploy artefacts (e.g. `*.ssd`, `/dist`).
+1. **Copy** the emulator's deployed bundle into `emulators/<name>/` (mirror with `wget` if it's hosted, or build from source if you must). Drop the upstream `node_modules`, the inner `.git`, any `.gitignore` that excludes deploy artefacts, and any upstream `README.md` / dev tooling (`.claude/`, source-map `.map` files, etc.).
 2. **Strip telemetry** from the source's `index.html` *before* deploying (jsbeeb and webmsx both shipped Google Analytics; we removed both).
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy the block verbatim from any existing emulator page; it's identical across the project.
-4. **Write `play.html`** if the emulator needs a key-based launcher (NES, Genesis, Atari 2600, jsdos pattern). Skip this if the emulator's own page already accepts URL params (BBC, Archimedes, WebMSX patterns). For wrappers:
+4. **Write `play.html`** if the emulator needs a key-based launcher. Skip this if the emulator's own page already accepts URL params (BBC, Archimedes, WebMSX, JSVecX patterns). For wrappers:
    - reads `?game=<key>`,
    - fetches `games.json`,
    - looks up `{title, rom}`,
    - boots the emulator with that ROM.
-
-   Use absolute paths via `location.pathname.replace(/[^/]*$/, "")` for any framework that does its own path mangling (EmulatorJS's loader does — bit us once).
-5. **Bundle the ROMs** under `emulators/<name>/<roms-dir>/`. archive.org and most preservation sites (e.g. `file-hunter.com` for MSX, `files-archi.medes.live` for Archimedes) don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
+5. **Bundle the ROMs** under `emulators/<name>/<roms-dir>/`. archive.org and most preservation sites don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
 6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the gold-standard 45-char CP437 box format with 10 titles + a PROMPT/DESKTOP entry.
 
 ## Multi-model platforms
 
-Some platforms have multiple machines under the same vendor — e.g. ATARI has 800XL and ST as siblings, ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape. SMITH-ENG currently has only one entry (VECTREX) but keeps the parent-menu shape against future expansion.
+Some platforms have multiple machines under the same vendor — e.g. ATARI has 2600 / 7800 / 800XL / ST as siblings (4 of them — 800XL is a placeholder), ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2, SINCLAIR has SPECTRUM and ZX81. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape. SMITH-ENG currently has only one entry (VECTREX) but keeps the parent-menu shape against future expansion.
+
+## Placeholder sub-systems
+
+Five sub-systems remain in the navigation without a local emulator: Intellivision (INTV), ColecoVision (CVISION), Magnavox Odyssey 2 (ODYSSEY2), Commodore 64 (C64), and Atari 800XL. Each has a navigation shell but its `GAMES` menu collapses to a single `(No locally-hosted titles yet)` line + Back option. Categories stay visible so future local-emulator additions can drop into existing slots without restructuring.
 
 ## Submenu pattern (DOS\DUKE, DOS\KEEN)
 
@@ -70,7 +77,7 @@ Same hierarchical idea applied to a single emulator: a single menu entry can pro
 `?disc1=path/file.zip` falls through to the `default:` branch in `loadDiscImage()` (`main.js`), which calls `fdc.load("discs/" + path)` and hands raw bytes to `discFor()`. Only the `sth:` / `http:` / `https:` schemas unzip. Workaround: extract the inner `.ssd` from each upstream `.zip` and serve that raw — URL becomes `?disc1=<path>.ssd&autoboot`.
 
 **Copied `.gitignore` files silently exclude deploy artefacts.**
-`emulators/jsbeeb/.gitignore` had `/dist` (upstream's build-artefact rule); `dist/discs/.gitignore` had `*.ssd` (anti-piracy guard). Both meant the deployed jsbeeb on GitHub was actually broken for several commits — only worked locally where the files existed on disk. When copying an upstream tree, audit every `.gitignore` it ships.
+`emulators/jsbeeb/.gitignore` had `/dist` (upstream's build-artefact rule); `dist/discs/.gitignore` had `*.ssd` (anti-piracy guard). Both meant the deployed jsbeeb on GitHub was actually broken for several commits — only worked locally where the files existed on disk. When copying an upstream tree, audit every `.gitignore` it ships and delete them.
 
 **Cross-origin ROM fetch is consistently blocked.**
 Tested for archi.medes.live's `files-archi.medes.live` (no CORS), file-hunter's `file-hunter.com/MSX/` (no CORS), archive.org direct downloads (varies — some allow, some 401). Always mirror locally; don't rely on runtime CORS fetches. WebMSX's local-domain fallback (`SOFTWARE_BASE_DEV='software/'`, `ROM_BASE_DEV='emu/roms/'`) and Arculator's equivalent are both lifesavers — neither needed a source patch when self-hosted off-domain.
@@ -79,26 +86,36 @@ Tested for archi.medes.live's `files-archi.medes.live` (no CORS), file-hunter's 
 Its `data/loader.js` prepends `"../"` to relative `EJS_pathtodata`, which conflicts with how dynamic-import vs. document-relative paths resolve, blank-screening silently. JSNES's pure-JS API was a half-hour drop-in instead.
 
 **archive.org collection access varies.**
-`nintendo-entertainment-system-nes-roms-europeusa` and `sega-genesis-romset-ultra-usa` allow direct file download via `https://archive.org/download/<item>/<path>`. Some other items return 401/403 (auth-gated). Probe with `curl -I` before scripting bulk downloads.
+`nintendo-entertainment-system-nes-roms-europeusa` and `sega-genesis-romset-ultra-usa` allow direct file download via `https://archive.org/download/<item>/<path>`. Some other items return 401/403 (auth-gated). Many items intermittently return tiny HTML 500 pages instead of the file — fall back to `https://archive.org/cors/<item>/<path>` for those. Probe with `curl -I` before scripting bulk downloads.
 
 **WebMSX bundles everything inline.**
-The deployed `index.html` is ~5 MB with the engine, UI, and commercial MSX/MSX2/MSX2+ BIOSes all baked in as JS. Mirror is just that one file plus the manifest, cache.manifest, and two icons — no separate `.wasm` to chase. Strip the inline Google Analytics block (find the `(function(i,s,o,g,r,a,m){…})` snippet and replace with a `/* GA stripped */` comment).
+The deployed `index.html` is ~5 MB with the engine, UI, and commercial MSX/MSX2/MSX2+ BIOSes all baked in as JS. Mirror is just that one file plus the manifest, cache.manifest, and two icons — no separate `.wasm` to chase. Strip the inline Google Analytics block.
 
 **MSX2 disk titles need `?ANY=` not `?ROM=`.**
 SD Snatcher's zip contains 4 .DSK images (3 game disks + USERDISK), not a cart ROM. WebMSX's `?ROM=` parameter assumes cartridges; `?ANY=` (alias for `AUTODETECT_URL`) inspects the contents and routes multi-disk zips to the Drive Stack so the user can swap mid-game.
 
 **JSVecX seamless.html only works inside an iframe.**
-The seamless launcher does load ROMs correctly (HTTP fetch succeeds, switchRom runs, `loadRom("roms/<path>.bin")` is called) but renders the canvas at zero size in a standalone tab — the sizer races with init and ends up shrinking the canvas to nothing. Always link `index.html?rom=…` (the bundle's full UI) instead. Validated headlessly: index.html with `?rom=Commercial/Mine Storm_1982` loads canvas at 324×403 with the Mine Storm overlay PNG; same URL on seamless.html shows blank.
+The seamless launcher does load ROMs correctly but renders the canvas at zero size in a standalone tab — the sizer races with init and ends up shrinking the canvas to nothing. Always link `index.html?rom=…` (the bundle's full UI) instead.
+
+**JS7800's bupboop.wasm dependency is invisible from the script tags.**
+The upstream `js/` directory ships `bupboop.wasm` (~590 KB YM-2151 sound chip emulator) referenced by `bupboop.js` but never listed in `index.html`'s `<script>` tags. Without it: `RuntimeError: abort(both async and sync fetching of the wasm failed)` on every cart load. Probe the upstream `js/` dir for sibling assets, not just the script tags. Also: `roms/romlist-homebrew.json` 404 is harmless — site.min.js looks for the upstream demo's homebrew cartlist; we don't ship one.
+
+**XRoar bundles the WASM but not the system ROMs.**
+Despite "free open-source replacement ROMs" claims, the WASM does NOT ship them — slots come up `(unpopulated) CRC32 INVALID` until the BASIC ROM files are mirrored alongside. Also requires a `Module.locateFile` shim to strip leading slashes (WASM requests system ROMs via absolute paths like `/d64_1.rom`). And: upstream defines 15 `ui_*` callback functions the WASM invokes for UI updates — without them, you get `Uncaught ReferenceError: ui_menu_clear is not defined` and the emulator silently halts. Stub all 15 as no-ops if you're not rendering the upstream UI panels.
+
+**JtyOne loads tapes from custom `.hex` format, not `.p`.**
+JtyOne's loader expects raw bytes encoded as a continuous ASCII hex string. Build with `xxd -p file.p | tr -d '\n' > file.p.hex`. The original `.p` files aren't fetched at runtime — only the `.hex` companions. Also: `FileToLoad` opens system-ROM URLs with a hardcoded leading slash (`"/" + this.fileName`); patch `zx81_emu.js` to drop the leading slash so paths resolve relative to the emulator dir. And: the error path references `statusLabel` which is undefined in upstream — masks all the actual loading errors until the absolute-path bug is fixed.
+
+**JSSpeccy 3 always shows a play-button overlay despite `autoStart:true`.**
+Web Audio can't start without a user gesture (browser autoplay policy). The "play" overlay is unavoidable across emulators that use audio; not a bug.
 
 **Microvision attempted and dropped.**
-The bundled JS Microvision emulators all only emulate ONE of the two CPUs the system shipped with: Berrry-app does Intel 8021, Paul Robson's MVEM does TMS1100. Picking one strands the other half of the library. Berrry plus Robson's homebrew was tried first — the bundled ROMs are TMS1100, the bundled emulator only does 8021, so the CPU "ran" garbage opcodes and nothing reached the LCD. Until a JS emulator covers both CPUs (or until a TMS1100 JS port is built and Robson's ROMs are paired with it), Microvision sits out. SMITH-ENG keeps a single-system parent menu shape (one VECTREX row) for if/when this changes.
+The bundled JS Microvision emulators all only emulate ONE of the two CPUs the system shipped with: Berrry-app does Intel 8021, Paul Robson's MVEM does TMS1100. Picking one strands the other half of the library. Until a JS emulator covers both CPUs, Microvision sits out. SMITH-ENG keeps a single-system parent menu shape (one VECTREX row) for if/when this changes.
 
 ## Testing changes
 
 ```sh
-python3 -m http.server 8765
+./serve.sh        # or: python3 -m http.server 8765
 ```
 
 After editing `fs.js` or any emulator wrapper, **hard-refresh** the prompt page (Ctrl+Shift+R). Browsers aggressively cache `fs.js` between visits.
-
-For BBC Micro there's a headless test harness from upstream at `emulators/jsbeeb/.claude/skills/emulator/SKILL.md`. It needs the upstream dev tree (`src/`, plus `npm install sharp`) which we strip in the deploy build, so re-clone fresh if you want to drive the BBC headlessly.

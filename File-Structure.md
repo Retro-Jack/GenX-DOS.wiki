@@ -2,39 +2,46 @@
 
 ```
 genx-dos/
-├── README.md                  one-page entry point
+├── README.md                 one-page entry point
 ├── CHANGELOG.md
-├── index.html                 fake BIOS POST → redirects to prompt/
+├── serve.sh                  starts local http.server, opens browser
+├── index.html                <meta refresh> to prompt/
 ├── favicon.ico
-├── make_fonts.py              generates f12.N.png palette variants
+├── make_fonts.py             generates f12.N.png palette variants
 │
-├── prompt/                    the DOS terminal
+├── prompt/                   the DOS terminal
 │   ├── index.html
 │   ├── favicon.ico
 │   ├── animated_favicon1.gif
 │   ├── javascript/
-│   │   ├── globals.js         shared state (palette, paths, flags)
-│   │   ├── goFontGo.js        builds the 256 CSS rules
-│   │   ├── classUtils.js      add/remove/test class helpers
-│   │   ├── keyboard.js        keypress / keydown handlers
-│   │   ├── terminal.js        echo, executeBatch, prompt rendering
-│   │   ├── fs.js              the virtual C: drive
-│   │   ├── commands-core.js   handleCmd, dir, type, etc.
-│   │   ├── commands.js        echo, cd, cls, setcol, easter eggs
-│   │   └── init.js            entry point
+│   │   ├── globals.js        shared state (palette, paths, flags)
+│   │   ├── goFontGo.js       builds the 256 CSS rules
+│   │   ├── classUtils.js     add/remove/test class helpers
+│   │   ├── keyboard.js       keypress / keydown handlers
+│   │   ├── terminal.js       echo, executeBatch, prompt rendering
+│   │   ├── fs.js             the virtual C: drive
+│   │   ├── commands-core.js  dir, cd, type, attemptExec, handleCmd
+│   │   ├── commands.js       echo, cls, setcol, help, easter eggs
+│   │   └── init.js           entry point + AMIBIOS POST animation
 │   └── img/
-│       ├── f12.7.png          master sprite sheet (light grey)
-│       └── f12.<0-15>.png     CGA palette variants
+│       ├── ami-logo.png      AMIBIOS POST logo
+│       ├── f12.7.png         master sprite sheet (light grey)
+│       └── f12.<0-15>.png    CGA palette variants
 │
 └── emulators/
-    ├── jsbeeb/                BBC Micro       (copied from mattgodbolt/jsbeeb)
-    ├── archimedes-live/       Acorn Archimedes (mirror of pdjstone/archimedes-live)
-    ├── jsnes/                 NES             (copied from bfirsh/jsnes)
-    ├── genesis/               Sega Genesis    (copied from lrusso/Genesis)
-    ├── javatari/              Atari 2600      (copied from ppeccin/javatari.js)
-    ├── jsdos/                 MS-DOS          (copied from caiiiycuk/js-dos)
-    ├── webmsx/                MSX/MSX2/MSX2+  (mirror of ppeccin/WebMSX)
-    └── jsvecx/                Vectrex         (copied from DrSnuggles/jsvecx)
+    ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
+    ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
+    ├── jsnes/                NES              (copied from bfirsh/jsnes)
+    ├── genesis/              Sega Genesis     (copied from lrusso/Genesis)
+    ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
+    ├── js7800/               Atari 7800       (copied from raz0red/JS7800)
+    ├── jsdos/                MS-DOS           (copied from caiiiycuk/js-dos)
+    ├── webmsx/               MSX/MSX2/MSX2+   (mirror of ppeccin/WebMSX)
+    ├── jsvecx/               Vectrex          (copied from DrSnuggles/jsvecx)
+    ├── estyjs/               Atari ST         (copied from kaiec/EstyJS + EmuTOS)
+    ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
+    ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
+    └── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
 ```
 
 ## Per-emulator layout
@@ -46,18 +53,25 @@ genx-dos/
 | `jsnes/`  | `dist/jsnes.min.js` | `play.html` | `roms/*.nes` |
 | `genesis/` | `Genesis.min.js` | `play.html` | `roms/*.bin` |
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
+| `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~100 ROMs total) |
+| `estyjs/` | 14 inlined JS modules + `etos256us.img` (EmuTOS) | `play.html` | `disks/*.st` |
+| `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
+| `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
+| `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
 
-Each `play.html`-based emulator (NES, Genesis, Atari 2600, jsdos) also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx) take all their config via query string or hash and need no per-site wrapper.
+Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
 ## Notes on individual files
 
 | File | Purpose |
 |------|---------|
-| `index.html` | 4-second BIOS POST animation, then `<meta refresh>` to `prompt/` |
+| `index.html` (repo root) | `<meta refresh>` to `prompt/` — the POST animation lives in the prompt page now |
 | `prompt/index.html` | Loads the JS modules in order, hosts the terminal `<div>` |
+| `prompt/img/ami-logo.png` | AMIBIOS POST splash logo |
 | `prompt/img/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
 | `prompt/img/f12.<N>.png` | Pre-tinted variant for CGA palette index N |
 | `make_fonts.py` | One-shot PIL script that tints `f12.7.png` into the other variants |
+| `serve.sh` | `python3 -m http.server 8765` wrapper that also opens the browser |

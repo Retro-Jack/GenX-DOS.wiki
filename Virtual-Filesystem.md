@@ -12,29 +12,36 @@ C:\
     ├── DOS\              MS-DOS games (self-hosted, jsdos)
     │   ├── DUKE\         Duke Nukem 1, II, 3D
     │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
-    ├── CONSOLE\          ATARI (2600 / 5200 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
-    │                     MATTEL (Intellivision) / COLECO (CVision) / MAGNAVOX (Odyssey 2) /
+    ├── CONSOLE\          ATARI (2600 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
+    │                     MATTEL (INTV) / COLECO (CVISION) / MAGNAVOX (ODYSSEY2) /
     │                     SMITH-ENG (VECTREX)
     └── HOMECOMP\         ACORN (BBC / ARCHIMDS) / COMMODRE (C64) /
                           ATARI (800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
-                          TANDY (CoCo) / MSX (MSX1 / MSX2)
+                          TANDY (COCO) / MSX (MSX1 / MSX2)
 ```
 
-## Self-hosted vs externally-linked systems
+## Self-hosted vs placeholder systems
 
-| System | Status | Backing emulator |
-|--------|--------|------------------|
-| DOS | self-hosted | jsdos (`emulators/jsdos/`) |
-| CONSOLE → NINTENDO → NES | self-hosted | JSNES (`emulators/jsnes/`) |
-| CONSOLE → SEGA → GENESIS | self-hosted | lrusso/Genesis (`emulators/genesis/`) |
-| CONSOLE → ATARI → 2600 | self-hosted | javatari.js (`emulators/javatari/`) |
-| HOMECOMP → ACORN → BBC | self-hosted | jsbeeb (`emulators/jsbeeb/`) |
-| HOMECOMP → ACORN → ARCHIMDS | self-hosted | archimedes-live (`emulators/archimedes-live/`) |
-| HOMECOMP → MSX → MSX1 / MSX2 | self-hosted | WebMSX (`emulators/webmsx/`) |
-| CONSOLE → SMITH-ENG → VECTREX | self-hosted | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
-| All other CONSOLE / HOMECOMP systems | external link | game-specific URLs on third-party sites |
+All 13 self-hosted systems run their games locally — every byte of ROM is on the same origin. The remaining 5 systems are placeholders without an emulator yet.
 
-Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
+| System | Backing emulator |
+|--------|------------------|
+| DOS | jsdos (`emulators/jsdos/`) |
+| CONSOLE → NINTENDO → NES | JSNES (`emulators/jsnes/`) |
+| CONSOLE → SEGA → GENESIS | lrusso/Genesis (`emulators/genesis/`) |
+| CONSOLE → ATARI → 2600 | javatari.js (`emulators/javatari/`) |
+| CONSOLE → ATARI → 7800 | JS7800 (`emulators/js7800/`) |
+| CONSOLE → SMITH-ENG → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
+| HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
+| HOMECOMP → ACORN → ARCHIMDS | archimedes-live (`emulators/archimedes-live/`) |
+| HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
+| HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
+| HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
+| HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
+| HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
+| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2, C64, 800XL |
+
+Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
 
 See [[Emulators]] for the integration recipe and how to add more systems.
 

@@ -33,7 +33,7 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 
 ## Stub commands
 
-These print a one-line tongue-in-cheek response and do nothing else: `exit`, `del`, `rmdir`, `format`, `chkdsk`, `edlin`, `edit`, `debug`, `attrib`, `quit`. `help` prints a hint.
+These print a one-line tongue-in-cheek response and do nothing else: `exit`, `del`, `rmdir`, `format`, `chkdsk`, `edlin`, `edit`, `debug`, `attrib`, `quit`. `help` prints the full command reference (the text on this wiki page, baked into `commands.js`).
 
 Source: `prompt/javascript/commands.js`.
 
