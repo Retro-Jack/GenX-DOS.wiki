@@ -22,7 +22,7 @@ C:\
 
 ## Self-hosted vs placeholder systems
 
-All 13 self-hosted systems run their games locally — every byte of ROM is on the same origin. The remaining 5 systems are placeholders without an emulator yet.
+All 14 self-hosted systems run their games locally — every byte of ROM is on the same origin. The remaining 4 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -34,12 +34,13 @@ All 13 self-hosted systems run their games locally — every byte of ROM is on t
 | CONSOLE → SMITH-ENG → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
 | HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
 | HOMECOMP → ACORN → ARCHIMDS | archimedes-live (`emulators/archimedes-live/`) |
+| HOMECOMP → ATARI → 800XL | atari800 v5.2.0 built to WASM + AltirraOS-XL (`emulators/atari800/`) |
 | HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
 | HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
-| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2, C64, 800XL |
+| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2, C64 |
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
 

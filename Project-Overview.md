@@ -20,4 +20,4 @@ GenX-DOS is a static page that recreates a 1990s DOS prompt in the browser. Visi
 - Pure HTML + JavaScript. No build step, no frameworks, no dependencies.
 - Each visible character is its own `<div>` styled with a CSS background-position into a 12×12 CP437 sprite sheet.
 - The virtual filesystem is a JS object tree (`prompt/javascript/fs.js`).
-- 13 copied emulators live under `emulators/` with bundled local ROMs/discs/cartridges — BBC Micro, Acorn Archimedes, NES, Sega Genesis, Atari 2600, Atari 7800, MS-DOS, MSX (MSX1/MSX2/MSX2+), GCE Vectrex, Atari ST, Sinclair Spectrum, Sinclair ZX81, and Tandy CoCo. See [[Emulators]].
+- 14 copied emulators live under `emulators/` with bundled local ROMs/discs/cartridges — BBC Micro, Acorn Archimedes, NES, Sega Genesis, Atari 2600, Atari 7800, MS-DOS, MSX (MSX1/MSX2/MSX2+), GCE Vectrex, Atari ST, Sinclair Spectrum, Sinclair ZX81, Tandy CoCo, and Atari 800XL. See [[Emulators]].

@@ -21,6 +21,29 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 |---------|--------------|
 | `<filename>` | Execute. `link:` opens the URL in a new tab; `data:` runs as a batch script |
 | `type <file>` | Print the file's `data` (or `link`) to the screen |
+| `find <word>` | Search the whole virtual FS for games (`.bat` launchers) and emulator menus (sub-directories) whose name or short code matches the query at a word boundary. Reports two sections — `GAMES` and `MENUS` — each with code + title + full path. Cross-references numbered `.bat` shortcuts so launchers like `smb.bat` are findable by their menu-displayed title (`Super Mario Bros.`). |
+| `find "<phrase>"` | Multi-word queries must be wrapped in double quotes. Bare-spaced input is rejected with a hint that re-quotes the input. |
+
+### `find` example
+
+```
+C:\>find duke
+
+Searching for "duke"...
+4 matches found.
+
+GAMES (3)
+  DUKE1      Duke Nukem (1991)
+             C:\EMULATORS\DOS\DUKE
+  DUKE2      Duke Nukem II (1993)
+             C:\EMULATORS\DOS\DUKE
+  DUKE3D     Duke Nukem 3D (1996)
+             C:\EMULATORS\DOS\DUKE
+
+MENUS (1)
+  DUKE       Duke Nukem
+             C:\EMULATORS\DOS
+```
 
 ## Display
 

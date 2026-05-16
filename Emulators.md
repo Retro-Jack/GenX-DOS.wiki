@@ -1,6 +1,6 @@
 # Emulators
 
-13 emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
+14 emulators are copied under `emulators/` with bundled local ROMs/discs/cartridges. Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
@@ -13,6 +13,7 @@
 | `emulators/jsdos/` | MS-DOS | caiiiycuk/js-dos v7.0.0 | `js-dos.js` + `wdosbox.wasm` | 10 flat titles + DUKE submenu (3) + KEEN submenu (7) — 20 `.jsdos` bundles in `bundles/` |
 | `emulators/webmsx/` | MSX / MSX2 / MSX2+ | ppeccin/WebMSX (mirror of webmsx.org) | Single 5 MB `index.html` (engine + UI + BIOSes inlined) | 10× MSX1 zips in `games/msx1/` + 10× MSX2 zips in `games/msx2/` |
 | `emulators/jsvecx/` | GCE Vectrex (Smith Engineering, 1982) | DrSnuggles/jsvecx (raz0red's JS port of Valavan Manohararajah's VecX) | `index.html` + `js/jsvecx.js` (~31 MB total) | ~100 commercial+homebrew `.bin` organised by publisher/author folder under `roms/` |
+| `emulators/atari800/` | Atari 800XL | atari800/atari800 v5.2.0 (GPL-2.0+) — built from source to WASM via emscripten | `atari800.js` (186 KB) + `atari800.wasm` (1.7 MB), AltirraOS-XL 3.41 baked in (no copyrighted Atari OS ROM needed) | 9× `.atr` disks + 1× `.rom` cart in `roms/`; 10 first-in-series Atari 8-bit classics |
 | `emulators/estyjs/` | Atari ST | Kai Eckert / Darren Coles' EstyJS 2.0 (GPL-2.0+) | 14 pure-JS modules in `estyjs/` (~456 KB) + `etos256us.img` (EmuTOS) | 10× `.st` floppy images in `disks/` |
 | `emulators/jsspeccy/` | Sinclair Spectrum | Matt Westcott / gasman's JSSpeccy 3 v3.2 (GPL-3.0) | WASM Z80 core in Web Worker (`jsspeccy-core.wasm` 139 KB + `jsspeccy-worker.js`) + `jsspeccy.js` shell | 10× `.z80` snapshots in `games/`, 5 ROMs + 5 tape-loader SZX in `jsspeccy/` |
 | `emulators/jtyone/` | Sinclair ZX81 | Simon Holdsworth's JtyOne (port of Mike Wynne's EightyOne) | Pure-JS Z80 core `zx81_emu.js` (141 KB) + `roms/zx81.rom` (8 KB) | 10× `.p.hex` tapes in `tapes/` (raw bytes hex-encoded — JtyOne's load format) |
@@ -29,7 +30,7 @@ URL patterns vary by emulator:
 
 | Emulator | URL pattern |
 |----------|-------------|
-| `jsnes`, `genesis`, `javatari`, `js7800`, `jsdos`, `estyjs`, `jsspeccy`, `jtyone`, `xroar` | `../emulators/<name>/play.html?game=<key>` — wrapper reads `?game=<key>`, looks up `{title, rom}` in `games.json`, fetches the ROM, starts the emulator |
+| `jsnes`, `genesis`, `javatari`, `js7800`, `jsdos`, `estyjs`, `jsspeccy`, `jtyone`, `xroar`, `atari800` | `../emulators/<name>/play.html?game=<key>` — wrapper reads `?game=<key>`, looks up `{title, rom}` in `games.json`, fetches the ROM, starts the emulator. For `atari800`, `games.json` entries can include a `cartType` field — the wrapper passes `-cart-type N -cart /game.rom` for headerless cart dumps (e.g. Star Raiders `cartType:1` = Standard 8KB) and `/game.atr` for disk images. |
 | `jsbeeb` | `../emulators/jsbeeb/dist/?disc1=<publisher>/<title>.ssd&autoboot` — `?autoboot` triggers `*EXEC !BOOT`; drop it to land at the BASIC `>` prompt |
 | `archimedes-live` | `../emulators/archimedes-live/#disc=<catalogue-id>&autoboot` — uses URL hash (not query string); `<catalogue-id>` is looked up in the bundled `software/software.json` and per-title `ff-ms` is honoured automatically so games skip the RISC OS boot |
 | `webmsx` | `../emulators/webmsx/?ROM=games/<sub>/<name>.zip[&M=MSX1]` — WebMSX auto-detects the cartridge mapper; MSX1 menu adds `&M=MSX1` for authentic 8KB BIOS; SD Snatcher uses `?ANY=…` because its zip contains 4 .DSK images, not a cart ROM |
@@ -39,8 +40,8 @@ URL patterns vary by emulator:
 
 Each self-hosted emulator's GAMES menu has a "boot a clean machine" entry as item N+1:
 
-- **PROMPT** for command-line systems — labels match what the user actually sees: `BBC` boots to BBC BASIC `>`, `MSX1`/`MSX2` boots to MSX BASIC `Ok`, `COCO` boots to Color BASIC.
-- **DESKTOP** for GUI systems — only `archimedes-live` so far, boots a stock A3000 to the RISC OS desktop.
+- **PROMPT** / **BASIC** for command-line systems — labels match what the user actually sees: `BBC` boots to BBC BASIC `>`, `MSX1`/`MSX2` boots to MSX BASIC `Ok`, `COCO` boots to Color BASIC, `800XL` boots to AltirraOS-XL `READY` (entry label: `BASIC`).
+- **DESKTOP** for GUI systems — `archimedes-live` boots a stock A3000 to the RISC OS desktop; `estyjs` boots EmuTOS.
 
 Convention going forward: PROMPT for `>` / `Ok` style command-line, DESKTOP for graphical OS shells.
 
@@ -61,11 +62,11 @@ Same recipe each time:
 
 ## Multi-model platforms
 
-Some platforms have multiple machines under the same vendor — e.g. ATARI has 2600 / 7800 / 800XL / ST as siblings (4 of them — 800XL is a placeholder), ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2, SINCLAIR has SPECTRUM and ZX81. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape. SMITH-ENG currently has only one entry (VECTREX) but keeps the parent-menu shape against future expansion.
+Some platforms have multiple machines under the same vendor — e.g. ATARI has 2600 / 7800 / 800XL / ST as siblings, ACORN has BBC and ARCHIMDS, MSX has MSX1 and MSX2, SINCLAIR has SPECTRUM and ZX81. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree shape. SMITH-ENG currently has only one entry (VECTREX) but keeps the parent-menu shape against future expansion.
 
 ## Placeholder sub-systems
 
-Five sub-systems remain in the navigation without a local emulator: Intellivision (INTV), ColecoVision (CVISION), Magnavox Odyssey 2 (ODYSSEY2), Commodore 64 (C64), and Atari 800XL. Each has a navigation shell but its `GAMES` menu collapses to a single `(No locally-hosted titles yet)` line + Back option. Categories stay visible so future local-emulator additions can drop into existing slots without restructuring.
+Four sub-systems remain in the navigation without a local emulator: Intellivision (INTV), ColecoVision (CVISION), Magnavox Odyssey 2 (ODYSSEY2), and Commodore 64 (C64). Each has a navigation shell but its `GAMES` menu collapses to a single `(No locally-hosted titles yet)` line + Back option. Categories stay visible so future local-emulator additions can drop into existing slots without restructuring.
 
 ## Submenu pattern (DOS\DUKE, DOS\KEEN)
 
@@ -111,6 +112,12 @@ Web Audio can't start without a user gesture (browser autoplay policy). The "pla
 
 **Microvision attempted and dropped.**
 The bundled JS Microvision emulators all only emulate ONE of the two CPUs the system shipped with: Berrry-app does Intel 8021, Paul Robson's MVEM does TMS1100. Picking one strands the other half of the library. Until a JS emulator covers both CPUs, Microvision sits out. SMITH-ENG keeps a single-system parent menu shape (one VECTREX row) for if/when this changes.
+
+**atari800: no pre-built WASM port exists, so we built our own.**
+Three off-the-shelf options were ruled out before building from source: **jsA8E** (`AnimaInCorpore/A8E`, live at jsa8e.anides.de) ships no `LICENSE` file in its GitHub repo — all rights reserved by default, can't legally redistribute. **EmulatorJS** ships `a5200` but no `atari800` core. **The official RetroArch emscripten nightly** (`buildbot.libretro.com/nightly/emscripten/RetroArch.7z`, 760 MB) does NOT include atari800 in its ~90-core web build. So we build `atari800/atari800` from source. Configure with the SDL2 software renderer (`--without-opengl` — emscripten's eglCreateContext fails and the canvas stays black), disable host-only features (`--disable-netsio --disable-riodevice --disable-rserial --disable-rnetwork` — they need `clock_gettime` / `TTY_DEV_NAME`), and bake in AltirraOS via `--enable-altirra_bios` (Avery Lee's freely-redistributable open-source OS, falls back automatically when no real ROM is found). Link with `-sUSE_SDL=2 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB` — ASYNCIFY is mandatory because atari800's main loop in `sdl/main.c` is a `for(;;)` that would freeze the browser without it; ASYNCIFY suspends/resumes at `SDL_Delay`. Output: 1.7 MB WASM + 186 KB JS. Custom `play.html` wrapper preloads the ROM into the in-WASM virtual FS via `Module.FS.createPreloadedFile` and passes the path as atari800's first positional arg (autoboots disks) or `-cart` + `-cart-type N` (for raw `.rom` cart dumps).
+
+**Star Raiders is a cartridge masquerading as a disk on archive.org.**
+The `a8b_Star_Raiders_1979_Atari_US_k_file` item ships an 8.7 KB `.atr` that wraps the 8 KB cart binary in an empty-disk container — boots straight into a 6502 CIM at `$A184`. Use `a8b_cart_Star_Raiders_1979_Atari_US/Star_Raiders_1979_Atari_US.rom` (8 KB raw cart) with `cartType:1` (Standard 8KB) in `games.json` so the wrapper passes `-cart-type 1 -cart /game.rom`. Pattern applies to any Atari 8-bit cart-only title — check the `a8b_cart_*` items first.
 
 ## Testing changes
 

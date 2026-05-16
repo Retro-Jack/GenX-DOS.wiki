@@ -20,7 +20,7 @@ genx-dos/
 │   │   ├── keyboard.js       keypress / keydown handlers
 │   │   ├── terminal.js       echo, executeBatch, prompt rendering
 │   │   ├── fs.js             the virtual C: drive
-│   │   ├── commands-core.js  dir, cd, type, attemptExec, handleCmd
+│   │   ├── commands-core.js  dir, cd, type, find, attemptExec, handleCmd
 │   │   ├── commands.js       echo, cls, setcol, help, easter eggs
 │   │   └── init.js           entry point + AMIBIOS POST animation
 │   └── img/
@@ -41,7 +41,8 @@ genx-dos/
     ├── estyjs/               Atari ST         (copied from kaiec/EstyJS + EmuTOS)
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
-    └── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
+    ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
+    └── atari800/             Atari 800XL      (atari800/atari800 v5.2.0, built from source to WASM)
 ```
 
 ## Per-emulator layout
@@ -61,6 +62,7 @@ genx-dos/
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
+| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL baked in via `--enable-altirra_bios`) | `play.html` | `roms/*.atr` + `roms/*.rom` (cart) |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
