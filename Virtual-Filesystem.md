@@ -22,7 +22,7 @@ C:\
 
 ## Self-hosted vs placeholder systems
 
-All 15 self-hosted sub-systems run their games locally — every byte of ROM is on the same origin. The remaining 4 systems are placeholders without an emulator yet.
+All 16 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -41,7 +41,8 @@ All 15 self-hosted sub-systems run their games locally — every byte of ROM is 
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
 | HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
-| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2, C64 |
+| HOMECOMP → COMMODRE → C64 | chips C64 (`emulators/chips-c64/`, floooh/chips-test) |
+| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2 |
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
 
