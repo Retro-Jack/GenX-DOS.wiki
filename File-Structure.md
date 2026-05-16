@@ -29,6 +29,7 @@ genx-dos/
 │       └── f12.<0-15>.png    CGA palette variants
 │
 └── emulators/
+    ├── _shared/             shared CSS for controls.html + corner-link styles
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
     ├── jsnes/                NES              (copied from bfirsh/jsnes)
