@@ -45,6 +45,14 @@ Each self-hosted emulator's GAMES menu has a "boot a clean machine" entry as ite
 
 Convention going forward: PROMPT for `>` / `Ok` style command-line, DESKTOP for graphical OS shells.
 
+## Controls reference pages
+
+Every emulator dir has a `controls.html` documenting the keyboard / joystick mapping for that system (e.g. `emulators/atari800/controls.html` for the Atari 8-bit family, `emulators/jsdos/controls.html` for MS-DOS). Same dark-amber DOS-flavoured style across all 14; each page has a system header, an intro line, a few sections of `<kbd>`-styled key / action tables, and a footer linking back to the GenX-DOS site.
+
+Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). Clicking it opens that emulator's `controls.html` in a new tab. The link sits in the entry HTML itself (`play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones — `jsbeeb`, `archimedes-live`, `webmsx`, `jsvecx`) — **not** in the virtual filesystem. The DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files; HTML stays an in-emulator concept, reachable from the emulator screen rather than from the menu tree.
+
+When adding a new emulator, write its `controls.html` alongside the other site assets and inject the same `.gx-controls-link` snippet into its entry HTML. Don't add a `.bat` for it in `fs.js`.
+
 ## Adding a new emulator
 
 Same recipe each time:

@@ -82,4 +82,6 @@ A node in `fs.js` is `{ name, directories?, files? }` for directories, or one of
 
 Game `.bat` files use `link:` to the emulator wrapper. `menu.bat` and numbered launchers use `data:`.
 
+**No `.html` files in the tree.** The virtual filesystem only lists `.bat` files — game launchers, menu scripts, and the numbered shortcuts that route between them. Auxiliary HTML pages (each emulator's `controls.html`, future bezels, etc.) live on disk under `emulators/<name>/` but are reached from inside the emulator's entry HTML (via a corner link), not from the DOS prompt. Period-correct: a DOS user typing `dir` shouldn't see `.html`.
+
 See [[Customising the Filesystem]] for examples of adding entries.
