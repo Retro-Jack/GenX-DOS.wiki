@@ -62,7 +62,7 @@ genx-dos/
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
-| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL baked in via `--enable-altirra_bios`) | `play.html` | `roms/*.atr` + `roms/*.rom` (cart) |
+| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 10 cart-era titles, sharing `starraid.rom` |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 

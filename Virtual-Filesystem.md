@@ -22,7 +22,7 @@ C:\
 
 ## Self-hosted vs placeholder systems
 
-All 14 self-hosted systems run their games locally — every byte of ROM is on the same origin. The remaining 4 systems are placeholders without an emulator yet.
+All 15 self-hosted sub-systems run their games locally — every byte of ROM is on the same origin. The remaining 4 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -34,7 +34,8 @@ All 14 self-hosted systems run their games locally — every byte of ROM is on t
 | CONSOLE → SMITH-ENG → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
 | HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
 | HOMECOMP → ACORN → ARCHIMDS | archimedes-live (`emulators/archimedes-live/`) |
-| HOMECOMP → ATARI → 800XL | atari800 v5.2.0 built to WASM + AltirraOS-XL (`emulators/atari800/`) |
+| HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
+| HOMECOMP → ATARI → 800XL | atari800 v5.2.0 (`emulators/atari800/`, default → AltirraOS-XL) |
 | HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
