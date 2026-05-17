@@ -44,7 +44,7 @@ genx-dos/
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
     ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
     ├── atari800/             Atari 800XL      (atari800/atari800 v5.2.0, built from source to WASM)
-    └── c64/                  Commodore 64     (iframe wrapper around archive.org's hosted VICE — no local emulator)
+    └── c64/                  Commodore 64     (EmulatorJS + VICE x64 libretro core, self-hosted)
 ```
 
 ## Per-emulator layout

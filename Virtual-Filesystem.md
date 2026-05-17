@@ -41,7 +41,7 @@ All 16 self-hosted sub-systems run their games locally — every byte of game da
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
 | HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
-| HOMECOMP → COMMODRE → C64 | Internet Archive iframe (`emulators/c64/`) — wraps `https://archive.org/embed/<archive_item>`; their hosted VICE emulator + game files |
+| HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — self-hosted; 10 `.d64` disk images, real-time IEC loading, loud authentic 1541 drive sounds during loads |
 | **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2 |
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.

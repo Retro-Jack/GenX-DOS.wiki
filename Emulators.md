@@ -75,7 +75,7 @@ Some platforms have multiple machines under the same vendor — e.g. ATARI has 2
 
 ## Placeholder sub-systems
 
-Four sub-systems remain in the navigation without a local emulator: Intellivision (INTV), ColecoVision (CVISION), Magnavox Odyssey 2 (ODYSSEY2), and Commodore 64 (C64). Each has a navigation shell but its `GAMES` menu collapses to a single `(No locally-hosted titles yet)` line + Back option. Categories stay visible so future local-emulator additions can drop into existing slots without restructuring.
+Three sub-systems remain in the navigation without a local emulator: Intellivision (INTV), ColecoVision (CVISION), and Magnavox Odyssey 2 (ODYSSEY2). Each has a navigation shell but its `GAMES` menu collapses to a single `(No locally-hosted titles yet)` line + Back option. Categories stay visible so future local-emulator additions can drop into existing slots without restructuring.
 
 ## Submenu pattern (DOS\DUKE, DOS\KEEN)
 
