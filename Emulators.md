@@ -59,7 +59,11 @@ When adding a new emulator, write its `controls.html` alongside the other site a
 Same recipe each time:
 
 1. **Copy** the emulator's deployed bundle into `emulators/<name>/` (mirror with `wget` if it's hosted, or build from source if you must). Drop the upstream `node_modules`, the inner `.git`, any `.gitignore` that excludes deploy artefacts, and any upstream `README.md` / dev tooling (`.claude/`, source-map `.map` files, etc.).
-2. **Strip telemetry** from the source's `index.html` *before* deploying (jsbeeb and webmsx both shipped Google Analytics; we removed both).
+2. **Strip telemetry and any other external runtime fetches** from the source's `index.html` and bundled JS/CSS *before* deploying. Patterns to check for (each one has bitten us at least once):
+   - Inline analytics (`gtag(`, `umami`, etc.) — jsbeeb and webmsx both shipped Google Analytics; removed both.
+   - Framework-version checks (`fetch("https://cdn.<framework>.org/.../version.json")`) — EmulatorJS in c64/vic20 ran this on every bootstrap. Patched `checkForUpdates()` to a no-op `return;`.
+   - Hardcoded NetPlay / multiplayer relay servers (Javatari had `SERVER_ADDRESS: "webmsx.azurewebsites.net/"` for keep-alive + WebSocket). Set the address to `""` so any guarded `address && …` short-circuits and the wss:// URL becomes invalid.
+   - CSS web-font `@import` rules pointing at `fonts.googleapis.com` or similar — jsbeeb's Vite-built CSS had a Lato import. Strip the directive; fall through to the existing system-font fallback chain rather than bundle the font locally unless the visual difference matters.
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy the block verbatim from any existing emulator page; it's identical across the project.
 4. **Write `play.html`** if the emulator needs a key-based launcher. Skip this if the emulator's own page already accepts URL params (BBC, Archimedes, WebMSX, JSVecX patterns). For wrappers:
    - reads `?game=<key>`,
