@@ -1,6 +1,6 @@
 # GenX-DOS Wiki
 
-A browser DOS prompt that boots emulators from numbered menus. 15 self-hosted emulator suites (16 sub-systems) bundled locally — nothing fetched at runtime.
+A browser DOS prompt that boots emulators from numbered menus. 14 self-hosted emulator suites bundled locally (15 sub-systems) + 1 iframe sub-system (Commodore 64, served by archive.org's hosted VICE).
 
 ## Pages
 

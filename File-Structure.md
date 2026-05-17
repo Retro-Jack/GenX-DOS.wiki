@@ -44,7 +44,7 @@ genx-dos/
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
     ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
     ├── atari800/             Atari 800XL      (atari800/atari800 v5.2.0, built from source to WASM)
-    └── chips-c64/            Commodore 64     (floooh/chips-test — pure-WASM 8-bit emulator collection)
+    └── c64/                  Commodore 64     (iframe wrapper around archive.org's hosted VICE — no local emulator)
 ```
 
 ## Per-emulator layout
@@ -65,7 +65,7 @@ genx-dos/
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
 | `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 10 cart-era titles, sharing `starraid.rom` |
-| `chips-c64/` | `c64.html` + `c64.js` + `c64.wasm` (~294 KB total; mirrored from floooh.github.io/tiny8bit) | `play.html` (accepts `?game=<key>`; thin redirect that builds `c64.html?file=URL`) | `games/*.d64` — auto-mounted via the `?file=` URL param |
+| `c64/` | (none — visitor's iframe loads `https://archive.org/embed/<archive_item>`) | `play.html` (accepts `?game=<key>`; sets a full-page `<iframe>` `src` to archive.org's embed URL) | `games.json` maps each key to an `archive_item` ID; no `.d64` files in repo |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
