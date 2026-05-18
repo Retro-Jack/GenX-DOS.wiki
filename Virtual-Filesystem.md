@@ -15,14 +15,15 @@ C:\
     ├── CONSOLE\          ATARI (2600 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
     │                     MATTEL (INTV) / COLECO (CVISION) / MAGNAVOX (ODYSSEY2) /
     │                     SMITH-ENG (VECTREX)
-    └── HOMECOMP\         ACORN (BBC / ARCHIMDS) / COMMODRE (C64) /
-                          ATARI (800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
+    └── HOMECOMP\         ACORN (BBC / ARCHIMDS) /
+                          COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4) /
+                          ATARI (400 / 800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
                           TANDY (COCO) / MSX (MSX1 / MSX2)
 ```
 
 ## Self-hosted vs placeholder systems
 
-All 16 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
+All 22 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -41,8 +42,15 @@ All 16 self-hosted sub-systems run their games locally — every byte of game da
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
 | HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
-| HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — self-hosted; 10 `.d64` disk images, real-time IEC loading, loud authentic 1541 drive sounds during loads |
+| HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet (`emulators/pet/`) — default model 3032 (BASIC 2 chargen); per-game override to 4032 for PETSCII Robots; 9 `.prg` classics + the PETSCII Robots shareware `.d64` (David Murray, 2022) |
+| HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic (`emulators/vic20/`) — 10 cartridge `.prg`s loading at $A000; `vice_vic20_memory_expansions='all'` gives the full 35K expansion |
+| HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 in Ultimax mode (`emulators/max/`) — Japan-only 1982 console, 2 KB RAM + cart-only; 8 `.crt` carts (TOSEC + Internet Archive Slalom + Multimax-extracted) + MAX BASIC cart |
+| HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — 10 `.d64` disk images; real-time IEC loading with authentic 1541 drive sounds during loads |
+| HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 in C16 mode (`emulators/c16/`) — `vice_plus4_model='c16pal'` for 16K RAM; 10 first-in-series C16 16K `.prg`s from plus4world.com |
+| HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
 | **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2 |
+
+All six VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the five with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off.
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
 

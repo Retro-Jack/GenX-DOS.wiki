@@ -1,6 +1,6 @@
 # Emulators
 
-15 emulators are copied under `emulators/` with bundled local games/discs/cartridges. Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
+20 emulators are copied under `emulators/` with bundled local games/discs/cartridges, driving 22 sub-systems (six of the emulator dirs are the VICE-libretro family — PET, VIC-20, MAX, C64, C16, Plus/4 — each in its own dir but sharing the same EmulatorJS framework copy). Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
@@ -19,6 +19,14 @@
 | `emulators/jsspeccy/` | Sinclair Spectrum | Matt Westcott / gasman's JSSpeccy 3 v3.2 (GPL-3.0) | WASM Z80 core in Web Worker (`jsspeccy-core.wasm` 139 KB + `jsspeccy-worker.js`) + `jsspeccy.js` shell | 10× `.z80` snapshots in `games/`, 5 ROMs + 5 tape-loader SZX in `jsspeccy/` |
 | `emulators/jtyone/` | Sinclair ZX81 | Simon Holdsworth's JtyOne (port of Mike Wynne's EightyOne) | Pure-JS Z80 core `zx81_emu.js` (141 KB) + `roms/zx81.rom` (8 KB) | 10× `.p.hex` tapes in `tapes/` (raw bytes hex-encoded — JtyOne's load format) |
 | `emulators/xroar/` | Tandy Color Computer | Ciaran Anscomb's XRoar v1.10 (GPL-3.0+) | `xroar.js` (180 KB) + `xroar.wasm` (1.2 MB) + 9 system ROMs | 10× `.ccc` cartridges in `roms/` |
+| `emulators/pet/` | Commodore PET (4032 default, 3032 most games, per-game override for PETSCII Robots → 4032) | EmulatorJS + VICE xpet libretro core (GPL-2.0). Mirrored from `cdn.emulatorjs.org/stable/`. | `play.html` sets EJS globals incl. `vice_pet_model` + reads optional per-game `model` field from games.json | 9× `.prg` classics + PETSCII Robots `.d64` (`games/`) |
+| `emulators/vic20/` | Commodore VIC-20 | EmulatorJS + VICE xvic libretro core (GPL-2.0) | `play.html` sets `EJS_core='vice_xvic'` + `vice_vic20_memory_expansions='all'` for full 35K expansion | 10× cart `.prg` (`games/`) |
+| `emulators/max/` | Commodore MAX Machine (1982 Japan-only console) | EmulatorJS + VICE x64 libretro core in **Ultimax mode** (`vice_c64_model='ultimax'`) | `play.html` sets EJS globals + Ultimax model | 8× `.crt` carts + MAX BASIC cart (`games/`). Sources: TOSEC + Internet Archive Slalom + bank-extracted from the Multimax EasyFlash compilation. |
+| `emulators/c64/` | Commodore 64 | EmulatorJS + VICE x64 libretro core (GPL-2.0). Mirrored from `cdn.emulatorjs.org/stable/`. | `play.html` sets EJS globals (`EJS_pathtodata`, `EJS_core='vice_x64'`, `EJS_gameUrl`) and injects `ejs/data/loader.js` | 10× `.d64` disk images (`games/`) — VICE auto-mounts and runs |
+| `emulators/c16/` | Commodore 16 | EmulatorJS + VICE xplus4 libretro core in **C16 mode** (`vice_plus4_model='c16pal'`) | `play.html` shares xplus4 core w/ Plus/4, switches into 16K C16 model | 10× `.prg` first-in-series C16 16K titles (`games/`) |
+| `emulators/plus4/` | Commodore Plus/4 | EmulatorJS + VICE xplus4 libretro core (GPL-2.0) | `play.html` sets `EJS_core='vice_xplus4'` | 10× `.prg` titles (`games/`) |
+
+VICE family note: c64 was the first member; pet/vic20/plus4/c16/max followed. Each ships its own copy of the EJS framework today (~3.8 MB per copy × 6 = ~23 MB duplication). A future `emulators/_shared-ejs/` refactor would dedupe them but hasn't shipped yet — every VICE addition increases the duplication.
 
 ## How a game launches
 
@@ -32,6 +40,7 @@ URL patterns vary by emulator:
 | Emulator | URL pattern |
 |----------|-------------|
 | `jsnes`, `genesis`, `javatari`, `js7800`, `jsdos`, `estyjs`, `jsspeccy`, `jtyone`, `xroar`, `atari800` | `../emulators/<name>/play.html?game=<key>` — wrapper reads `?game=<key>`, looks up `{title, rom}` in `games.json`, fetches the ROM, starts the emulator. For `atari800`, `games.json` entries can include a `cartType` field (e.g. Star Raiders `cartType:1` = Standard 8KB) — the wrapper passes `-cart-type N -cart /game.rom` for headerless cart dumps and `/game.atr` for disk images. `atari800` also accepts a `?machine=` URL param to pick the boot machine: `400`/`800` (→ `-atari` / OS-B / AltirraOS-800), `xl`/`800xl` (→ `-xl` / AltirraOS-XL, the default), `xe`/`130xe` (→ `-xe`), `xegs` (→ `-xegs`). One `atari800.wasm` build, two visible sub-systems (`HOMECOMP\ATARI\400` and `HOMECOMP\ATARI\800XL`), separated only by the URL param each menu's `.bat` links pass. |
+| `pet`, `vic20`, `max`, `c64`, `c16`, `plus4` | `../emulators/<name>/play.html?game=<key>` — same wrapper pattern as above. `games.json` entries support an optional `model` field for per-game model overrides (PET 3032 default, but PETSCII Robots needs `"model": "4032"`). All six VICE bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the five with a joystick port (PET has no joystick). Numpad 8/4/6/2 drive joystick directions; 0 or 5 is fire; everything else types. |
 | `jsbeeb` | `../emulators/jsbeeb/dist/?disc1=<publisher>/<title>.ssd&autoboot` — `?autoboot` triggers `*EXEC !BOOT`; drop it to land at the BASIC `>` prompt |
 | `archimedes-live` | `../emulators/archimedes-live/#disc=<catalogue-id>&autoboot` — uses URL hash (not query string); `<catalogue-id>` is looked up in the bundled `software/software.json` and per-title `ff-ms` is honoured automatically so games skip the RISC OS boot |
 | `webmsx` | `../emulators/webmsx/?ROM=games/<sub>/<name>.zip[&M=MSX1]` — WebMSX auto-detects the cartridge mapper; MSX1 menu adds `&M=MSX1` for authentic 8KB BIOS; SD Snatcher uses `?ANY=…` because its zip contains 4 .DSK images, not a cart ROM |
@@ -48,7 +57,7 @@ Convention going forward: PROMPT for `>` / `Ok` style command-line, DESKTOP for 
 
 ## Controls reference pages
 
-Every emulator dir has a `controls.html` documenting the keyboard / joystick mapping for that system (e.g. `emulators/atari800/controls.html` for the Atari 8-bit family, `emulators/jsdos/controls.html` for MS-DOS). Same dark-amber DOS-flavoured style across all 14; each page has a system header, an intro line, a few sections of `<kbd>`-styled key / action tables, and a footer linking back to the GenX-DOS site. The page-level CSS lives in `emulators/_shared/genx-controls.css` (one shared file, all 14 pages link to it).
+Every emulator dir has a `controls.html` documenting the keyboard / joystick mapping for that system. Same dark-amber DOS-flavoured style across all 20; each page has a system header, an intro line, a few sections of `<kbd>`-styled key / action tables, and a footer linking back to the GenX-DOS site. The page-level CSS lives in `emulators/_shared/genx-controls.css` (one shared file, all pages link to it).
 
 Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). Clicking it opens that emulator's `controls.html` in a new tab. The link sits in the entry HTML itself (`play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones — `jsbeeb`, `archimedes-live`, `webmsx`, `jsvecx`) — **not** in the virtual filesystem. The DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files; HTML stays an in-emulator concept, reachable from the emulator screen rather than from the menu tree. The link's styles live in `emulators/_shared/genx-controls-link.css`; every entry HTML includes that one stylesheet plus an inline `<a class="gx-controls-link">` containing the SVG.
 

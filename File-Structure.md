@@ -30,6 +30,7 @@ genx-dos/
 │
 └── emulators/
     ├── _shared/             shared CSS for controls.html + corner-link styles
+    │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
     ├── jsnes/                NES              (copied from bfirsh/jsnes)
@@ -43,8 +44,13 @@ genx-dos/
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
     ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
-    ├── atari800/             Atari 800XL      (atari800/atari800 v5.2.0, built from source to WASM)
-    └── c64/                  Commodore 64     (EmulatorJS + VICE x64 libretro core, self-hosted)
+    ├── atari800/             Atari 400 + 800XL (atari800/atari800 v5.2.0, built from source to WASM)
+    ├── pet/                  Commodore PET     (EmulatorJS + VICE xpet libretro core)
+    ├── vic20/                Commodore VIC-20  (EmulatorJS + VICE xvic libretro core)
+    ├── max/                  Commodore MAX Machine (EmulatorJS + VICE x64 in Ultimax mode)
+    ├── c64/                  Commodore 64      (EmulatorJS + VICE x64 libretro core)
+    ├── c16/                  Commodore 16      (EmulatorJS + VICE xplus4 in c16pal mode)
+    └── plus4/                Commodore Plus/4  (EmulatorJS + VICE xplus4 libretro core)
 ```
 
 ## Per-emulator layout
@@ -65,7 +71,12 @@ genx-dos/
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
 | `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 10 cart-era titles, sharing `starraid.rom` |
-| `c64/` | (none — visitor's iframe loads `https://archive.org/embed/<archive_item>`) | `play.html` (accepts `?game=<key>`; sets a full-page `<iframe>` `src` to archive.org's embed URL) | `games.json` maps each key to an `archive_item` ID; no `.d64` files in repo |
+| `pet/` | EmulatorJS framework + VICE xpet libretro core (`ejs/data/cores/vice_xpet-legacy-wasm.data`, 1.4 MB) | `play.html` (accepts `?game=<key>`; reads optional per-game `model` field from games.json; defaults to PET 3032, overrides to 4032 for PETSCII Robots) | 9× `.prg` BASIC programs + PETSCII Robots `.d64` + `empty.prg` for BASIC entry, under `games/` |
+| `vic20/` | EmulatorJS framework + VICE xvic libretro core (`ejs/data/cores/vice_xvic-legacy-wasm.data`, 1.1 MB) | `play.html` (accepts `?game=<key>`; sets `vice_vic20_memory_expansions='all'` for full 35K) | 10× cartridge `.prg` (load at $A000), under `games/` |
+| `max/` | EmulatorJS framework + VICE x64 libretro core in Ultimax mode (`vice_c64_model='ultimax'`, 2 KB RAM, no built-in BASIC) | `play.html` (accepts `?game=<key>`) | 8× `.crt` Ultimax-format cartridges + MAX BASIC cart, under `games/` |
+| `c64/` | EmulatorJS framework + VICE x64 libretro core (`ejs/data/cores/vice_x64-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.d64` disk images + `empty.prg` for BASIC entry, under `games/` |
+| `c16/` | EmulatorJS framework + VICE xplus4 libretro core in C16 mode (`vice_plus4_model='c16pal'`, 16K RAM) | `play.html` (accepts `?game=<key>`; shares xplus4 core w/ Plus/4) | 10× `.prg` first-in-series C16 16K titles, under `games/` |
+| `plus4/` | EmulatorJS framework + VICE xplus4 libretro core (`ejs/data/cores/vice_xplus4-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.prg` Plus/4 titles + `empty.prg`, under `games/` |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
