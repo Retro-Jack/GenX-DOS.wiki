@@ -1,6 +1,6 @@
 # GenX-DOS Wiki
 
-A browser DOS prompt that boots emulators from numbered menus. 22 self-hosted emulator suites (24 sub-systems) bundled locally — nothing fetched at runtime.
+A browser DOS prompt that boots emulators from numbered menus. 23 self-hosted emulator suites (25 sub-systems) bundled locally — nothing fetched at runtime.
 
 ## Pages
 

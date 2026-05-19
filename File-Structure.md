@@ -55,7 +55,8 @@ genx-dos/
     ├── c16/                  Commodore 16      (EmulatorJS + VICE xplus4 in c16pal mode)
     ├── plus4/                Commodore Plus/4  (EmulatorJS + VICE xplus4 libretro core)
     ├── c128/                 Commodore 128     (EmulatorJS + VICE x128 native mode)
-    └── coleco/               ColecoVision      (EmulatorJS + gearcoleco libretro core + colecovision.rom BIOS)
+    ├── coleco/               ColecoVision      (EmulatorJS + gearcoleco libretro core + colecovision.rom BIOS)
+    └── intellivision/        Mattel Intellivision (jzIntv WASM, custom emscripten loader + exec.bin/grom.bin BIOS)
 ```
 
 ## Per-emulator layout
@@ -83,6 +84,7 @@ genx-dos/
 | `c16/` | EmulatorJS framework + VICE xplus4 libretro core in C16 mode (`vice_plus4_model='c16pal'`, 16K RAM) | `play.html` (accepts `?game=<key>`; shares xplus4 core w/ Plus/4) | 10× `.prg` first-in-series C16 16K titles, under `games/` |
 | `plus4/` | EmulatorJS framework + VICE xplus4 libretro core (`ejs/data/cores/vice_xplus4-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.prg` Plus/4 titles + `empty.prg`, under `games/` |
 | `coleco/` | EmulatorJS framework + gearcoleco libretro core (`_shared-ejs/ejs/data/cores/gearcoleco-legacy-wasm.data`, ~870 KB) + `colecovision.rom` BIOS (bundle-local, wired via `EJS_biosUrl`) | `play.html` (accepts `?game=<key>`) | 10× `.col` cart images, under `games/` |
+| `intellivision/` | jzIntv compiled to WASM — bundle-local `jzintv.js` (127 KB) + `jzintv.wasm` (364 KB) + `jzintv.data` (custom desk.kbd preload, 1.2 KB) + `exec.bin` (8 KB) + `grom.bin` (2 KB) | `play.html` (accepts `?game=<key>`) — fetches BIOS + ROM via `fetch()`, hands buffers to `Module.launchJzintv()` which writes them into the WASM FS and runs the emulator | 10× `.int` cart images, under `games/` |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
