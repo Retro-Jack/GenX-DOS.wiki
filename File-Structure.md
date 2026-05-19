@@ -32,7 +32,7 @@ genx-dos/
     ├── _shared/             shared CSS for controls.html + corner-link styles
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
-    ├── _shared-ejs/         shared EmulatorJS framework + all 5 VICE libretro cores
+    ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco core
     │                        (saves ~13 MB vs per-bundle copies)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
@@ -54,7 +54,8 @@ genx-dos/
     ├── c64/                  Commodore 64      (EmulatorJS + VICE x64 libretro core)
     ├── c16/                  Commodore 16      (EmulatorJS + VICE xplus4 in c16pal mode)
     ├── plus4/                Commodore Plus/4  (EmulatorJS + VICE xplus4 libretro core)
-    └── c128/                 Commodore 128     (EmulatorJS + VICE x128 native mode)
+    ├── c128/                 Commodore 128     (EmulatorJS + VICE x128 native mode)
+    └── coleco/               ColecoVision      (EmulatorJS + gearcoleco libretro core + colecovision.rom BIOS)
 ```
 
 ## Per-emulator layout
@@ -81,6 +82,7 @@ genx-dos/
 | `c64/` | EmulatorJS framework + VICE x64 libretro core (`ejs/data/cores/vice_x64-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.d64` disk images + `empty.prg` for BASIC entry, under `games/` |
 | `c16/` | EmulatorJS framework + VICE xplus4 libretro core in C16 mode (`vice_plus4_model='c16pal'`, 16K RAM) | `play.html` (accepts `?game=<key>`; shares xplus4 core w/ Plus/4) | 10× `.prg` first-in-series C16 16K titles, under `games/` |
 | `plus4/` | EmulatorJS framework + VICE xplus4 libretro core (`ejs/data/cores/vice_xplus4-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.prg` Plus/4 titles + `empty.prg`, under `games/` |
+| `coleco/` | EmulatorJS framework + gearcoleco libretro core (`_shared-ejs/ejs/data/cores/gearcoleco-legacy-wasm.data`, ~870 KB) + `colecovision.rom` BIOS (bundle-local, wired via `EJS_biosUrl`) | `play.html` (accepts `?game=<key>`) | 10× `.col` cart images, under `games/` |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 

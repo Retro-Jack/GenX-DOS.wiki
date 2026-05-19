@@ -1,6 +1,6 @@
 # Emulators
 
-21 emulators are copied under `emulators/` with bundled local games/discs/cartridges, driving 23 sub-systems. Seven of the emulator dirs are the VICE-libretro family — PET, VIC-20, MAX, C64, C16, Plus/4, C128 — and they share one copy of the EmulatorJS framework via `emulators/_shared-ejs/` (saves ~13 MB vs per-bundle copies; the 5 unique VICE cores live alongside the framework there too). Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
+22 emulators are copied under `emulators/` with bundled local games/discs/cartridges, driving 24 sub-systems. Seven of the emulator dirs are the VICE-libretro family — PET, VIC-20, MAX, C64, C16, Plus/4, C128 — and an eighth EmulatorJS bundle is `coleco/` (gearcoleco). All eight share one copy of the EmulatorJS framework via `emulators/_shared-ejs/` (saves ~13 MB vs per-bundle copies; the 5 unique VICE cores + the gearcoleco core live alongside the framework there too). Once `python3 -m http.server` is running (or `./serve.sh`), they need no network — every byte is on the same origin.
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
@@ -26,8 +26,9 @@
 | `emulators/c16/` | Commodore 16 | EmulatorJS + VICE xplus4 libretro core in **C16 mode** (`vice_plus4_model='c16pal'`) | `play.html` shares xplus4 core w/ Plus/4, switches into 16K C16 model | 10× `.prg` first-in-series C16 16K titles (`games/`) |
 | `emulators/plus4/` | Commodore Plus/4 | EmulatorJS + VICE xplus4 libretro core (GPL-2.0) | `play.html` sets `EJS_core='vice_xplus4'` | 10× `.prg` titles (`games/`) |
 | `emulators/c128/` | Commodore 128 | EmulatorJS + VICE x128 in native mode (`vice_c128_go64='disabled'`) | `play.html` sets `EJS_core='vice_x128'` + per-game `video` field toggles VICII (40-col) vs VDC (80-col); CSS `scaleY(2.084)` on the canvas + `overflow:hidden` on `#game` works around VICE x128's 856×288 framebuffer letterboxing in 4:3 | 5 commercial C128-distinctive builds + 5 homebrew 80-col titles (`games/`) |
+| `emulators/coleco/` | ColecoVision (Coleco, August 1982) | EmulatorJS + gearcoleco libretro core (GPL-3.0, Drhelius). Mirrored from `cdn.emulatorjs.org/stable/`. | `play.html` sets `EJS_core='coleco'` + `EJS_biosUrl='colecovision.rom'` (bundle-local, ©1982 Coleco, MD5 `2c66f5911e5b42b8ebe113403548eee7`) | 10× `.col` cart images in `games/` — 1982/83 launch-era classics, Donkey Kong is the pack-in title |
 
-VICE family note: all 7 bundles share one copy of the EmulatorJS framework + all 5 VICE cores at `emulators/_shared-ejs/`. Each `<bundle>/` keeps only `play.html`, `controls.html`, `games.json`, and `games/*`. Total VICE storage: ~12 MB (was ~25 MB before the shared-EJS refactor on 2026-05-19).
+Shared-EJS note: all 7 VICE bundles + `coleco/` share one copy of the EmulatorJS framework at `emulators/_shared-ejs/`, along with all 5 unique VICE cores and the gearcoleco core. Each `<bundle>/` keeps only `play.html`, `controls.html`, `games.json`, and `games/*` (plus `colecovision.rom` for coleco). Total shared dir: ~9 MB.
 
 ## How a game launches
 

@@ -23,7 +23,7 @@ C:\
 
 ## Self-hosted vs placeholder systems
 
-All 23 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
+All 24 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 2 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -33,6 +33,7 @@ All 23 self-hosted sub-systems run their games locally — every byte of game da
 | CONSOLE → ATARI → 2600 | javatari.js (`emulators/javatari/`) |
 | CONSOLE → ATARI → 7800 | JS7800 (`emulators/js7800/`) |
 | CONSOLE → SMITH-ENG → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
+| CONSOLE → COLECO → CVISION | EmulatorJS + gearcoleco (`emulators/coleco/`) — 10 1982/83 launch-era classics: Donkey Kong (pack-in), Cosmic Avenger, Lady Bug, Mouse Trap, Carnival, Venture, Smurf, Zaxxon, Mr. Do!, Q*bert; BIOS `colecovision.rom` (©1982 Coleco) bundled |
 | HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
 | HOMECOMP → ACORN → ARCHIMDS | archimedes-live (`emulators/archimedes-live/`) |
 | HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
@@ -48,7 +49,7 @@ All 23 self-hosted sub-systems run their games locally — every byte of game da
 | HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — 10 `.d64` disk images; real-time IEC loading with authentic 1541 drive sounds during loads |
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 in C16 mode (`emulators/c16/`) — `vice_plus4_model='c16pal'` for 16K RAM; 10 first-in-series C16 16K `.prg`s from plus4world.com |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
-| **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2 |
+| **Placeholders** (no emulator yet) | INTV, ODYSSEY2 |
 
 All seven VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the six with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. Esc is browser-captured so RUN/STOP is remapped to Scroll Lock (+ Pause/Break + a top-left soft button) via `emulators/_shared/genx-vice-softkeys.js`. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off. All seven bundles share one copy of the EmulatorJS framework + 5 VICE cores at `emulators/_shared-ejs/`.
 
