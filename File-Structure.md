@@ -31,6 +31,9 @@ genx-dos/
 └── emulators/
     ├── _shared/             shared CSS for controls.html + corner-link styles
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
+    │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
+    ├── _shared-ejs/         shared EmulatorJS framework + all 5 VICE libretro cores
+    │                        (saves ~13 MB vs per-bundle copies)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
     ├── jsnes/                NES              (copied from bfirsh/jsnes)
@@ -50,7 +53,8 @@ genx-dos/
     ├── max/                  Commodore MAX Machine (EmulatorJS + VICE x64 in Ultimax mode)
     ├── c64/                  Commodore 64      (EmulatorJS + VICE x64 libretro core)
     ├── c16/                  Commodore 16      (EmulatorJS + VICE xplus4 in c16pal mode)
-    └── plus4/                Commodore Plus/4  (EmulatorJS + VICE xplus4 libretro core)
+    ├── plus4/                Commodore Plus/4  (EmulatorJS + VICE xplus4 libretro core)
+    └── c128/                 Commodore 128     (EmulatorJS + VICE x128 native mode)
 ```
 
 ## Per-emulator layout

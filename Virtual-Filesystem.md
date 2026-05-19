@@ -16,14 +16,14 @@ C:\
     │                     MATTEL (INTV) / COLECO (CVISION) / MAGNAVOX (ODYSSEY2) /
     │                     SMITH-ENG (VECTREX)
     └── HOMECOMP\         ACORN (BBC / ARCHIMDS) /
-                          COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4) /
+                          COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
                           ATARI (400 / 800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
                           TANDY (COCO) / MSX (MSX1 / MSX2)
 ```
 
 ## Self-hosted vs placeholder systems
 
-All 22 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
+All 23 self-hosted sub-systems run their games locally — every byte of game data is on the same origin. The remaining 3 systems are placeholders without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -50,7 +50,7 @@ All 22 self-hosted sub-systems run their games locally — every byte of game da
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
 | **Placeholders** (no emulator yet) | INTV, CVISION, ODYSSEY2 |
 
-All six VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the five with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off.
+All seven VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the six with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. Esc is browser-captured so RUN/STOP is remapped to Scroll Lock (+ Pause/Break + a top-left soft button) via `emulators/_shared/genx-vice-softkeys.js`. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off. All seven bundles share one copy of the EmulatorJS framework + 5 VICE cores at `emulators/_shared-ejs/`.
 
 Self-hosted systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
 
