@@ -12,13 +12,12 @@ C:\
     ├── DOS\              MS-DOS games (jsdos)
     │   ├── DUKE\         Duke Nukem 1, II, 3D
     │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
-    ├── CONSOLE\          ATARI (2600 / 7800) / NINTENDO (NES) / SEGA (GENESIS) /
-    │                     MATTEL (INTV) / COLECO (CVISION) / MAGNAVOX (ODYSSEY2) /
-    │                     SMITH-ENG (VECTREX)
+    ├── CONSOLE\          ATARI (2600 / 7800) / NES / GENESIS / INTV / CVISION /
+    │                     ODYSSEY2 / VECTREX
     └── HOMECOMP\         ACORN (BBC / ARCHIMDS) /
                           COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
                           ATARI (400 / 800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
-                          TANDY (COCO) / MSX (MSX1 / MSX2)
+                          COCO / MSX (MSX1 / MSX2)
 ```
 
 ## Available vs placeholder systems
@@ -28,13 +27,13 @@ All 25 bundled sub-systems run their games locally — every byte of game data i
 | System | Backing emulator |
 |--------|------------------|
 | DOS | jsdos (`emulators/jsdos/`) |
-| CONSOLE → NINTENDO → NES | JSNES (`emulators/jsnes/`) |
-| CONSOLE → SEGA → GENESIS | lrusso/Genesis (`emulators/genesis/`) |
+| CONSOLE → NES | JSNES (`emulators/jsnes/`) |
+| CONSOLE → GENESIS | lrusso/Genesis (`emulators/genesis/`) |
 | CONSOLE → ATARI → 2600 | javatari.js (`emulators/javatari/`) |
 | CONSOLE → ATARI → 7800 | JS7800 (`emulators/js7800/`) |
-| CONSOLE → SMITH-ENG → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
-| CONSOLE → COLECO → CVISION | EmulatorJS + gearcoleco (`emulators/coleco/`) — 10 1982/83 launch-era classics: Donkey Kong (pack-in), Cosmic Avenger, Lady Bug, Mouse Trap, Carnival, Venture, Smurf, Zaxxon, Mr. Do!, Q*bert; BIOS `colecovision.rom` (©1982 Coleco) bundled |
-| CONSOLE → MATTEL → INTV | jzIntv WASM (`emulators/intellivision/`) — 10 first-in-series Mattel + Imagic classics: Astrosmash, BurgerTime, TRON: Deadly Discs, Snafu, B-17 Bomber, Night Stalker, Adventure (AD&D), Atlantis, Lock 'N' Chase, Star Strike; BIOS `exec.bin` + `grom.bin` (©1979 Mattel) bundled |
+| CONSOLE → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
+| CONSOLE → CVISION | EmulatorJS + gearcoleco (`emulators/coleco/`) — 10 1982/83 launch-era classics: Donkey Kong (pack-in), Cosmic Avenger, Lady Bug, Mouse Trap, Carnival, Venture, Smurf, Zaxxon, Mr. Do!, Q*bert; BIOS `colecovision.rom` (©1982 Coleco) bundled |
+| CONSOLE → INTV | jzIntv WASM (`emulators/intellivision/`) — 10 first-in-series Mattel + Imagic classics: Astrosmash, BurgerTime, TRON: Deadly Discs, Snafu, B-17 Bomber, Night Stalker, Adventure (AD&D), Atlantis, Lock 'N' Chase, Star Strike; BIOS `exec.bin` + `grom.bin` (©1979 Mattel) bundled |
 | HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
 | HOMECOMP → ACORN → ARCHIMDS | archimedes-live (`emulators/archimedes-live/`) |
 | HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
@@ -42,7 +41,7 @@ All 25 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
-| HOMECOMP → TANDY → COCO | XRoar (`emulators/xroar/`) |
+| HOMECOMP → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
 | HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet (`emulators/pet/`) — default model 3032 (BASIC 2 chargen); per-game override to 4032 for PETSCII Robots; 9 `.prg` classics + the PETSCII Robots shareware `.d64` (David Murray, 2022) |
 | HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic (`emulators/vic20/`) — 10 cartridge `.prg`s loading at $A000; `vice_vic20_memory_expansions='all'` gives the full 35K expansion |
@@ -75,10 +74,9 @@ Navigation (NES example):
 ```
 1   → cd emulators / menu        (EMULATOR LAUNCHER → CONSOLE / HOMECOMP)
 2   → cd console / menu          (CONSOLE SYSTEMS)
-2   → cd nintendo / menu         (NINTENDO CONSOLES)
-1   → cd nes / cd games / menu   (NES GAMES)
+2   → cd nes / menu              (NES GAMES — auto-cd into games)
 3   → contra                     (opens emulators/jsnes/play.html?game=contra)
-0   → cd .. / cd .. / menu       (back to NINTENDO menu)
+0   → cd .. / cd .. / menu       (back to CONSOLE menu)
 ```
 
 ## File object schema
