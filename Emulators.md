@@ -51,7 +51,7 @@ URL patterns vary by emulator:
 
 ## DESKTOP vs PROMPT entries
 
-Each self-hosted emulator's GAMES menu has a "boot a clean machine" entry as item N+1:
+Each emulator's GAMES menu has a "boot a clean machine" entry as item N+1:
 
 - **PROMPT** / **BASIC** for command-line systems — labels match what the user actually sees: `BBC` boots to BBC BASIC `>`, `MSX1`/`MSX2` boots to MSX BASIC `Ok`, `COCO` boots to Color BASIC, `800XL` boots to AltirraOS-XL `READY` (entry label: `BASIC`).
 - **DESKTOP** for GUI systems — `archimedes-live` boots a stock A3000 to the RISC OS desktop; `estyjs` boots EmuTOS.
@@ -106,7 +106,7 @@ Same hierarchical idea applied to a single emulator: a single menu entry can pro
 `emulators/jsbeeb/.gitignore` had `/dist` (upstream's build-artefact rule); `dist/discs/.gitignore` had `*.ssd` (anti-piracy guard). Both meant the deployed jsbeeb on GitHub was actually broken for several commits — only worked locally where the files existed on disk. When copying an upstream tree, audit every `.gitignore` it ships and delete them.
 
 **Cross-origin ROM fetch is consistently blocked.**
-Tested for archi.medes.live's `files-archi.medes.live` (no CORS), file-hunter's `file-hunter.com/MSX/` (no CORS), archive.org direct downloads (varies — some allow, some 401). Always mirror locally; don't rely on runtime CORS fetches. WebMSX's local-domain fallback (`SOFTWARE_BASE_DEV='software/'`, `ROM_BASE_DEV='emu/roms/'`) and Arculator's equivalent are both lifesavers — neither needed a source patch when self-hosted off-domain.
+Tested for archi.medes.live's `files-archi.medes.live` (no CORS), file-hunter's `file-hunter.com/MSX/` (no CORS), archive.org direct downloads (varies — some allow, some 401). Always mirror locally; don't rely on runtime CORS fetches. WebMSX's local-domain fallback (`SOFTWARE_BASE_DEV='software/'`, `ROM_BASE_DEV='emu/roms/'`) and Arculator's equivalent are both lifesavers — neither needed a source patch when off-domain.
 
 **EmulatorJS's `EJS_pathtodata` `../` prepend.**
 `data/loader.js` prepends `"../"` to any `EJS_pathtodata` that doesn't start with `/` and isn't an absolute URL, then dynamically imports `src/*.js` relative to that. From a page in a sub-directory, a value like `"ejs/data/"` ends up resolving one level *above* the current dir and the loader silently fails. Workaround: set `EJS_pathtodata` to an absolute path derived from the document URL, e.g. `location.pathname.replace(/[^/]*$/, '') + 'ejs/data/'`. (Was previously listed as a reason JSNES was preferred for NES; for C64 the fix is required and the integration works fine.)

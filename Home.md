@@ -1,6 +1,6 @@
 # GenX-DOS Wiki
 
-A browser DOS prompt that boots emulators from numbered menus. 23 self-hosted emulator suites (25 sub-systems) bundled locally — nothing fetched at runtime.
+A browser DOS prompt that boots emulators from numbered menus. 23 emulator suites (25 sub-systems) bundled locally — nothing fetched at runtime.
 
 ## Pages
 
@@ -11,5 +11,5 @@ A browser DOS prompt that boots emulators from numbered menus. 23 self-hosted em
 | [[Virtual Filesystem]] | The simulated `C:` drive |
 | [[Commands]] | DOS commands the prompt understands |
 | [[Font System]] | 12×12 CP437 bitmap renderer |
-| [[Emulators]] | Self-hosted emulator suite + integration recipe |
+| [[Emulators]] | Emulator suite + integration recipe |
 | [[Customising the Filesystem]] | Adding directories, files, menus |
