@@ -41,7 +41,7 @@ All 26 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
-| HOMECOMP → CPC | EmulatorJS + Caprice32 (`emulators/amstradcpc/`) — 10 first-in-series CPC classics: Roland on the Run, Knight Lore, Bruce Lee, Sorcery, Bomb Jack, Get Dexter, Head over Heels, Rick Dangerous, Chase H.Q., Prince of Persia |
+| HOMECOMP → CPC | floooh tiny8bit CPC WASM (`emulators/amstradcpc/`) — 10 first-in-series CPC classics: Roland on the Run, Knight Lore, Bruce Lee, Elite, Bomb Jack, Get Dexter, Head over Heels, Rick Dangerous, Chase H.Q., Prince of Persia. BASIC entry boots to Locomotive BASIC 1.1 |
 | HOMECOMP → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
 | HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet (`emulators/pet/`) — default model 3032 (BASIC 2 chargen); per-game override to 4032 for PETSCII Robots; 9 `.prg` classics + the PETSCII Robots shareware `.d64` (David Murray, 2022) |

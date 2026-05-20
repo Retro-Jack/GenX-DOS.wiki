@@ -30,6 +30,9 @@ genx-dos/
 │
 └── emulators/
     ├── _shared/             shared CSS for controls.html + corner-link styles
+    │                        + genx-frame.css (universal play.html page reset + .err/.loading)
+    │                        + genx-noscript.css (no-JS overlay)
+    │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
     ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco core
@@ -57,7 +60,7 @@ genx-dos/
     ├── c128/                 Commodore 128     (EmulatorJS + VICE x128 native mode)
     ├── coleco/               ColecoVision      (EmulatorJS + gearcoleco libretro core + colecovision.rom BIOS)
     ├── intellivision/        Mattel Intellivision (jzIntv WASM, custom emscripten loader + exec.bin/grom.bin BIOS)
-    └── amstradcpc/           Amstrad CPC          (EmulatorJS + Caprice32 cap32 libretro core, no BIOS)
+    └── amstradcpc/           Amstrad CPC          (floooh/chips-test tiny8bit CPC WASM, MIT, no BIOS)
 ```
 
 ## Per-emulator layout
@@ -85,7 +88,7 @@ genx-dos/
 | `c16/` | EmulatorJS framework + VICE xplus4 libretro core in C16 mode (`vice_plus4_model='c16pal'`, 16K RAM) | `play.html` (accepts `?game=<key>`; shares xplus4 core w/ Plus/4) | 10× `.prg` first-in-series C16 16K titles, under `games/` |
 | `plus4/` | EmulatorJS framework + VICE xplus4 libretro core (`ejs/data/cores/vice_xplus4-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.prg` Plus/4 titles + `empty.prg`, under `games/` |
 | `coleco/` | EmulatorJS framework + gearcoleco libretro core (`_shared-ejs/ejs/data/cores/gearcoleco-legacy-wasm.data`, ~870 KB) + `colecovision.rom` BIOS (bundle-local, wired via `EJS_biosUrl`) | `play.html` (accepts `?game=<key>`) | 10× `.col` cart images, under `games/` |
-| `amstradcpc/` | EmulatorJS framework + Caprice32 libretro core (`_shared-ejs/ejs/data/cores/cap32-legacy-wasm.data`, ~1.0 MB) | `play.html` (accepts `?game=<key>`) | 10× `.dsk` disk images in `games/` |
+| `amstradcpc/` | floooh/chips-test "tiny8bit" CPC WASM (`cpc.js` + `cpc.wasm`, mirrored from `floooh.github.io/tiny8bit/`) | `play.html` (accepts `?game=<key>`; rewrites URL to `?file=&input=` for sokol_args; no `?game=` → Locomotive BASIC) | 10× `.dsk` disk images in `games/` |
 | `intellivision/` | jzIntv compiled to WASM — bundle-local `jzintv.js` (127 KB) + `jzintv.wasm` (364 KB) + `jzintv.data` (custom desk.kbd preload, 1.2 KB) + `exec.bin` (8 KB) + `grom.bin` (2 KB) | `play.html` (accepts `?game=<key>`) — fetches BIOS + ROM via `fetch()`, hands buffers to `Module.launchJzintv()` which writes them into the WASM FS and runs the emulator | 10× `.int` cart images, under `games/` |
 
 Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
