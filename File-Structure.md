@@ -36,7 +36,7 @@ genx-dos/
     │                        (saves ~13 MB vs per-bundle copies)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
-    ├── jsnes/                NES              (copied from bfirsh/jsnes)
+    ├── jsnes/                NES              (EmulatorJS + FCEUmm libretro core)
     ├── genesis/              Sega Genesis     (copied from lrusso/Genesis)
     ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
     ├── js7800/               Atari 7800       (copied from raz0red/JS7800)
@@ -65,7 +65,7 @@ genx-dos/
 |----------|---------|---------|------------|
 | `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/<publisher>/*.ssd` |
 | `archimedes-live/` | mirrored static bundle (HTML/JS/WASM/data + ROMs) | the bundle's own `index.html` (hash-driven) | `software/*.zip` (catalogue: `software/software.json`); ROMs in `emu/roms/` |
-| `jsnes/`  | `dist/jsnes.min.js` | `play.html` | `roms/*.nes` |
+| `jsnes/`  | EmulatorJS framework + FCEUmm libretro core (`_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`, ~1.05 MB) | `play.html` (accepts `?game=<key>`) | 10× `.nes` cart images in `roms/` |
 | `genesis/` | `Genesis.min.js` | `play.html` | `roms/*.bin` |
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
