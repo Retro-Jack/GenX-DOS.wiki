@@ -17,12 +17,12 @@ C:\
     └── HOMECOMP\         ACORN (BBC / ARCHIMDS) /
                           COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
                           ATARI (400 / 800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
-                          COCO / MSX (MSX1 / MSX2)
+                          CPC / COCO / MSX (MSX1 / MSX2)
 ```
 
 ## Available vs placeholder systems
 
-All 25 bundled sub-systems run their games locally — every byte of game data is on the same origin. The remaining 1 system (Magnavox Odyssey²) is a placeholder without an emulator yet.
+All 26 bundled sub-systems run their games locally — every byte of game data is on the same origin. The remaining 1 system (Magnavox Odyssey²) is a placeholder without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -41,6 +41,7 @@ All 25 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
+| HOMECOMP → CPC | EmulatorJS + Caprice32 (`emulators/amstradcpc/`) — 10 first-in-series CPC classics: Roland on the Run, Knight Lore, Bruce Lee, Sorcery, Bomb Jack, Get Dexter, Head over Heels, Rick Dangerous, Chase H.Q., Prince of Persia |
 | HOMECOMP → COCO | XRoar (`emulators/xroar/`) |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
 | HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet (`emulators/pet/`) — default model 3032 (BASIC 2 chargen); per-game override to 4032 for PETSCII Robots; 9 `.prg` classics + the PETSCII Robots shareware `.d64` (David Murray, 2022) |
