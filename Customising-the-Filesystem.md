@@ -118,7 +118,7 @@ Entry row layout (45 chars between borders): **title comes first, code last.**
 Notes:
 
 - Apostrophes in titles must be escaped: `K.C.\'s Krazy Chase!` inside a `'...'` JS string.
-- The on-screen rendering uses CP437 box-drawing glyphs (É, ═, ║, etc.) via the font sprite system — the Unicode equivalents shown above are for documentation readability only.
+- The on-screen rendering uses CP437 box-drawing glyphs (`É`, `═`, `║`, etc.) via the font sprite system — the Unicode equivalents shown above are for documentation readability only.
 
 ---
 
