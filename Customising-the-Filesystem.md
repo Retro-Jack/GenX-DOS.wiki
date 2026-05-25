@@ -106,9 +106,9 @@ Entry row layout (45 chars between borders): **title comes first, code last.**
 
 ```
  ║   N.  Title (year)              CMDNAME     ║
- ├───┤├──┤├──────────────────────┤├──────────┤├─┤
-  3    2        variable             8–10      1
-  spc  ". "     title+year           code      trailing
+ ├──┤├──┤├──────────────────────┤├──────────┤├─┤
+  3   2        variable             8–10      1
+  spc ". "     title+year           code      trailing
 ```
 
 - Code column ends with ≥1 trailing space (never touches the border).
