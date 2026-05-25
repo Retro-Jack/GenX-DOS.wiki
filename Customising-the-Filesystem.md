@@ -60,11 +60,11 @@ Lines are separated by `\n`. Supported batch commands: anything in [[Commands]] 
 
 ## Add a system menu (numbered list)
 
-The standard pattern for a system with several titles: a directory whose `menu.bat` prints a CP437 box, plus numbered launcher `.bat` files that each run a named link `.bat`.
+The standard pattern for a system with several titles: a directory whose `menu.bat` prints a box-drawn menu, plus numbered launcher `.bat` files that each run a named link `.bat`.
 
 ```js
 { name: 'GAMES', directories: [], files: [
-    { name: 'menu.bat', data: 'echo off\ncls\necho ÉÍÍÍ...»\n...echo.\n' },
+    { name: 'menu.bat', data: 'echo off\ncls\necho ╔═══...╗\n...echo.\n' },
     { name: '0.bat',    data: 'echo off\ncd ..\ncd ..\nmenu\n' },
     { name: '1.bat',    data: 'sonic1\n' },
     { name: '2.bat',    data: 'sonic2\n' },
@@ -73,7 +73,7 @@ The standard pattern for a system with several titles: a directory whose `menu.b
 ] }
 ```
 
-The `menu.bat` data string would render rows like `º   1.  Sonic the Hedgehog            SONIC1   º` — **title first, code last** is the project convention (see Menu box format below).
+The `menu.bat` data string would render rows like `║   1.  Sonic the Hedgehog            SONIC1   ║` — **title first, code last** is the project convention (see Menu box format below).
 
 The user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
 

@@ -86,7 +86,7 @@ Same recipe each time:
    - looks up `{title, rom}`,
    - boots the emulator with that ROM.
 5. **Bundle the ROMs** under `emulators/<name>/<roms-dir>/`. archive.org and most preservation sites don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
-6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the gold-standard 45-char CP437 box format with 10 titles + a PROMPT/DESKTOP entry.
+6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the gold-standard 45-char box format (see [[Customising the Filesystem#menu-box-format]]) with 10 titles + a PROMPT/DESKTOP entry.
 
 ## Multi-model platforms
 

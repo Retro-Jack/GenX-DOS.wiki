@@ -64,7 +64,7 @@ A typical `<SYSTEM>\GAMES\` directory looks like:
 
 ```
 GAMES\
-├── menu.bat              numbered title list (45-char wide CP437 box)
+├── menu.bat              numbered title list (45-char wide box-drawn menu)
 ├── 0.bat                 cd .. / cd .. / menu (back two levels)
 ├── 1.bat .. N.bat        each runs a named .bat
 └── <key>.bat             one per title, with link: → emulator URL
