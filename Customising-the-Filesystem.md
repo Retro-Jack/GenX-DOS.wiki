@@ -86,28 +86,39 @@ For a real example see the GENESIS or NES blocks in `fs.js`.
 Standard menus use double-rule CP437 borders with a **45-char inner width**.
 
 ```
-ÉÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ»     top
-º              CENTERED HEADER               º     header (45 chars)
-ÇÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄÄ¶     separator
-º   1.  Title                      CMDNAME   º     entry
-º   0.  Back                                  º     back
-ÈÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍÍ¼     bottom
+ ╔═════════════════════════════════════════════╗
+ ║              CENTERED HEADER                ║ ◄── header (45 chars between ║)
+ ╠─────────────────────────────────────────────╣
+ ║                                             ║ ◄── blank spacer row
+ ║   1.  Title (year)              CMDNAME     ║ ◄── entry: title first, code last
+ ║   2.  Another Title (year)      CMD2        ║
+ ║                                             ║
+ ║   3.  Separate Section          CMD3        ║ ◄── blank line = visual break
+ ║                                             ║
+ ║   0.  Back                                  ║ ◄── always last
+ ║                                             ║
+ ╠─────────────────────────────────────────────╣
+ ║        Type a number and press ENTER        ║
+ ╚═════════════════════════════════════════════╝
 ```
 
-Entry row layout (45 chars between `º`): **title comes first, code last.**
+Entry row layout (45 chars between borders): **title comes first, code last.**
 
-| Segment | Width |
-|---------|-------|
-| Number prefix `   N.  ` / `  NN.  ` | 7 |
-| Title padded | most of the row |
-| Code name padded to fill | typically 8–10 |
+```
+ ║   N.  Title (year)              CMDNAME     ║
+ ├───┤├──┤├──────────────────────┤├──────────┤├─┤
+  3    2        variable             8–10      1
+  spc  ". "     title+year           code      trailing
+```
 
-The code column always ends with at least 1 trailing space so the code doesn't touch the closing `º`. Titles can start with all-caps words (e.g. `MS-DOS Software`, `BBC Micro`) — that's fine; the visual column position is what matters, not the case of the first letter.
+- Code column ends with ≥1 trailing space (never touches the border).
+- Double-digit numbers shift left one space: `  NN.  ` vs `   N.  ` — same 7-char prefix width.
+- Blank line before the last entry in a group = architecture break (e.g. 6502 family → 68000 Amiga).
 
 Notes:
 
-- Apostrophes in titles must be escaped: `K.C.\'s Krazy Chase!` inside a `'...'` string.
-- Single rule (`Ú¿À┘─│┬┴`) and double rule (`É»È¼═║`) are both available — see CP437.
+- Apostrophes in titles must be escaped: `K.C.\'s Krazy Chase!` inside a `'...'` JS string.
+- The on-screen rendering uses CP437 box-drawing glyphs (É, ═, ║, etc.) via the font sprite system — the Unicode equivalents shown above are for documentation readability only.
 
 ---
 
