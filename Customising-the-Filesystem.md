@@ -113,7 +113,7 @@ Entry row layout (45 chars between borders): **title comes first, code last.**
 
 - Code column ends with ≥1 trailing space (never touches the border).
 - Double-digit numbers shift left one space: `  NN.  ` vs `   N.  ` — same 7-char prefix width.
-- Blank line before the last entry in a group = architecture break (e.g. 6502 family → 68000 Amiga).
+- Blank line before the last entry in a group = visual separator (e.g. games vs system prompt).
 
 Notes:
 

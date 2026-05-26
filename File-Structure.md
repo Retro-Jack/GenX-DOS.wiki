@@ -38,7 +38,8 @@ genx-dos/
     ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco core
     │                        (saves ~13 MB vs per-bundle copies)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
-    ├── archimedes-live/      Acorn Archimedes (mirror of pdjstone/archimedes-live)
+    ├── electron/             Acorn Electron   (copied from dmcoles/elkjs)
+    ├── apple2/               Apple ][+        (copied from whscullin/apple2js)
     ├── jsnes/                NES              (EmulatorJS + FCEUmm libretro core)
     ├── genesis/              Sega Genesis     (copied from lrusso/Genesis)
     ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
@@ -46,7 +47,6 @@ genx-dos/
     ├── jsdos/                MS-DOS           (copied from caiiiycuk/js-dos)
     ├── webmsx/               MSX/MSX2/MSX2+   (mirror of ppeccin/WebMSX)
     ├── jsvecx/               Vectrex          (copied from DrSnuggles/jsvecx)
-    ├── estyjs/               Atari ST         (copied from kaiec/EstyJS + EmuTOS)
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
     ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
@@ -68,7 +68,8 @@ genx-dos/
 | Emulator | Runtime | Wrapper | Game files |
 |----------|---------|---------|------------|
 | `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/<publisher>/*.ssd` |
-| `archimedes-live/` | mirrored static bundle (HTML/JS/WASM/data + ROMs) | the bundle's own `index.html` (hash-driven) | `software/*.zip` (catalogue: `software/software.json`); ROMs in `emu/roms/` |
+| `electron/` | ElkJS pure-JS Acorn Electron emulator (dmcoles/elkjs) + jQuery | `play.html` (accepts `?game=<key>`) | 10× `.uef` snapshot files |
+| `apple2/` | apple2js webpack dist (`dist/main2.bundle.js` + chunks) | `play.html` (accepts `?game=<key>`, rewrites to apple2js `?disk=`) | `json/disks/*.json` (base64 DSK sectors) |
 | `jsnes/`  | EmulatorJS framework + FCEUmm libretro core (`_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`, ~1.05 MB) | `play.html` (accepts `?game=<key>`) | 10× `.nes` cart images in `roms/` |
 | `genesis/` | `Genesis.min.js` | `play.html` | `roms/*.bin` |
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
@@ -76,7 +77,6 @@ genx-dos/
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~100 ROMs total) |
-| `estyjs/` | 14 inlined JS modules + `etos256us.img` (EmuTOS) | `play.html` | `disks/*.st` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
@@ -91,7 +91,7 @@ genx-dos/
 | `amstradcpc/` | floooh/chips-test "tiny8bit" CPC WASM (`cpc.js` + `cpc.wasm`, mirrored from `floooh.github.io/tiny8bit/`) | `play.html` (accepts `?game=<key>`; rewrites URL to `?file=&input=` for sokol_args; no `?game=` → Locomotive BASIC) | 10× `.dsk` disk images in `games/` |
 | `intellivision/` | jzIntv compiled to WASM — bundle-local `jzintv.js` (127 KB) + `jzintv.wasm` (364 KB) + `jzintv.data` (custom desk.kbd preload, 1.2 KB) + `exec.bin` (8 KB) + `grom.bin` (2 KB) | `play.html` (accepts `?game=<key>`) — fetches BIOS + ROM via `fetch()`, hands buffers to `Module.launchJzintv()` which writes them into the WASM FS and runs the emulator | 10× `.int` cart images, under `games/` |
 
-Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, archimedes-live, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
+Each `play.html`-based emulator also has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
 ## Notes on individual files
 

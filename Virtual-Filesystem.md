@@ -35,12 +35,11 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | CONSOLE → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |
 | CONSOLE → CVISION | EmulatorJS + gearcoleco (`emulators/coleco/`) — 10 1982/83 launch-era classics: Donkey Kong (pack-in), Cosmic Avenger, Lady Bug, Mouse Trap, Carnival, Venture, Smurf, Zaxxon, Mr. Do!, Q*bert; BIOS `colecovision.rom` (©1982 Coleco) bundled |
 | CONSOLE → INTV | jzIntv WASM (`emulators/intellivision/`) — 10 first-in-series Mattel + Imagic classics: Astrosmash, BurgerTime, TRON: Deadly Discs, Snafu, B-17 Bomber, Night Stalker, Adventure (AD&D), Atlantis, Lock 'N' Chase, Star Strike; BIOS `exec.bin` + `grom.bin` (©1979 Mattel) bundled |
-| HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) |
-| HOMECOMP → APPLE1 | apple1js (`emulators/apple1/`) — 10 games/programs + Woz Monitor prompt: Star Trek, Blackjack, Microchess, Hamurabi, Lunar Lander, Hunt the Wumpus, Checkers, 15 Puzzle, Game of Life, Apple 30th Anniversary demo. Turbo tape on by default |
+| HOMECOMP → BBC | jsbeeb (`emulators/jsbeeb/`) |
+| HOMECOMP → ELECTRON | ElkJS (`emulators/electron/`) — 10 UEF snapshot games: Snapper, Citadel, Starship Command, Repton 2, Boxer, Cybertron Mission, Elite, Chuckie Egg, Frak!, Hopper |
 | HOMECOMP → APPLEII | apple2js (`emulators/apple2/`) — 9 first-in-series classics + Applesoft BASIC prompt |
 | HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
 | HOMECOMP → ATARI → 800XL | atari800 v5.2.0 (`emulators/atari800/`, default → AltirraOS-XL) |
-| HOMECOMP → ATARI → ST | EstyJS + EmuTOS (`emulators/estyjs/`) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne (`emulators/jtyone/`) |
 | HOMECOMP → CPC | floooh tiny8bit CPC WASM (`emulators/amstradcpc/`) — 10 first-in-series CPC classics: Roland on the Run, Knight Lore, Bruce Lee, Elite, Bomb Jack, Get Dexter, Head over Heels, Rick Dangerous, Chase H.Q., Prince of Persia. BASIC entry boots to Locomotive BASIC 1.1 |
