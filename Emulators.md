@@ -4,7 +4,7 @@
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
-| `emulators/apple1/` | Apple I | whscullin/apple1js (MIT) | `apple1.js` (~200 KB minified) | 15 tape programs as JS byte arrays in `tapes/*.js` — turbo tape on by default, 500ms delayed auto-load to avoid apple1js's 300ms init reset |
+| `emulators/apple1/` | Apple I | whscullin/apple1js (MIT) | `apple1.js` (~200 KB minified) | 10 tape programs as JS byte arrays in `tapes/*.js` — turbo tape on by default, 500ms delayed auto-load to avoid apple1js's 300ms init reset |
 | `emulators/apple2/` | Apple ][+ | whscullin/apple2js (MIT) — webpack 5 production build | `dist/main2.bundle.js` + dynamic chunks (~2.3 MB) | 9× `.json` disk images in `json/disks/` (converted from `.dsk` via `dsk2json`) |
 | `emulators/jsbeeb/` | BBC Micro | mattgodbolt/jsbeeb v1.12.0 | Vite-built `dist/` | 10× `.ssd` in `dist/discs/<publisher>/` |
 | `emulators/archimedes-live/` | Acorn Archimedes (RISC OS) | pdjstone/archimedes-live | Arculator WASM bundle (mirror of archi.medes.live) | 10× zipped discs in `software/` + 13 ROM images under `emu/roms/` |
