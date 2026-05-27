@@ -28,6 +28,9 @@ genx-dos/
 │       ├── f12.7.png         master sprite sheet (light grey)
 │       └── f12.<0-15>.png    CGA palette variants
 │
+├── gamedocs/                per-game instruction pages
+│   └── <platform>/          one HTML file per game, named by URL param key
+│
 └── emulators/
     ├── _shared/             shared CSS for controls.html + corner-link styles
     │                        + genx-frame.css (universal play.html page reset + .err/.loading)
@@ -37,6 +40,7 @@ genx-dos/
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
     ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco core
     │                        (saves ~13 MB vs per-bundle copies)
+    ├── apple1/               Apple I          (copied from scullin/apple1js)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── electron/             Acorn Electron   (copied from dmcoles/elkjs)
     ├── apple2/               Apple ][+        (copied from whscullin/apple2js)
