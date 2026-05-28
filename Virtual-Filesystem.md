@@ -14,16 +14,16 @@ C:\
     │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
     ├── CONSOLE\          ATARI (2600 / 7800) / NES / GENESIS / INTV / CVISION /
     │                     ODYSSEY2 / VECTREX
-    └── HOMECOMP\         ACORN (BBC / ARCHIMDS) /
-                          APPLE1 / APPLEII /
+    └── HOMECOMP\         APPLE (APPLE1 / APPLEII) /
                           COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
-                          ATARI (400 / 800XL / ST) / SINCLAIR (SPECTRUM / ZX81) /
+                          ATARI (400 / 800XL) / ACORN (BBC / ELECTRON / MASTER) /
+                          SINCLAIR (SPECTRUM / ZX81) /
                           CPC / COCO / MSX (MSX1 / MSX2)
 ```
 
 ## Available vs placeholder systems
 
-All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin. The remaining 1 system (Magnavox Odyssey²) is a placeholder without an emulator yet.
+All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin. One system (Magnavox Odyssey²) remains as a placeholder without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -39,7 +39,7 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → ACORN → ELECTRON | ElkJS (`emulators/electron/`) — 10 UEF snapshot games + Electron BASIC prompt |
 | HOMECOMP → ACORN → MASTER | jsbeeb (`emulators/jsbeeb/`, `?model=Master`) — 10 Master-enhanced titles + BBC BASIC prompt. Elite uses DSD (double-sided disc) for drive 2 access |
 | HOMECOMP → APPLE → APPLE1 | apple1js (`emulators/apple1/`) — 10 cassette tape games + Woz Monitor prompt |
-| HOMECOMP → APPLE → APPLEII | apple2js (`emulators/apple2/`) — 9 first-in-series classics + Applesoft BASIC prompt |
+| HOMECOMP → APPLE → APPLEII | apple2js (`emulators/apple2/`) — 10 first-in-series classics + Applesoft BASIC prompt |
 | HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
 | HOMECOMP → ATARI → 800XL | atari800 v5.2.0 (`emulators/atari800/`, default → AltirraOS-XL) |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 (`emulators/jsspeccy/`) |
@@ -53,6 +53,7 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — 10 `.d64` disk images; real-time IEC loading with authentic 1541 drive sounds during loads |
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 in C16 mode (`emulators/c16/`) — `vice_plus4_model='c16pal'` for 16K RAM; 10 first-in-series C16 16K `.prg`s from plus4world.com |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
+| HOMECOMP → COMMODRE → C128 | EmulatorJS + VICE x128 (`emulators/c128/`) — C128 native mode (BASIC 7.0), 5 commercial + 5 homebrew 80-col titles |
 | **Placeholders** (no emulator yet) | ODYSSEY2 |
 
 All seven VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the six with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. Esc is browser-captured so RUN/STOP is remapped to Scroll Lock (+ Pause/Break + a top-left soft button) via `emulators/_shared/genx-vice-softkeys.js`. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off. All seven bundles share one copy of the EmulatorJS framework + 5 VICE cores at `emulators/_shared-ejs/`.
