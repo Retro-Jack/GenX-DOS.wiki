@@ -2,13 +2,15 @@
 
 What's shipped, what's next, what won't be — for the GenX-DOS emulator catalog.
 
-## Scope rule: 8-bit only
+## Scope rule: 8-bit era only
 
-GenX-DOS bundles **8-bit platforms only**. Any system whose primary CPU is 16-bit or wider is out of scope — no Sega Genesis, no SNES, no Atari ST, no Amiga, no Macintosh, no Archimedes. Acceptable CPUs include the 6502 family (6502 / 6510 / 8502 / 65C02), Z80, 6809, 6507, 6800, 8048.
+GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughly 1975-1990). The cutoff is era, not strict CPU bit-width — what counts is whether the system belongs to that generation.
 
-**One carve-out — DOS.** The site itself is a DOS prompt; `jsdos/` runs DOS games as the prompt host even though x86 is 16-bit. That's in-character.
+**In:** anything from the 8-bit era — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4 / 128, MSX1 / MSX2, NES, Vectrex, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo, MS-DOS.
 
-**One edge case — Intellivision (CP1610).** Mattel marketed it as "the first 16-bit console" because the CP1610 has a 16-bit ALU, but it's universally categorised with 8-bit-era consoles (1979 launch, Atari 2600 contemporary). Kept in the catalog.
+**Out:** systems that defined the 16-bit GUI/console leap (Atari ST, Amiga, Macintosh, Archimedes, Sega Genesis, SNES, PC-Engine), and anything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). The era rule is about the *kind* of system, not the calendar year — Genesis (1988) overlaps the calendar 8-bit era but represents the jump to 16-bit hardware and is out.
+
+**Intellivision** (CP1610, 16-bit ALU) is the technical edge case the era framing handles cleanly: Mattel marketed it as "the first 16-bit console", but it's universally grouped with 8-bit-era consoles (1979 launch, Atari 2600 contemporary). In.
 
 ---
 
@@ -57,17 +59,17 @@ See [[Emulators]] for the per-platform integration recipes.
 ### Open placeholders
 - **Magnavox Odyssey²** — needs an EmulatorJS `o2em` core; placeholder slot already exists in CONSOLE
 
-### Plausible (8-bit, browser emulator exists, would need a recipe pass)
-- **TI-99/4A** (Js99er) — TMS9900, technically 16-bit but with an 8-bit data bus; revisit if added
-- **Sega Master System** (multiple WASM/JS cores) — Z80
-- **Sega Game Gear** (same cores as SMS) — Z80
-- **Atari Lynx** (Handy.js / libretro handy) — 65C02 (8-bit)
-- **Nintendo Game Boy / Color** (many JS options) — Sharp LR35902, Z80-derived
+### Plausible (8-bit era, browser emulator exists, would need a recipe pass)
+- **TI-99/4A** (Js99er) — 1981, classed with the 8-bit micros despite TMS9900 internals
+- **Sega Master System** (multiple WASM/JS cores) — 1985, Z80
+- **Sega Game Gear** (same cores as SMS) — 1990, Z80
+- **Atari Lynx** (Handy.js / libretro handy) — 1989, 65C02
+- **Nintendo Game Boy / Color** (many JS options) — 1989, Sharp LR35902 (Z80-derived)
 
-### Out of scope under the 8-bit rule
-*Listed here for clarity — these were once on the roadmap but no longer qualify.*
-- **NEC PC-Engine / TurboGrafx-16** — 16-bit HuC6280
-- **Nintendo SNES** — 16-bit 65C816
+### Out of scope under the 8-bit-era rule
+*Listed for clarity — these are the 16-bit/32-bit transition and beyond.*
+- **NEC PC-Engine / TurboGrafx-16** — 16-bit-era console
+- **Nintendo SNES** — 16-bit-era console
 - **Sega Saturn / Nintendo 64 / PlayStation / Neo Geo AES** — 32-bit and beyond
 
 ---
