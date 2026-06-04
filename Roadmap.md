@@ -2,7 +2,13 @@
 
 What's shipped, what's next, what won't be — for the GenX-DOS emulator catalog.
 
-The site's focus is **8-bit retro** — first-in-series titles where possible, ROM-bundled so no network at runtime. Anything 16-bit+ is out of scope unless it's the prompt host itself (DOS).
+## Scope rule: 8-bit only
+
+GenX-DOS bundles **8-bit platforms only**. Any system whose primary CPU is 16-bit or wider is out of scope — no Sega Genesis, no SNES, no Atari ST, no Amiga, no Macintosh, no Archimedes. Acceptable CPUs include the 6502 family (6502 / 6510 / 8502 / 65C02), Z80, 6809, 6507, 6800, 8048.
+
+**One carve-out — DOS.** The site itself is a DOS prompt; `jsdos/` runs DOS games as the prompt host even though x86 is 16-bit. That's in-character.
+
+**One edge case — Intellivision (CP1610).** Mattel marketed it as "the first 16-bit console" because the CP1610 has a 16-bit ALU, but it's universally categorised with 8-bit-era consoles (1979 launch, Atari 2600 contemporary). Kept in the catalog.
 
 ---
 
@@ -51,20 +57,18 @@ See [[Emulators]] for the per-platform integration recipes.
 ### Open placeholders
 - **Magnavox Odyssey²** — needs an EmulatorJS `o2em` core; placeholder slot already exists in CONSOLE
 
-### Plausible (browser emulator exists, would need a recipe pass)
-- **TI-99/4A** (Js99er)
-- **Sega Master System** (multiple WASM/JS cores)
-- **Sega Game Gear** (same cores as SMS)
-- **NEC PC-Engine / TurboGrafx-16** (pce.js / libretro mednafen-pce)
-- **Atari Lynx** (Handy.js / libretro handy)
-- **Nintendo SNES** (snesjs / snes9x-libretro WASM) — 16-bit, would need a scope re-think
-- **Nintendo Game Boy / Color** (many JS options)
+### Plausible (8-bit, browser emulator exists, would need a recipe pass)
+- **TI-99/4A** (Js99er) — TMS9900, technically 16-bit but with an 8-bit data bus; revisit if added
+- **Sega Master System** (multiple WASM/JS cores) — Z80
+- **Sega Game Gear** (same cores as SMS) — Z80
+- **Atari Lynx** (Handy.js / libretro handy) — 65C02 (8-bit)
+- **Nintendo Game Boy / Color** (many JS options) — Sharp LR35902, Z80-derived
 
-### Hard (modern emulation, real project)
-- Sega Saturn
-- Nintendo 64
-- PlayStation
-- Neo Geo AES
+### Out of scope under the 8-bit rule
+*Listed here for clarity — these were once on the roadmap but no longer qualify.*
+- **NEC PC-Engine / TurboGrafx-16** — 16-bit HuC6280
+- **Nintendo SNES** — 16-bit 65C816
+- **Sega Saturn / Nintendo 64 / PlayStation / Neo Geo AES** — 32-bit and beyond
 
 ---
 
