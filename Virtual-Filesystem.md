@@ -12,7 +12,7 @@ C:\
     ├── DOS\              MS-DOS games (jsdos)
     │   ├── DUKE\         Duke Nukem 1, II, 3D
     │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
-    ├── CONSOLE\          ATARI (2600 / 7800) / NES / GENESIS / INTV / CVISION /
+    ├── CONSOLE\          ATARI (2600 / 7800) / CVISION / INTV / NES /
     │                     ODYSSEY2 / VECTREX
     └── HOMECOMP\         APPLE (APPLE1 / APPLEII) /
                           COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
@@ -23,13 +23,12 @@ C:\
 
 ## Available vs placeholder systems
 
-All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin. One system (Magnavox Odyssey²) remains as a placeholder without an emulator yet.
+All 27 bundled sub-systems run their games locally — every byte of game data is on the same origin. One system (Magnavox Odyssey²) remains as a placeholder without an emulator yet.
 
 | System | Backing emulator |
 |--------|------------------|
 | DOS | jsdos (`emulators/jsdos/`) |
-| CONSOLE → NES | JSNES (`emulators/jsnes/`) |
-| CONSOLE → GENESIS | lrusso/Genesis (`emulators/genesis/`) |
+| CONSOLE → NES | EmulatorJS + FCEUmm libretro core (`emulators/jsnes/`) |
 | CONSOLE → ATARI → 2600 | javatari.js (`emulators/javatari/`) |
 | CONSOLE → ATARI → 7800 | JS7800 (`emulators/js7800/`) |
 | CONSOLE → VECTREX | DrSnuggles/jsvecx (`emulators/jsvecx/`) |

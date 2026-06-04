@@ -66,18 +66,18 @@ The standard pattern for a system with several titles: a directory whose `menu.b
 { name: 'GAMES', directories: [], files: [
     { name: 'menu.bat', data: 'echo off\ncls\necho ╔═══...╗\n...echo.\n' },
     { name: '0.bat',    data: 'echo off\ncd ..\ncd ..\nmenu\n' },
-    { name: '1.bat',    data: 'sonic1\n' },
-    { name: '2.bat',    data: 'sonic2\n' },
-    { name: 'sonic1.bat', link: '../emulators/genesis/play.html?game=sonic1' },
-    { name: 'sonic2.bat', link: '../emulators/genesis/play.html?game=sonic2' },
+    { name: '1.bat',    data: 'mario\n' },
+    { name: '2.bat',    data: 'contra\n' },
+    { name: 'mario.bat',  link: '../emulators/jsnes/play.html?game=mario' },
+    { name: 'contra.bat', link: '../emulators/jsnes/play.html?game=contra' },
 ] }
 ```
 
-The `menu.bat` data string would render rows like `║   1.  Sonic the Hedgehog            SONIC1   ║` — **title first, code last** is the project convention (see Menu box format below).
+The `menu.bat` data string would render rows like `║   1.  Super Mario Bros.    (1985)  MARIO    ║` — **title first, year column, code last** is the project convention (see Menu box format below).
 
 The user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
 
-For a real example see the GENESIS or NES blocks in `fs.js`.
+For a real example see the NES or C64 blocks in `fs.js`.
 
 ---
 
@@ -90,10 +90,10 @@ Standard menus use double-rule CP437 borders with a **45-char inner width**.
  ║              CENTERED HEADER                ║ ◄── header (45 chars between ║)
  ╠─────────────────────────────────────────────╣
  ║                                             ║ ◄── blank spacer row
- ║   1.  Title (year)              CMDNAME     ║ ◄── entry: title first, code last
- ║   2.  Another Title (year)      CMD2        ║
+ ║   1.  Some Title           (1985)  CMDNAME  ║ ◄── 4-column: # Title (Year) CODE
+ ║   2.  Another Title        (1986)  CMD2     ║
  ║                                             ║
- ║   3.  Separate Section          CMD3        ║ ◄── blank line = visual break
+ ║  11.  BASIC system prompt          BASIC    ║ ◄── BASIC/prompt rows skip the year column
  ║                                             ║
  ║   0.  Back                                  ║ ◄── always last
  ║                                             ║
@@ -102,16 +102,17 @@ Standard menus use double-rule CP437 borders with a **45-char inner width**.
  ╚═════════════════════════════════════════════╝
 ```
 
-Entry row layout (45 chars between borders): **title comes first, code last.**
+Entry row layout (45 chars between borders): **4 columns — number, title, year, code.** Games sorted by year ascending, alphabetical within year.
 
 ```
- ║   N.  Title (year)              CMDNAME     ║
- ├──┤├──┤├──────────────────────┤├──────────┤├─┤
-  3   2        variable             8–10      1
-  spc ". "     title+year           code      trailing
+ ║   N.  Title field          (YYYY)  CMDNAME  ║
+ ├──┤├──┤├─────────────────┤├──────┤├─┤├──────┤
+  3   2.       21 chars        6     2    9
+  spc ". "   title (left)    year   sp  code (left)
 ```
 
-- Code column ends with ≥1 trailing space (never touches the border).
+- Title field 21 chars left-justified; year column 6 chars `(YYYY)` or `(home)`-style marker; 2-char separator; code field 9 chars left-justified.
+- BASIC / system-prompt rows have no year — title field extends through the year + separator slot.
 - Double-digit numbers shift left one space: `  NN.  ` vs `   N.  ` — same 7-char prefix width.
 - Blank line before the last entry in a group = visual separator (e.g. games vs system prompt).
 

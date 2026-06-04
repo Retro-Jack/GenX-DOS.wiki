@@ -45,7 +45,6 @@ genx-dos/
     ├── electron/             Acorn Electron   (copied from dmcoles/elkjs)
     ├── apple2/               Apple ][+        (copied from whscullin/apple2js)
     ├── jsnes/                NES              (EmulatorJS + FCEUmm libretro core)
-    ├── genesis/              Sega Genesis     (copied from lrusso/Genesis)
     ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
     ├── js7800/               Atari 7800       (copied from raz0red/JS7800)
     ├── jsdos/                MS-DOS           (copied from caiiiycuk/js-dos)
@@ -75,7 +74,6 @@ genx-dos/
 | `electron/` | ElkJS pure-JS Acorn Electron emulator (dmcoles/elkjs) + jQuery | `play.html` (accepts `?game=<key>`) | 10× `.uef` snapshot files |
 | `apple2/` | apple2js webpack dist (`dist/main2.bundle.js` + chunks) | `play.html` (accepts `?game=<key>`, rewrites to apple2js `?disk=`) | `json/disks/*.json` (base64 DSK sectors) |
 | `jsnes/`  | EmulatorJS framework + FCEUmm libretro core (`_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`, ~1.05 MB) | `play.html` (accepts `?game=<key>`) | 10× `.nes` cart images in `roms/` |
-| `genesis/` | `Genesis.min.js` | `play.html` | `roms/*.bin` |
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
