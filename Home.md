@@ -13,3 +13,4 @@ A browser DOS prompt that boots emulators from numbered menus. 24 emulator suite
 | [[Font System]] | 12×12 CP437 bitmap renderer |
 | [[Emulators]] | Emulator suite + integration recipe |
 | [[Customising the Filesystem]] | Adding directories, files, menus |
+| [[Roadmap]] | What's shipped, what's next, what won't be |
