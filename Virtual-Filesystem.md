@@ -23,7 +23,7 @@ C:\
 
 ## Available vs placeholder systems
 
-All 27 bundled sub-systems run their games locally — every byte of game data is on the same origin. One system (Magnavox Odyssey²) remains as a placeholder without an emulator yet.
+All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin.
 
 | System | Backing emulator |
 |--------|------------------|
@@ -53,11 +53,11 @@ All 27 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 in C16 mode (`emulators/c16/`) — `vice_plus4_model='c16pal'` for 16K RAM; 10 first-in-series C16 16K `.prg`s from plus4world.com |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
 | HOMECOMP → COMMODRE → C128 | EmulatorJS + VICE x128 (`emulators/c128/`) — C128 native mode (BASIC 7.0), 5 commercial + 5 homebrew 80-col titles |
-| **Placeholders** (no emulator yet) | ODYSSEY2 |
+| CONSOLE → ODYSSEY2 | libretro-o2em compiled to WASM with a custom SDL2/emscripten frontend (`emulators/odyssey2/`) — 10 first-party + Imagic titles; `o2rom.bin` BIOS bundled (©1978 Magnavox/Philips, MD5 562d5ebf…) |
 
 All seven VICE-family bundles ship the same input config: `keyboardInput: 'enabled'` + `altKeyboardInput: 'enabled'` (typed keys → VICE keyboard callback) + `vice_joyport_type: '1'` for the six with a joystick port (PET excepted — no joystick). Numpad 8/4/6/2 drives joystick directions; 0 or 5 is fire; everything else types. Esc is browser-captured so RUN/STOP is remapped to Scroll Lock (+ Pause/Break + a top-left soft button) via `emulators/_shared/genx-vice-softkeys.js`. A defensive UX banner (`emulators/_shared/genx-numlock-warn.js`) fires after the first keydown if NumLock is off. All seven bundles share one copy of the EmulatorJS framework + 5 VICE cores at `emulators/_shared-ejs/`.
 
-Available systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). Placeholder `GAMES` menus collapse to a single `(No locally-hosted titles yet)` line + Back option.
+Available systems have 10 games each plus a `PROMPT` (command-line systems) or `DESKTOP` (RISC OS) entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
 
 See [[Emulators]] for the integration recipe and how to add more systems.
 

@@ -14,7 +14,7 @@ GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughl
 
 ---
 
-## ✅ Shipped (24 emulator dirs, 27 sub-systems)
+## ✅ Shipped (25 emulator dirs, 28 sub-systems)
 
 | Category | Platform | Year | Dir | Engine | Notes |
 |----------|----------|------|-----|--------|-------|
@@ -25,6 +25,7 @@ GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughl
 | Console | Vectrex | 1982 | `jsvecx/` | DrSnuggles/jsvecx (raz0red port) | Mine Storm in BASIC slot |
 | Console | NES | 1983 | `jsnes/` | EmulatorJS + FCEUmm libretro | swapped from bfirsh/jsnes 2.1 for audio quality; dir kept |
 | Console | Atari 7800 | 1986 | `js7800/` | raz0red/JS7800 v0.0.9 | |
+| Console | Magnavox Odyssey² | 1978 | `odyssey2/` | libretro-o2em → WASM + custom SDL2 frontend | EJS path rejected (cores not EJS-flavored); 10 first-party + Imagic titles; o2rom.bin BIOS bundled |
 | Apple | Apple I | 1976 | `apple1/` | scullin/apple1js | 10 tapes (Integer BASIC + 6502 asm) |
 | Apple | Apple ][+ | 1977 | `apple2/` | whscullin/apple2js (webpack) | 10 `.dsk`; URL rewrite `?game=`→`?disk=` |
 | Acorn | BBC Micro | 1981 | `jsbeeb/` | mattgodbolt/jsbeeb v1.12.0 | 10 `.ssd` |
@@ -55,9 +56,6 @@ See [[Emulators]] for the per-platform integration recipes.
 ---
 
 ## ⏳ Still to go
-
-### Open placeholders
-- **Magnavox Odyssey²** — needs an EmulatorJS `o2em` core; placeholder slot already exists in CONSOLE
 
 ### Plausible (8-bit era, browser emulator exists, would need a recipe pass)
 - **TI-99/4A** (Js99er) — 1981, classed with the 8-bit micros despite TMS9900 internals
@@ -98,7 +96,7 @@ See [[Emulators]] for the per-platform integration recipes.
 
 ## Maintenance threads (shipped systems, open follow-ups)
 
-- **Menu reformat sweep** — every game menu being normalised to a 4-column `# Title (Year) CODE` layout, year-sorted ascending, alphabetical within year. See [[Customising the Filesystem|Customising-the-Filesystem]] for the format spec. One menu at a time, browser-tested before moving on. Roughly 18 of ~30 menus done as of 05/06/2026.
+- **Menu reformat sweep** — ✅ done as of 05/06/2026. Every game menu normalised to a 4-column `# Title (Year) CODE` layout, year-sorted ascending, alphabetical within year. See [[Customising the Filesystem|Customising-the-Filesystem]] for the format spec. All 609 echo rows across `fs.js` verify at exactly 45 chars.
 - **Per-game gamedocs pages** — replacing the per-emulator `controls.html` with researched gameplay instructions at `gamedocs/<platform>/<key>.html`. Apple I (10/10) and Apple ][ (10/10) done; remaining 26 platforms still using the shared controls page.
 - **Controls-link URL wiring** — emulators that rewrite their URL on load (jtyone, js7800, javatari, amstradcpc, jsbeeb Master) need `window._genxGameKey` stashed before the rewrite so the corner controls link can resolve the right gamedocs page.
 - **C128 indie dates** — 4 of 7 homebrews (Phazer, Rockfall 128, Wumpus 2.0, World at War) have no internal version stamp anywhere; fall back to zimmers.net file mtimes (one definitive, one fuzzy).
