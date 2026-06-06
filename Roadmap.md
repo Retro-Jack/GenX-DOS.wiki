@@ -76,7 +76,7 @@ See [[Emulators]] for the per-platform integration recipes.
 
 ### Quality / hosting / library size
 - **Sinclair QL** (1984) — no turn-key bundle; sQLux build is ~4h project
-- **Sinclair ZX80** (1980) — JtyOne supports it, but ROMs need hosting
+- **Sinclair ZX80** (1980) — re-investigated 07/06/2026. ROMs OK (Paul Farrow's fruitcake.plus.com archive + the EightyOne `zx80.rom`). JtyOne ZX80 mode is broken: its display-sync state machine writes to ports FD/FE behind `0 != zx81opts.machine`, so machine==0 (ZX80) never updates, the keyboard scan never fires, and only space + enter register. zame-dev's `js-zx8x` works correctly but ships with only `/* Copyright 2010, Slava Tretyak */` and no SPDX header. Door stays open if JtyOne fixes the gate, zame-dev adds a licence, or a maintained MIT/BSD ZX80 JS emulator appears.
 - **Cambridge Z88** (1988) — OZvm is Java/C++ desktop only
 - **Sinclair NewBrain** (1982) — MAME driver broken (VFD doesn't get data)
 - **Sinclair MK14** (1977) — MAME-only, very obscure (256-byte RAM kit)
@@ -97,7 +97,7 @@ See [[Emulators]] for the per-platform integration recipes.
 ## Maintenance threads (shipped systems, open follow-ups)
 
 - **Menu reformat sweep** — ✅ done as of 05/06/2026. Every game menu normalised to a 4-column `# Title (Year) CODE` layout, year-sorted ascending, alphabetical within year. See [[Customising the Filesystem|Customising-the-Filesystem]] for the format spec. All 609 echo rows across `fs.js` verify at exactly 45 chars.
-- **Per-game gamedocs pages** — replacing the per-emulator `controls.html` with researched gameplay instructions at `gamedocs/<platform>/<key>.html`. **Console tier ✅ complete + Atari 8-bit family ✅ complete.** Done: Apple I (10/10), Apple ][ (10/10), Odyssey² (10/10), ColecoVision (10/10), Intellivision (10/10), NES (10/10), Atari 2600 (10/10), Atari 7800 (10/10), Vectrex (11/11), Atari 800XL (10/10), Atari 400 (9/9 + Star Raiders shared with 800XL). 110 pages total. 16 sub-systems remaining (home computers + DOS).
+- **Per-game gamedocs pages** — replacing the per-emulator `controls.html` with researched gameplay instructions at `gamedocs/<platform>/<key>.html`. **Console tier ✅ complete + Atari 8-bit family ✅ complete + Acorn family ✅ complete + Sinclair family ✅ complete.** Done: Apple I (10/10), Apple ][ (10/10), Odyssey² (10/10), ColecoVision (10/10), Intellivision (10/10), NES (10/10), Atari 2600 (10/10), Atari 7800 (10/10), Vectrex (11/11), Atari 800XL (10/10), Atari 400 (9/9 + Star Raiders shared with 800XL), BBC Micro (10/10), Acorn Electron (10/10), BBC Master (10/10), ZX Spectrum (10/10), ZX81 (10/10). 160 pages total. 12 sub-systems remaining: CPC, PET, VIC-20, MAX, C64, C16, Plus/4, C128, MSX1, MSX2, CoCo, DOS.
 - **Controls-link URL wiring** — emulators that rewrite their URL on load (jtyone, amstradcpc, jsbeeb Master) need `window._genxGameKey` stashed before the rewrite so the corner controls link can resolve the right gamedocs page. javatari + js7800 preserve `?game=` alongside their added `?ROM=`/`?cart=` params, so no wiring needed there. atari800 reads `?game=` directly with no rewrite — clean as well.
 - **C128 indie dates** — 4 of 7 homebrews (Phazer, Rockfall 128, Wumpus 2.0, World at War) have no internal version stamp anywhere; fall back to zimmers.net file mtimes (one definitive, one fuzzy).
 - **MAX Multimax-extracted carts** — 4 games extracted by string-fingerprint from the EasyFlash compilation, bank → game mapping not yet verified end-to-end.
