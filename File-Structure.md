@@ -4,6 +4,7 @@
 genx-dos/
 ├── README.md                 one-page entry point
 ├── CHANGELOG.md
+├── ATTRIBUTION.md            canonical record of every bundled third-party asset
 ├── serve.sh                  starts local http.server, opens browser
 ├── index.html                <meta refresh> to prompt/
 ├── favicon.ico
