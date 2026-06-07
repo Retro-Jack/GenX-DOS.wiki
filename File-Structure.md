@@ -79,7 +79,7 @@ genx-dos/
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
-| `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~500 ROMs total; 24 commercial in `Commercial/` + ~470 homebrew/demo subdirs) |
+| `jsvecx/` | `index.html` (single-file minified bundle; the entire engine is inlined) + `js/rtm.js` (dynamically loaded by the Show Chips toggle only) | `index.html?rom=…` (URL-driven; upstream alternate entry points pruned 07/06/2026 — see Emulators wiki) | `roms/<publisher_or_author>/*.bin` (~500 ROMs total; 24 commercial in `Commercial/` + ~470 homebrew/demo subdirs) |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |

@@ -50,7 +50,7 @@ URL patterns vary by emulator:
 | `jsbeeb` (BBC) | `../emulators/jsbeeb/dist/?disc1=<publisher>/<title>.ssd&autoboot` — `?autoboot` triggers `*EXEC !BOOT`; drop it to land at the BASIC `>` prompt |
 | `jsbeeb` (Master) | `../emulators/jsbeeb/dist/?model=Master&disc1=<publisher>/<title>.ssd&autoboot` — same as BBC but `?model=Master` boots the Master 128 (65C12, MOS 3.20). Elite Master uses `.dsd` (double-sided disc) because its `!BOOT` does `*DRIVE 2` (side 1 of drive 0). No `?disc1=` lands at BBC BASIC `>` prompt |
 | `webmsx` | `../emulators/webmsx/?ROM=games/<sub>/<name>.zip[&M=MSX1]` — WebMSX auto-detects the cartridge mapper; MSX1 menu adds `&M=MSX1` for authentic 8KB BIOS; SD Snatcher uses `?ANY=…` because its zip contains 4 .DSK images, not a cart ROM |
-| `jsvecx` | `../emulators/jsvecx/?rom=<dir>/<title>` — note: use `index.html` (the default `/`), **never `seamless.html`**. seamless is iframe-embed-only; standalone it loads the ROM but renders the canvas at zero size due to a sizer/init race |
+| `jsvecx` | `../emulators/jsvecx/?rom=<dir>/<title>` — only `index.html` is shipped. The upstream's alternate launchers (`seamless.html`, `rtm.html`, `vectrex.html`, etc.) were pruned 07/06/2026 as orphans; if you import a fresh upstream copy, only re-add `index.html`. |
 | `amstradcpc` | `../emulators/amstradcpc/play.html?game=<key>` — wrapper looks up `{title, rom, input}` in `games.json` and rewrites the URL to `?file=<rom>&input=<boot-cmd>` before tiny8bit's WASM init. floooh's sokol_args reads `?file=` to mount a `.dsk` and `?input=` to type a `run"<file>` boot command. No `?game=` lands at plain Locomotive BASIC. |
 | `intellivision` | `../emulators/intellivision/play.html?game=<key>` — wrapper fetches `exec.bin` + `grom.bin` + the chosen `.int`, writes them into the WASM FS, calls `Module.launchJzintv()`. Custom `desk.kbd` keyboard map preloaded into `jzintv.data` provides numpad-as-keypad + arrow-keys-on-disc mappings the stock minimal map omits. |
 | `odyssey2` | `../emulators/odyssey2/play.html?game=<key>` — wrapper uses the shared `genxLoadGame()` helper to resolve `?game=<key>` against `games.json`, fetches `o2rom.bin` (BIOS) and the chosen `.bin` in parallel, writes both into MEMFS via `Module.preRun`, then calls `createO2EM(Module)`. Modularized emcc build hands the Module instance into the preRun callback as its first argument (not `this`). |
@@ -126,8 +126,13 @@ The deployed `index.html` is ~5 MB with the engine, UI, and commercial MSX/MSX2/
 **MSX2 disk titles need `?ANY=` not `?ROM=`.**
 SD Snatcher's zip contains 4 .DSK images (3 game disks + USERDISK), not a cart ROM. WebMSX's `?ROM=` parameter assumes cartridges; `?ANY=` (alias for `AUTODETECT_URL`) inspects the contents and routes multi-disk zips to the Drive Stack so the user can swap mid-game.
 
-**JSVecX seamless.html only works inside an iframe.**
-The seamless launcher does load ROMs correctly but renders the canvas at zero size in a standalone tab — the sizer races with init and ends up shrinking the canvas to nothing. Always link `index.html?rom=…` (the bundle's full UI) instead.
+**JSVecX seamless.html only works inside an iframe.** Historical note: the
+seamless launcher loads ROMs correctly but renders the canvas at zero size in a
+standalone tab (sizer/init race). For that reason and because we never linked
+it from the menu, it was pruned 07/06/2026 along with the other upstream
+alternate entry points (`rtm.html`, `vectrex.html`, `overlay_*.html`). Only
+`index.html` ships now. Recorded here so future re-imports of upstream remember
+to drop them again.
 
 **JS7800's bupboop.wasm dependency is invisible from the script tags.**
 The upstream `js/` directory ships `bupboop.wasm` (~590 KB YM-2151 sound chip emulator) referenced by `bupboop.js` but never listed in `index.html`'s `<script>` tags. Without it: `RuntimeError: abort(both async and sync fetching of the wasm failed)` on every cart load. Probe the upstream `js/` dir for sibling assets, not just the script tags. Also: `roms/romlist-homebrew.json` 404 is harmless — site.min.js looks for the upstream demo's homebrew cartlist; we don't ship one.
