@@ -27,22 +27,20 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 ### `find` example
 
 ```
-C:\>find duke
+C:\>find super
 
-Searching for "duke"...
+Searching for "super"...
 4 matches found.
 
-GAMES (3)
-  DUKE1      Duke Nukem (1991)
-             C:\EMULATORS\DOS\DUKE
-  DUKE2      Duke Nukem II (1993)
-             C:\EMULATORS\DOS\DUKE
-  DUKE3D     Duke Nukem 3D (1996)
-             C:\EMULATORS\DOS\DUKE
-
-MENUS (1)
-  DUKE       Duke Nukem
-             C:\EMULATORS\DOS
+GAMES (4)
+  MARIO      Super Mario Bros. (1985)
+             C:\EMULATORS\CONSOLE\NES\GAMES
+  MARIO 3    Super Mario Bros. 3 (1990)
+             C:\EMULATORS\CONSOLE\NES\GAMES
+  SMB2       Super Mario Bros. 2 (1988)
+             C:\EMULATORS\CONSOLE\NES\GAMES
+  MANBOW     Space Manbow (1989)
+             C:\EMULATORS\HOMECOMP\MSX\MSX2\GAMES
 ```
 
 ## Display

@@ -48,7 +48,7 @@ genx-dos/
     ├── jsnes/                NES              (EmulatorJS + FCEUmm libretro core)
     ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
     ├── js7800/               Atari 7800       (copied from raz0red/JS7800)
-    ├── webmsx/               MSX/MSX2/MSX2+   (mirror of ppeccin/WebMSX)
+    ├── webmsx/               MSX/MSX2         (mirror of ppeccin/WebMSX; engine supports MSX2+ but we don't expose it)
     ├── jsvecx/               Vectrex          (copied from DrSnuggles/jsvecx)
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
@@ -81,10 +81,10 @@ genx-dos/
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
-| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 10 cart-era titles, sharing `starraid.rom` |
+| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 11 cart-era titles (incl. Choplifter, sharing `starraid.rom` with 800XL) |
 | `pet/` | EmulatorJS framework + VICE xpet libretro core (`ejs/data/cores/vice_xpet-legacy-wasm.data`, 1.4 MB) | `play.html` (accepts `?game=<key>`; reads optional per-game `model` field from games.json; defaults to PET 3032, overrides to 4032 for PETSCII Robots) | 9× `.prg` BASIC programs + PETSCII Robots `.d64` + `empty.prg` for BASIC entry, under `games/` |
 | `vic20/` | EmulatorJS framework + VICE xvic libretro core (`ejs/data/cores/vice_xvic-legacy-wasm.data`, 1.1 MB) | `play.html` (accepts `?game=<key>`; sets `vice_vic20_memory_expansions='all'` for full 35K) | 10× cartridge `.prg` (load at $A000), under `games/` |
-| `max/` | EmulatorJS framework + VICE x64 libretro core in Ultimax mode (`vice_c64_model='ultimax'`, 2 KB RAM, no built-in BASIC) | `play.html` (accepts `?game=<key>`) | 8× `.crt` Ultimax-format cartridges + MAX BASIC cart, under `games/` |
+| `max/` | EmulatorJS framework + VICE x64 libretro core in Ultimax mode (`vice_c64_model='ultimax'`, 2 KB RAM, no built-in BASIC) | `play.html` (accepts `?game=<key>`) | 10× `.crt` Ultimax-format cartridges + MAX BASIC cart, under `games/` |
 | `c64/` | EmulatorJS framework + VICE x64 libretro core (`ejs/data/cores/vice_x64-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.d64` disk images + `empty.prg` for BASIC entry, under `games/` |
 | `c16/` | EmulatorJS framework + VICE xplus4 libretro core in C16 mode (`vice_plus4_model='c16pal'`, 16K RAM) | `play.html` (accepts `?game=<key>`; shares xplus4 core w/ Plus/4) | 10× `.prg` first-in-series C16 16K titles, under `games/` |
 | `plus4/` | EmulatorJS framework + VICE xplus4 libretro core (`ejs/data/cores/vice_xplus4-legacy-wasm.data`, 1.2 MB) | `play.html` (accepts `?game=<key>`) | 10× `.prg` Plus/4 titles + `empty.prg`, under `games/` |

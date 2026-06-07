@@ -130,7 +130,7 @@ Notes:
 To boot to a different starting place, override `menu.bat` (or `autoexec.bat`):
 
 ```js
-{ name: 'autoexec.bat', data: 'cd emulators\\dos\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'cd emulators\\console\\nes\\games\ncls\ndir/w/o\n' }
 ```
 
 To set colours at boot, prepend `setcol`:
