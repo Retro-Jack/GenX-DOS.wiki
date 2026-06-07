@@ -49,7 +49,7 @@ GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughl
 
 **Shared infrastructure**
 - `_shared/` — controls.css, frame.css, NumLock JS, VICE softkeys, gamedocs link JS
-- `_shared-ejs/` — single EmulatorJS framework + 5 VICE cores + gearcoleco (~12.6 MB saved vs per-bundle copies)
+- `_shared-ejs/` — single EmulatorJS framework + 5 VICE cores + gearcoleco + FCEUmm cores (9 bundles share; ~25 MB saved vs per-bundle copies)
 
 See [[Emulators]] for the per-platform integration recipes.
 

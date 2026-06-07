@@ -39,8 +39,8 @@ genx-dos/
     │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
-    ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco core
-    │                        (saves ~13 MB vs per-bundle copies)
+    ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco + FCEUmm cores
+    │                        (9 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/               Apple I          (copied from scullin/apple1js)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── electron/             Acorn Electron   (copied from dmcoles/elkjs)
@@ -79,7 +79,7 @@ genx-dos/
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
 | `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
-| `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~100 ROMs total) |
+| `jsvecx/` | `js/jsvecx.js` (heavily compressed) + `js/seamless.js` | `index.html?rom=…` (URL-driven; **never use `seamless.html`**) | `roms/<publisher_or_author>/*.bin` (~500 ROMs total; 24 commercial in `Commercial/` + ~470 homebrew/demo subdirs) |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
