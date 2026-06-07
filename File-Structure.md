@@ -48,7 +48,6 @@ genx-dos/
     ├── jsnes/                NES              (EmulatorJS + FCEUmm libretro core)
     ├── javatari/             Atari 2600       (copied from ppeccin/javatari.js)
     ├── js7800/               Atari 7800       (copied from raz0red/JS7800)
-    ├── jsdos/                MS-DOS           (copied from caiiiycuk/js-dos)
     ├── webmsx/               MSX/MSX2/MSX2+   (mirror of ppeccin/WebMSX)
     ├── jsvecx/               Vectrex          (copied from DrSnuggles/jsvecx)
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
@@ -77,7 +76,6 @@ genx-dos/
 | `jsnes/`  | EmulatorJS framework + FCEUmm libretro core (`_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`, ~1.05 MB) | `play.html` (accepts `?game=<key>`) | 10× `.nes` cart images in `roms/` |
 | `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
-| `jsdos/` | `js-dos.js` + `wdosbox.wasm` | `play.html` | `bundles/*.jsdos` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | `index.html` (single-file minified bundle; the entire engine is inlined) + `js/rtm.js` (dynamically loaded by the Show Chips toggle only) | `index.html?rom=…` (URL-driven; upstream alternate entry points pruned 07/06/2026 — see Emulators wiki) | `roms/<publisher_or_author>/*.bin` (~500 ROMs total; 24 commercial in `Commercial/` + ~470 homebrew/demo subdirs) |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |

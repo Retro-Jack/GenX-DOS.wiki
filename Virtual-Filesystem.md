@@ -9,9 +9,6 @@ C:\
 ├── AUTOEXEC.BAT          runs on boot — calls `menu`
 ├── menu.bat              `cd emulators\nmenu` (drops straight into the EMULATOR LAUNCHER)
 └── EMULATORS\
-    ├── DOS\              MS-DOS games (jsdos)
-    │   ├── DUKE\         Duke Nukem 1, II, 3D
-    │   └── KEEN\         Commander Keen 1-6 + Keen Dreams
     ├── CONSOLE\          ATARI (2600 / 7800) / CVISION / INTV / NES /
     │                     ODYSSEY2 / VECTREX
     └── HOMECOMP\         APPLE (APPLE1 / APPLEII) /
@@ -23,11 +20,10 @@ C:\
 
 ## Available vs placeholder systems
 
-All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin.
+All 27 bundled sub-systems run their games locally — every byte of game data is on the same origin.
 
 | System | Backing emulator |
 |--------|------------------|
-| DOS | jsdos (`emulators/jsdos/`) |
 | CONSOLE → NES | EmulatorJS + FCEUmm libretro core (`emulators/jsnes/`) |
 | CONSOLE → ATARI → 2600 | javatari.js (`emulators/javatari/`) |
 | CONSOLE → ATARI → 7800 | JS7800 (`emulators/js7800/`) |

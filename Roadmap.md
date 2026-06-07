@@ -6,7 +6,7 @@ What's shipped, what's next, what won't be — for the GenX-DOS emulator catalog
 
 GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughly 1975-1990). The cutoff is era, not strict CPU bit-width — what counts is whether the system belongs to that generation.
 
-**In:** anything from the 8-bit era — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4 / 128, MSX1 / MSX2, NES, Vectrex, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo, MS-DOS.
+**In:** anything from the 8-bit era — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4 / 128, MSX1 / MSX2, NES, Vectrex, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo.
 
 **Out:** systems that defined the 16-bit GUI/console leap (Atari ST, Amiga, Macintosh, Archimedes, Sega Genesis, SNES, PC-Engine), and anything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). The era rule is about the *kind* of system, not the calendar year — Genesis (1988) overlaps the calendar 8-bit era but represents the jump to 16-bit hardware and is out.
 
@@ -18,7 +18,6 @@ GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughl
 
 | Category | Platform | Year | Dir | Engine | Notes |
 |----------|----------|------|-----|--------|-------|
-| DOS | MS-DOS | 1981 | `jsdos/` | caiiiycuk/js-dos v7.0.0 | DUKE / KEEN sub-menus, 20 `.jsdos` bundles |
 | Console | Atari 2600 | 1977 | `javatari/` | ppeccin/javatari.js v5.0.4 | |
 | Console | Intellivision | 1979 | `intellivision/` | jzIntv WASM (custom loader) | exec+grom BIOS bundled |
 | Console | ColecoVision | 1982 | `coleco/` | EmulatorJS + gearcoleco | RetroPad → keypad remap |
