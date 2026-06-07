@@ -44,7 +44,7 @@ All 27 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX (`emulators/webmsx/`) |
 | HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet (`emulators/pet/`) — default model 3032 (BASIC 2 chargen); per-game override to 4032 for PETSCII Robots; 9 `.prg` classics + the PETSCII Robots shareware `.d64` (David Murray, 2022) |
 | HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic (`emulators/vic20/`) — 10 cartridge `.prg`s loading at $A000; `vice_vic20_memory_expansions='all'` gives the full 35K expansion |
-| HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 in Ultimax mode (`emulators/max/`) — Japan-only 1982 console, 2 KB RAM + cart-only; 8 `.crt` carts (TOSEC + Internet Archive Slalom + Multimax-extracted) + MAX BASIC cart |
+| HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 in Ultimax mode (`emulators/max/`) — Japan-only 1982 console, 2 KB RAM + cart-only; 10 `.crt` carts (TOSEC + Internet Archive Slalom + 7 MultiMax-extracted) + MAX BASIC cart |
 | HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 (`emulators/c64/`) — 10 `.d64` disk images; real-time IEC loading with authentic 1541 drive sounds during loads |
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 in C16 mode (`emulators/c16/`) — `vice_plus4_model='c16pal'` for 16K RAM; 10 first-in-series C16 16K `.prg`s from plus4world.com |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 (`emulators/plus4/`) — 10 first-in-series Plus/4 classics from plus4world.com |
