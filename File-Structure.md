@@ -41,7 +41,7 @@ genx-dos/
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
     ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco + FCEUmm cores
     │                        (9 bundles share; saves ~25 MB vs per-bundle copies)
-    ├── apple1/               Apple I          (copied from scullin/apple1js)
+    ├── apple1/               Apple I          (copied from Will Scullin's Apple I emulator)
     ├── jsbeeb/               BBC Micro        (copied from mattgodbolt/jsbeeb)
     ├── electron/             Acorn Electron   (copied from dmcoles/elkjs)
     ├── apple2/               Apple ][+        (copied from whscullin/apple2js)
