@@ -57,7 +57,6 @@ See [[Emulators]] for the per-platform integration recipes.
 ## ⏳ Still to go
 
 ### Plausible (8-bit era, browser emulator exists, would need a recipe pass)
-- **TI-99/4A** (Js99er) — 1981, classed with the 8-bit micros despite TMS9900 internals
 - **Sega Master System** (multiple WASM/JS cores) — 1985, Z80
 - **Sega Game Gear** (same cores as SMS) — 1990, Z80
 - **Atari Lynx** (Handy.js / libretro handy) — 1989, 65C02

@@ -53,6 +53,7 @@ genx-dos/
     ├── jsspeccy/             Sinclair Spectrum (copied from gasman/JSSpeccy 3)
     ├── jtyone/               Sinclair ZX81    (copied from hammingweight/JtyOne)
     ├── xroar/                Tandy CoCo       (copied from 6809.org.uk/xroar)
+    ├── js99er/               Texas Instruments TI-99/4A (copied from Rasmus-M/js99er — vanilla-JS build)
     ├── atari800/             Atari 400 + 800XL (atari800/atari800 v5.2.0, built from source to WASM)
     ├── pet/                  Commodore PET     (EmulatorJS + VICE xpet libretro core)
     ├── vic20/                Commodore VIC-20  (EmulatorJS + VICE xvic libretro core)
@@ -81,6 +82,7 @@ genx-dos/
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + `jsspeccy-core.wasm` (Z80 in Web Worker) | `play.html` | `games/*.z80` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p.hex` (raw bytes hex-encoded) |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
+| `js99er/` | Vanilla-JS `emu/*.js` + `lib/` (jQuery + zip.js + inflate worker) + `software/system.js` + bundle-loose `sound.js` / `settings.js` / `database.js` (the easy-to-miss trio) | `play.html` (accepts `?game=<key>`; tries `.rpk` first then `.bin` fallback) | 10× `.rpk` carts in `carts/` |
 | `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS-XL + AltirraOS-800 + AltirraBASIC baked in via `--enable-altirra_bios`) | `play.html` (accepts `?game=<key>` and `?machine=400\|800\|xl\|xe\|xegs`) | `roms/*.atr` + `roms/*.rom` (cart); 800XL menu uses 10 disk-era titles, 400 menu uses 11 cart-era titles (incl. Choplifter, sharing `starraid.rom` with 800XL) |
 | `pet/` | EmulatorJS framework + VICE xpet libretro core (`ejs/data/cores/vice_xpet-legacy-wasm.data`, 1.4 MB) | `play.html` (accepts `?game=<key>`; reads optional per-game `model` field from games.json; defaults to PET 3032, overrides to 4032 for PETSCII Robots) | 9× `.prg` BASIC programs + PETSCII Robots `.d64` + `empty.prg` for BASIC entry, under `games/` |
 | `vic20/` | EmulatorJS framework + VICE xvic libretro core (`ejs/data/cores/vice_xvic-legacy-wasm.data`, 1.1 MB) | `play.html` (accepts `?game=<key>`; sets `vice_vic20_memory_expansions='all'` for full 35K) | 10× cartridge `.prg` (load at $A000), under `games/` |

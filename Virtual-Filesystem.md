@@ -20,7 +20,7 @@ C:\
 
 ## Available vs placeholder systems
 
-All 27 bundled sub-systems run their games locally — every byte of game data is on the same origin.
+All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin.
 
 | System | Backing emulator |
 |--------|------------------|
