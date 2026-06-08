@@ -25,7 +25,7 @@ GenX-DOS bundles platforms from the **8-bit microcomputing/console era** (roughl
 | Console | NES | 1983 | `jsnes/` | EmulatorJS + FCEUmm libretro | swapped from bfirsh/jsnes 2.1 for audio quality; dir kept |
 | Console | Atari 7800 | 1986 | `js7800/` | raz0red/JS7800 v0.0.9 | |
 | Console | Magnavox Odyssey² | 1978 | `odyssey2/` | libretro-o2em → WASM + custom SDL2 frontend | EJS path rejected (cores not EJS-flavored); 10 first-party + Imagic titles; o2rom.bin BIOS bundled |
-| Apple | Apple I | 1976 | `apple1/` | Will Scullin (`whscullin`) | 10 tapes (Integer BASIC + 6502 asm) |
+| Apple | Apple I | 1976 | `apple1/` | scullin/apple1js | 10 tapes (Integer BASIC + 6502 asm) |
 | Apple | Apple ][+ | 1977 | `apple2/` | whscullin/apple2js (webpack) | 10 `.dsk`; URL rewrite `?game=`→`?disk=` |
 | Acorn | BBC Micro | 1981 | `jsbeeb/` | mattgodbolt/jsbeeb v1.12.0 | 10 `.ssd` |
 | Acorn | Acorn Electron | 1983 | `electron/` | dmcoles/elkjs | 10 UEF; row-doubling fix |

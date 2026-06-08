@@ -33,7 +33,7 @@ All 27 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → ACORN → BBC | jsbeeb (`emulators/jsbeeb/`) — 10 BBC Micro disc games + BASIC prompt |
 | HOMECOMP → ACORN → ELECTRON | ElkJS (`emulators/electron/`) — 10 UEF snapshot games + Electron BASIC prompt |
 | HOMECOMP → ACORN → MASTER | jsbeeb (`emulators/jsbeeb/`, `?model=Master`) — 10 Master-enhanced titles + BBC BASIC prompt. Elite uses DSD (double-sided disc) for drive 2 access |
-| HOMECOMP → APPLE → APPLE1 | Will Scullin's Apple I emulator (`emulators/apple1/`) — 10 cassette tape games + Woz Monitor prompt |
+| HOMECOMP → APPLE → APPLE1 | apple1js (`emulators/apple1/`) — 10 cassette tape games + Woz Monitor prompt |
 | HOMECOMP → APPLE → APPLEII | apple2js (`emulators/apple2/`) — 10 first-in-series classics + Applesoft BASIC prompt |
 | HOMECOMP → ATARI → 400 | atari800 v5.2.0 (`emulators/atari800/`, `?machine=atari` → OS-B / AltirraOS-800) |
 | HOMECOMP → ATARI → 800XL | atari800 v5.2.0 (`emulators/atari800/`, default → AltirraOS-XL) |

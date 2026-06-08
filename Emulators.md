@@ -4,7 +4,7 @@
 
 | Folder | System | Source | Runtime | ROMs / discs |
 |--------|--------|--------|---------|--------------|
-| `emulators/apple1/` | Apple I | Will Scullin (`whscullin`, MIT) | `apple1.js` — pure-JS 6502 + Woz Monitor emulator | 10× cassette tapes (Integer BASIC + 6502 assembly) in `tapes/` |
+| `emulators/apple1/` | Apple I | scullin/apple1js (MIT) | `apple1.js` — pure-JS 6502 + Woz Monitor emulator | 10× cassette tapes (Integer BASIC + 6502 assembly) in `tapes/` |
 | `emulators/apple2/` | Apple ][+ | whscullin/apple2js (MIT) — webpack 5 production build | `dist/main2.bundle.js` + dynamic chunks (~2.3 MB) | 10× `.json` disk images in `json/disks/` (converted from `.dsk` via `dsk2json`) |
 | `emulators/jsbeeb/` | BBC Micro + BBC Master 128 | mattgodbolt/jsbeeb v1.12.0 | Vite-built `dist/` | BBC: 10× `.ssd`. Master: 10× Master-enhanced `.ssd`/`.dsd` (same `dist/discs/` dir, launched with `?model=Master`). Elite Master uses `.dsd` (double-sided) for `*DRIVE 2` access |
 | `emulators/electron/` | Acorn Electron | dmcoles/elkjs | ElkJS pure-JS emulator + jQuery (`jquery-1.9.1.js` + `jquery-ui`) | 10× `.uef` snapshot files — games load instantly from snapshots |
