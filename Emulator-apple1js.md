@@ -27,10 +27,6 @@ td > div:not(.overscan) { display: none !important; }
 
 Result: just the text display, scaled to 4:3.
 
-## The missing controls page
-
-`emulators/apple1/controls.html` doesn't exist. The shared `genx-controls-link.js` corner link falls back to `controls.html` when no `?tape=` is set (prompt mode). That's a 404 in the corner for the prompt entry only — not present for any of the 10 game entries. Minor UX gap; skipped during the doc-sync audit. Worth fixing eventually, but not load-bearing.
-
 ## How tapes launch
 
 `?game=<key>` maps to a tape descriptor in the `tapes` object. apple1js's load API handles the rest — the tape script defines `tapes[key]` with the bytes inline, and the emulator's tape input mode reads them at the speed real cassette tape did. Most games take a few seconds to load.
@@ -40,6 +36,7 @@ Result: just the text display, scaled to 4:3.
 ```
 emulators/apple1/
 ├── play.html         ← chrome hider + tape loader
+├── controls.html     ← Woz Monitor / Integer BASIC reference
 ├── apple1.js         ← upstream entry
 ├── css/apple1.css
 ├── tapes/
