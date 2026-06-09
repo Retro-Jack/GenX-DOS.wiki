@@ -28,7 +28,7 @@ emsdk lives at `~/emsdk/` on this machine for persistence between sessions.
 
 atari800's autoconf uses `AM_PATH_SDL2`, which shells out to `sdl2-config`. emscripten ships SDL2 as a port (it's pulled in automatically by `-sUSE_SDL=2`) but doesn't ship the `sdl2-config` binary. The build dies on detection before it even gets to the C files.
 
-The fix is a six-line shim that pretends to be `sdl2-config` and tells autoconf whatever it wants to hear:
+The fix was a six-line shim that pretends to be `sdl2-config` and tells autoconf whatever it wants to hear:
 
 ```sh
 cat > /tmp/fake-sdl2-config <<'EOF'

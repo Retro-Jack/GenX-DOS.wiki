@@ -46,13 +46,13 @@ curl -sIo /dev/null -w "%{http_code}\n" https://www.6809.org.uk/xroar/online/bas
 
 200 OK. We mirrored the lot — `bas13.rom`, `extbas11.rom`, `d64_1.rom`, `d64_2.rom`, `dplus49b.rom`, `coco3.rom`, `coco3p.rom`, `disk11.rom`, `mc10.rom` — into the bundle directory.
 
-Refresh. Still black screen.
+Refreshed. Still black screen.
 
 ## The third attempt: absolute paths
 
-Now the console showed `WARNING: Error fetching '/d64_1.rom'`. Note the leading slash. XRoar was requesting ROMs by absolute path, which under emscripten's default `locateFile` resolves to the web root — and our web root has no ROMs, only `index.html`. The files were sitting right next to `xroar.js`, but the runtime was looking for them three directories up.
+Now the console showed `WARNING: Error fetching '/d64_1.rom'`. Note the leading slash. XRoar was requesting ROMs by absolute path, which under emscripten's default `locateFile` resolved to the web root — and our web root had no ROMs, only `index.html`. The files were sitting right next to `xroar.js`, but the runtime was looking for them three directories up.
 
-The fix is a one-liner:
+The fix was a one-liner:
 
 ```js
 Module.locateFile = function(path) { return path.replace(/^\/+/, ''); };

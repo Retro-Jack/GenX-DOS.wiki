@@ -48,7 +48,7 @@ js99er can load three formats:
 - `.bin` — raw ROM/GROM. Loaded via `software.loadBinModuleFromURL`. Suffix matters: `…g.bin` = GROM, `…3.bin` = inverted ROM (paged379i), otherwise regular ROM.
 - `.json` — js99er's own descriptor: `{"name": "...", "rom": ["AABB..."]}` hex-string array. Loaded via `software.loadProgram` (the generic fallback).
 
-We use `.rpk` because that's what the public archive serves.
+We used `.rpk` because that's what the public archive serves.
 
 ## Cart sourcing — the js99er.net mirror
 

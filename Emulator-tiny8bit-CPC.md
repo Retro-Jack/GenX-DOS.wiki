@@ -33,7 +33,7 @@ For example, *Roland on the Run*'s autoboot file is `ONTHERUN.BAS`, not the obvi
 
 floooh's chips library only wires one fire button — BTN0 == BTN1, both mapped to Space. CPC games that expected two-button joysticks (PgUp/PgDn was the convention for second-button arcade ports) get nothing on PgUp/PgDn.
 
-The fix is a capture-phase keydown listener that intercepts PageUp/PageDown, calls `preventDefault` + `stopPropagation`, then dispatches a synthetic Space:
+The fix was a capture-phase keydown listener that intercepts PageUp/PageDown, calls `preventDefault` + `stopPropagation`, then dispatches a synthetic Space:
 
 ```js
 document.dispatchEvent(new KeyboardEvent(e.type, {

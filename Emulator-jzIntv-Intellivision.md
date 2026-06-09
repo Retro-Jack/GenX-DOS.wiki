@@ -10,7 +10,7 @@ So we needed a standalone WASM emulator with its own loader. Joe Zbiciak's [jzIn
 
 ## The WASM source
 
-The jzIntv WASM build comes from [mholzinger/intellivision-overlay-editor](https://github.com/mholzinger/intellivision-overlay-editor) — an overlay-design tool that happens to bundle a fully-working jzIntv WASM at `static/wasm/`. The repo has no published `LICENSE` file but README badges MIT for the wrapper code; the underlying jzIntv source is free-for-personal-use. We mirror just three files: `jzintv.js` (127 KB), `jzintv.wasm` (364 KB), and `jzintv.data` (1.2 KB).
+The jzIntv WASM build came from [mholzinger/intellivision-overlay-editor](https://github.com/mholzinger/intellivision-overlay-editor) — an overlay-design tool that happened to bundle a fully-working jzIntv WASM at `static/wasm/`. The repo has no published `LICENSE` file but README badges MIT for the wrapper code; the underlying jzIntv source is free-for-personal-use. We mirrored just three files: `jzintv.js` (127 KB), `jzintv.wasm` (364 KB), and `jzintv.data` (1.2 KB).
 
 No separate `jzintv-wasm` repo exists. If the overlay-editor stops being maintained, the fallback would be building jzIntv to WASM from `libretro/jzintv` source via emsdk — a couple of hours of work, but not pleasant.
 

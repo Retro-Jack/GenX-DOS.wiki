@@ -21,7 +21,7 @@ ZX81's native screen is 256×192 monochrome (one screen = 1 KB of character memo
 }
 ```
 
-Below the canvas, the upstream code expects an `#emulator_status` span for tape position / loader messages. We keep it (small, low-vis text) for tape-loading feedback.
+Below the canvas, the upstream code expects an `#emulator_status` span for tape position / loader messages. We kept it (small, low-vis text) for tape-loading feedback.
 
 ## Joystick / keyboard input
 

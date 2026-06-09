@@ -10,7 +10,7 @@ EmulatorJS supports the full VICE family through its libretro core mirror. Mirro
 
 EmulatorJS bootstrap fires `fetch("https://cdn.emulatorjs.org/stable/data/version.json")` on every page load — a passive "newer version exists?" log line. Failing gracefully when blocked is good behaviour, but a static GitHub Pages site shouldn't be making that call at all.
 
-The function lives in `ejs/data/src/emulator.js`. The fix is one line:
+The function lives in `ejs/data/src/emulator.js`. The fix was one line:
 
 ```js
 checkForUpdates = function() { return; };
@@ -90,7 +90,7 @@ All three dispatch a synthetic Escape keydown. Synthetic events bypass the brows
 
 VICE x128 reports a 856×288 framebuffer regardless of which video chip is active (VIC-IIe or VDC) — the buffer packs space for both. Even with a 4:3 container, the visible content is letterboxed top + bottom. `vice_crop` is no help (`'enabled'` is rejected as an invalid value for x128).
 
-The fix is a CSS-only hack that mimics how a real C128 monitor stretched the VDC's 640×200 framebuffer to fill its 4:3 CRT via non-square pixels:
+The fix was a CSS-only hack that mimics how a real C128 monitor stretched the VDC's 640×200 framebuffer to fill its 4:3 CRT via non-square pixels:
 
 ```css
 #game canvas {
