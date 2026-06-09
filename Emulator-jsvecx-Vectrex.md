@@ -26,11 +26,11 @@ Fix: one CSS line appended to `index.html`:
 
 That kills the panel. Side-effect: ESC and right-mouse-button no longer toggle a visible menu (they still toggle the JS state). The buttons inside — reset, pause, sound, fullscreen, sliders — are no longer reachable from inside the emulator. Browser equivalents cover the loss (page refresh, F11 fullscreen, tab mute), and the per-game gamedoc pages cover the controls.
 
-## The focus-loss pause — couldn't fix from outside
+## The focus-loss pause — auto-resume via synthetic Escape
 
-jsvecx's window-blur handler calls its internal `stop()` and opens `#menu`. With `#menu` hidden, the user sees a frozen game with no obvious way to resume.
+jsvecx's window-blur handler calls its internal `stop()` and sets `menu.style.display = 'block'`. Our `#menu { display: none !important }` CSS hides the menu visually, but the runtime still thinks it's open. Without intervention, clicking away froze the game with no obvious way to resume.
 
-We tried the obvious fix:
+The obvious fix didn't work:
 
 ```js
 window.addEventListener('focus', () => {
@@ -40,9 +40,24 @@ window.addEventListener('focus', () => {
 
 It silently no-ops. The runtime's `start` symbol lives inside the packed/obfuscated eval blob and isn't accessible as a window global. The listener fires; the function reference doesn't exist; nothing happens.
 
-Documented workaround instead of fixing: added a "Focus-loss pause" note to `controls.html` and every gamedoc footer explaining: clicking away pauses; press <kbd>ESC</kbd> after refocusing the tab to resume. (ESC toggles `#menu` state internally, which calls `start()` on close.)
+But the runtime *does* expose a keyup listener that handles `case "Escape": Mu()`. And `Mu()` closes the (internally-open) menu and calls `start()` after 300 ms. So instead of calling `start` ourselves, we piggyback on the runtime's own handler — fire a synthetic Escape `keyup` on `window.focus`:
 
-If we ever need to actually resume programmatically, the options are: patch the packed eval blob to expose `start` as a window property, or intercept the keypress dispatch and simulate ESC on focus. Neither has been attempted.
+```js
+window.addEventListener('focus', function () {
+  var m = document.getElementById('menu');
+  if (!m || m.style.display !== 'block') return;
+  var ev = new KeyboardEvent('keyup', {
+    key: 'Escape', code: 'Escape', keyCode: 27, which: 27,
+    bubbles: true, cancelable: true
+  });
+  window.dispatchEvent(ev);
+  document.dispatchEvent(ev);
+});
+```
+
+The runtime sees the synthetic event exactly like a real key press, runs `Mu()`, and resumes. No upstream patching, survives any future jsvecx re-sync.
+
+Inline `<script>` in `index.html` right after the `#menu` CSS hider.
 
 ## Post-bundle-add orphan pass
 
@@ -55,7 +70,7 @@ emulators/jsvecx/
 ├── index.html          ← upstream entry, with our #menu-hider CSS appended
 ├── js/rtm.js
 ├── css/rtm.css
-├── controls.html       ← documents the focus-loss workaround
+├── controls.html       ← keyboard / button reference
 ├── Commercial/         ← cart images
 │   └── *.bin
 └── (no separate play.html — index.html does the work)
