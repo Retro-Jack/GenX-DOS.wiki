@@ -1,8 +1,8 @@
 # Customising the Filesystem
 
-The virtual filesystem lives in `prompt/javascript/fs.js` as a JS array called `fs`. Every directory and every file is an object in that tree. No server, no database — edit the file, hard-refresh, you're done.
+The virtual filesystem lives in `prompt/javascript/fs.js` as a JS array called `fs`. Every directory and every file is an object in that tree. No server, no database — edit the file, hard-refresh, the prompt picks up the change.
 
-## Where to look
+## What a node looks like
 
 ```js
 var fs = [{
@@ -20,11 +20,11 @@ A node is one of:
 | `{ name, link }` | a "file" that opens a URL when executed |
 | `{ name, data }` | a "file" whose `data` is run as a batch script when executed |
 
-`hidden: true` on a node hides it from `dir` (still navigable via `cd`).
+`hidden: true` on a node hides it from `dir` output (still navigable via `cd`).
 
 ---
 
-## Add a link file
+## Adding a link file
 
 ```js
 { name: 'GITHUB.COM', link: 'https://github.com/yourname' }
@@ -34,7 +34,7 @@ Drop it into any directory's `files` array. The user can `cd` into the directory
 
 ---
 
-## Add a batch file
+## Adding a batch file
 
 ```js
 { name: 'HELLO.BAT',
@@ -45,7 +45,7 @@ Lines are separated by `\n`. Supported batch commands: anything in [[Commands]] 
 
 ---
 
-## Add a directory
+## Adding a directory
 
 ```js
 { name: 'MUSIC',
@@ -58,9 +58,9 @@ Lines are separated by `\n`. Supported batch commands: anything in [[Commands]] 
 
 ---
 
-## Add a system menu (numbered list)
+## Adding a system menu (numbered list)
 
-The standard pattern for a system with several titles: a directory whose `menu.bat` prints a box-drawn menu, plus numbered launcher `.bat` files that each run a named link `.bat`.
+The standard pattern for a system with several titles is a directory whose `menu.bat` prints a box-drawn menu, plus numbered launcher `.bat` files that each run a named link `.bat`.
 
 ```js
 { name: 'GAMES', directories: [], files: [
@@ -73,9 +73,9 @@ The standard pattern for a system with several titles: a directory whose `menu.b
 ] }
 ```
 
-The `menu.bat` data string would render rows like `║   1.  Super Mario Bros.    (1985)  MARIO    ║` — **title first, year column, code last** is the project convention (see Menu box format below).
+The `menu.bat` data string renders rows like `║   1.  Super Mario Bros.    (1985)  MARIO    ║` — **title first, year column, code last** is the project convention (see Menu box format below).
 
-The user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
+The flow: the user types a number → it runs the matching `N.bat` → which runs `<key>` → which resolves to `<key>.bat` (the `link:` entry) → which opens the emulator URL.
 
 For a real example see the NES or C64 blocks in `fs.js`.
 
@@ -116,16 +116,16 @@ Entry row layout (45 chars between borders): **4 columns — number, title, year
 - Double-digit numbers shift left one space: `  NN.  ` vs `   N.  ` — same 7-char prefix width.
 - Blank line before the last entry in a group = visual separator (e.g. games vs system prompt).
 
-Notes:
+Two things to remember:
 
 - Apostrophes in titles must be escaped: `K.C.\'s Krazy Chase!` inside a `'...'` JS string.
 - The on-screen rendering uses CP437 box-drawing glyphs (`É`, `═`, `║`, etc.) via the font sprite system — the Unicode equivalents shown above are for documentation readability only.
 
 ---
 
-## Boot
+## Boot behaviour
 
-`autoexec.bat` runs automatically on load. Its default `data` is just `menu\n` — which runs the root `menu.bat`. The root `menu.bat` in turn does `cd emulators\nmenu\n`, dropping the user straight into the EMULATOR LAUNCHER (there used to be a redundant single-option intermediate menu — gone since the project now has one launcher entry point).
+`autoexec.bat` runs automatically on load. Its default `data` is just `menu\n` — which runs the root `menu.bat`. The root `menu.bat` in turn does `cd emulators\nmenu\n`, dropping the user straight into the EMULATOR LAUNCHER.
 
 To boot to a different starting place, override `menu.bat` (or `autoexec.bat`):
 
@@ -154,7 +154,7 @@ See [[Font System]] for the 16-colour palette.
 
 ---
 
-## Tips
+## A few things we've learned the hard way
 
 - Use absolute paths (`cd\\games\\action`) inside `.bat` files; relative `cd` only works if the target is a direct child.
 - Files can only be executed from the directory they live in — there is no `PATH`.

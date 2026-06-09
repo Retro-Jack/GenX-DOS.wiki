@@ -1,0 +1,58 @@
+# ElkJS — Acorn Electron
+
+The Acorn Electron bundle is one of the older browser emulators on the site. ElkJS (Darren Coles) is solid 6502 emulation built on top of an even older Elkulator core, and the integration work was mostly about backing out upstream's full app and fixing the one display bug that survived.
+
+## Where we started
+
+[ElkJS](https://github.com/dorpsgek/elkjs) is Darren Coles's port of Tom Walker's Elkulator. Pure JavaScript, no WASM, no build step — drop the source into a directory, point a `<script>` tag at `elkjs.js`, and it runs. License-wise it's "© Darren Coles 2013" with no SPDX header; the underlying Elkulator core is GPL-2.
+
+## The first observation: the display had scanlines
+
+Upstream's `display.js` draws each emulated row to one canvas line and skips the next (blacked out), creating a CRT-style scanline effect baked into the display path. In a bezel-first site, that effect collides with whatever shading the bezel itself applies, and on modern high-DPI panels it just looks like the emulator is missing half the picture.
+
+The fix is one `data.copyWithin()` call per row to duplicate each drawn row to the line below. Text modes (3/6/7) also have blank inter-character gap rows that need doubling to maintain geometry on the 640x512 canvas. After the patch the picture fills the canvas at native aspect, and the bezel handles whatever scanline aesthetic the user wants.
+
+## The jQuery dependency that wouldn't die
+
+`elkjs.js` has one `$()` call — `refreshTapeDialog` in the tape-loading flow. It's the *only* jQuery use in the active code path, and it's in a function we can't avoid calling. So `play.html` loads jQuery 1.9.1 + jQuery UI for that single call.
+
+Upstream actually shipped two jQueries (1.7.2 and 1.9.1) for legacy reasons. We removed 1.7.2 (the duplicate was unused) and kept 1.9.1.
+
+## The upstream chrome cleanup
+
+The original ElkJS `index.html` is a full app: accordion sidebar, webring, in-page games dialog, tape dialog, browse button for local files. None of it suits a launcher page that's already chosen a specific game. Replaced wholesale by `play.html`. The casualties:
+
+- `index.html` (upstream)
+- `main.js`
+- `gamesdialog.html`, `tapedialog.html`
+- `css/elkjs.css`
+- `css/jquery-ui-1.10.3.custom.min.css`
+- `css/images/*` (jQuery UI theme sprites)
+- `jquery/jquery-1.7.2.min.js` (the duplicate)
+
+## How games launch
+
+Games map to a `games` object in `play.html`. `?game=KEY` triggers `elkjs.openFile(games[key])` after a 3-second delay (OS ROM init time on a cold boot). UEF files are snapshots — they load instantly, no tape wait.
+
+## The autoplay-policy workaround
+
+Browser autoplay policy prevents audio before user interaction. ElkJS's sound stays muted until the first keystroke. A one-shot `keydown` listener calls `elkjs.soundToggle()` on the first key press, then removes itself. The user hears nothing until they press a key (typically Enter at the title screen) — at which point sound kicks in and stays on.
+
+## Bundle layout
+
+```
+emulators/electron/
+├── play.html            ← minimal wrapper
+├── elkjs.js             ← core emulator (with row-doubling display.js patch)
+├── jquery/jquery-1.9.1.min.js
+├── jquery/jquery-ui.min.js
+├── controls.html
+├── games.json
+└── games/
+    └── *.uef            ← tape snapshots
+```
+
+## Related
+
+- [[Emulator-jsbeeb]] — sibling Acorn machine, different emulator
+- [[Emulators]] — index
