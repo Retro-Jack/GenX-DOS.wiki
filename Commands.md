@@ -27,22 +27,20 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 ### What `find` looks like in practice
 
 ```
-C:\>find elite
+C:\>find space
 
-Searching for "elite"...
-5 matches found.
+Searching for "space"...
+4 matches found.
 
-GAMES (5)
-  ELITE      Elite (1984)
-             C:\EMULATORS\HOMECOMP\ACORN\BBC\GAMES
-  ELITE      Elite (1985)
-             C:\EMULATORS\HOMECOMP\ACORN\ELECTRON\GAMES
-  ELITE      Elite (1985)
-             C:\EMULATORS\HOMECOMP\COMMODRE\C64\GAMES
-  ELITE      Elite (1985)
-             C:\EMULATORS\HOMECOMP\CPC\GAMES
-  ELITE      Elite (1986)
-             C:\EMULATORS\HOMECOMP\ACORN\MASTER\GAMES
+GAMES (4)
+  INVADERS   Space Invaders (1980)
+             C:\EMULATORS\CONSOLE\ATARI\2600\GAMES
+  INVADERS   Space Invaders (1980)
+             C:\EMULATORS\HOMECOMP\ATARI\400\GAMES
+  INVADER    Space Invaders (1980)
+             C:\EMULATORS\HOMECOMP\COMMODRE\PET\GAMES
+  MANBOW     Space Manbow (1989)
+             C:\EMULATORS\HOMECOMP\MSX\MSX2\GAMES
 ```
 
 ## Display
