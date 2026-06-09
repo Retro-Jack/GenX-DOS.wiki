@@ -70,7 +70,6 @@ Two gotchas in the frontend code:
 ```
 emulators/odyssey2/
 ├── play.html
-├── controls.html
 ├── games.json
 ├── build.sh           ← reproducible build recipe
 ├── frontend.c         ← ~200 LOC SDL2 frontend
@@ -80,6 +79,8 @@ emulators/odyssey2/
 └── games/
     └── *.bin          ← 10 cart images, ~36 KB total
 ```
+
+Unlike the rest of the bundles this one ships without a `controls.html` — every launch in fs.js goes through `?game=<key>`, so the corner link always resolves to the gamedocs page instead of a per-platform keyboard reference.
 
 Total bundle ~1.05 MB. Comparable to Intellivision.
 

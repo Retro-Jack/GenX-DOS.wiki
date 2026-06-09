@@ -35,12 +35,15 @@ genx-dos/
 │   └── <platform>/          one HTML file per game, named by URL param key
 │
 └── emulators/
-    ├── _shared/             shared CSS for controls.html + corner-link styles
+    ├── _shared/             shared CSS used by every gamedoc + controls.html (305 pages)
+    │                        + corner controls-link CSS/JS
     │                        + genx-frame.css (universal play.html page reset + .err/.loading)
     │                        + genx-noscript.css (no-JS overlay)
     │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
+    │                        + bezels/   PNG monitor frames (PC.png live on the prompt; others staging)
+    │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 5 VICE cores + gearcoleco + FCEUmm cores
     │                        (9 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)

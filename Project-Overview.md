@@ -10,7 +10,7 @@ When the page loads:
 
 1. `index.html` does an instant `<meta refresh>` to `prompt/`. The actual POST animation lives inside the prompt page.
 2. `prompt/index.html` is the DOS terminal. On load, `init()`:
-   - renders the AMIBIOS POST — AMI logo, Tseng video BIOS line, CPU/coprocessor/memory test with animated 0000 → 8064 KB count, six device-detection lines streamed at 500 ms each, footer with BIOS ID
+   - renders the AMIBIOS POST — AMI logo, AMIBIOS header, CPU/coprocessor/memory test with animated 0000 → 8064 KB count, six device-detection lines streamed at 500 ms each, footer with BIOS ID
    - pauses 5 seconds with the full POST on screen
    - clears, renders the System Configuration table
    - prints `Starting GenX-DOS . . .` and `Type "help" <enter> for assistance.`
