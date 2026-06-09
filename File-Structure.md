@@ -24,7 +24,7 @@ genx-dos/
 │   │   ├── terminal.js       echo, executeBatch, prompt rendering
 │   │   ├── fs.js             the virtual C: drive
 │   │   ├── commands-core.js  dir, cd, type, find, attemptExec, handleCmd
-│   │   ├── commands.js       echo, cls, setcol, help, easter eggs
+│   │   ├── commands.js       echo, cls, setcol, help
 │   │   └── init.js           entry point + AMIBIOS POST animation
 │   └── img/
 │       ├── ami-logo.png      AMIBIOS POST logo

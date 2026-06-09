@@ -1,6 +1,6 @@
 # Commands
 
-The prompt understands a small subset of DOS commands plus a few easter-egg stubs. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`).
+The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`).
 
 ## Navigation
 
@@ -54,18 +54,9 @@ GAMES (5)
 | `echo.` | Print a blank line **and** restore prompt re-render — used at the end of menu batches so the `C:\>` appears under the menu |
 | `setcol <BF>` | Set background + foreground colour by two hex digits (e.g. `07` = black bg, white fg) |
 
-## Stub commands
-
-These print a one-line tongue-in-cheek response and do nothing else: `exit`, `del`, `rmdir`, `format`, `chkdsk`, `edlin`, `edit`, `debug`, `attrib`, `quit`. `help` prints the full command reference (the text on this wiki page, baked into `commands.js`).
+`help` prints the full command reference (the text on this wiki page, baked into `commands.js`).
 
 Source: `prompt/javascript/commands.js`.
-
-## Easter eggs
-
-| Command | Effect |
-|---------|--------|
-| `zerocool` | Switches to a cyan-on-blue colour scheme and prints a *Hackers* (1995) reference |
-| `dopefish` | Renders the Dopefish in block characters |
 
 ## Keyboard
 
