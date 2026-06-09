@@ -27,20 +27,22 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 ### What `find` looks like in practice
 
 ```
-C:\>find super
+C:\>find elite
 
-Searching for "super"...
-4 matches found.
+Searching for "elite"...
+5 matches found.
 
-GAMES (4)
-  MARIO      Super Mario Bros. (1985)
-             C:\EMULATORS\CONSOLE\NES\GAMES
-  MARIO 3    Super Mario Bros. 3 (1990)
-             C:\EMULATORS\CONSOLE\NES\GAMES
-  SMB2       Super Mario Bros. 2 (1988)
-             C:\EMULATORS\CONSOLE\NES\GAMES
-  MANBOW     Space Manbow (1989)
-             C:\EMULATORS\HOMECOMP\MSX\MSX2\GAMES
+GAMES (5)
+  ELITE      Elite (1984)
+             C:\EMULATORS\HOMECOMP\ACORN\BBC\GAMES
+  ELITE      Elite (1985)
+             C:\EMULATORS\HOMECOMP\ACORN\ELECTRON\GAMES
+  ELITE      Elite (1985)
+             C:\EMULATORS\HOMECOMP\COMMODRE\C64\GAMES
+  ELITE      Elite (1985)
+             C:\EMULATORS\HOMECOMP\CPC\GAMES
+  ELITE      Elite (1986)
+             C:\EMULATORS\HOMECOMP\ACORN\MASTER\GAMES
 ```
 
 ## Display
