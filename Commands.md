@@ -27,20 +27,22 @@ The prompt understands a small subset of DOS commands plus a few easter-egg stub
 ### What `find` looks like in practice
 
 ```
-C:\>find space
+C:\>find attack
 
-Searching for "space"...
-4 matches found.
+Searching for "attack"...
+5 matches found.
 
-GAMES (4)
-  INVADERS   Space Invaders (1980)
-             C:\EMULATORS\CONSOLE\ATARI\2600\GAMES
-  INVADERS   Space Invaders (1980)
-             C:\EMULATORS\HOMECOMP\ATARI\400\GAMES
-  INVADER    Space Invaders (1980)
-             C:\EMULATORS\HOMECOMP\COMMODRE\PET\GAMES
-  MANBOW     Space Manbow (1989)
-             C:\EMULATORS\HOMECOMP\MSX\MSX2\GAMES
+GAMES (5)
+  DEMON      Demon Attack (1982)
+             C:\EMULATORS\CONSOLE\ODYSSEY2\GAMES
+  DEMONATK   Demon Attack (1983)
+             C:\EMULATORS\HOMECOMP\COMMODRE\VIC20\GAMES
+  MOLATAK    Mole Attack (1982)
+             C:\EMULATORS\HOMECOMP\COMMODRE\MAX\GAMES
+  DEMON      Demon Attack (1982)
+             C:\EMULATORS\HOMECOMP\COCO\GAMES
+  GALACTIC   Galactic Attack (1983)
+             C:\EMULATORS\HOMECOMP\COCO\GAMES
 ```
 
 ## Display
