@@ -60,7 +60,7 @@ genx-dos/
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
     ├── js99er/              TI-99/4A           (copied from Rasmus-M/js99er — vanilla-JS build)
     ├── atari800/            Atari 400 + 800XL  (built from source to WASM)
-    ├── pet/                 Commodore PET      (EmulatorJS + VICE xpet)
+    ├── pet/                 Commodore PET      (Thomas Skibo's pet2001 — vanilla JS)
     ├── vic20/               Commodore VIC-20   (EmulatorJS + VICE xvic)
     ├── max/                 Commodore MAX      (EmulatorJS + VICE x64 in Ultimax mode)
     ├── c64/                 Commodore 64       (EmulatorJS + VICE x64)

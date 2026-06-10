@@ -32,7 +32,7 @@ Every shipped system belongs to the 8-bit microcomputing/console era — roughly
 | Acorn | BBC Master 128 | 1986 | `jsbeeb/` | jsbeeb `?model=Master` | shares build with BBC |
 | Atari | Atari 400 | 1979 | `atari800/` | atari800 WASM (self-built) | `?machine=atari` |
 | Atari | Atari 800XL | 1983 | `atari800/` | atari800 WASM (self-built) | default; shares core |
-| Commodore | PET | 1977 | `pet/` | EmulatorJS + VICE xpet | 3032 default, per-game 4032 override |
+| Commodore | PET | 1977 | `pet/` | Thomas Skibo's pet2001 (vanilla JS) | PET 2001 / BASIC 2 / 32 K |
 | Commodore | VIC-20 | 1980 | `vic20/` | EmulatorJS + VICE xvic | `memory_expansions='all'` |
 | Commodore | MAX Machine | 1982 | `max/` | EmulatorJS + VICE x64 (Ultimax mode) | Japan-only |
 | Commodore | C64 | 1982 | `c64/` | EmulatorJS + VICE x64 | |

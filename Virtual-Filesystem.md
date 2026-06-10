@@ -43,7 +43,7 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → CPC | floooh tiny8bit CPC WASM | sokol_args URL params |
 | HOMECOMP → COCO | XRoar | |
 | HOMECOMP → MSX → MSX1 / MSX2 | WebMSX | shared core, `?M=MSX1` flag |
-| HOMECOMP → COMMODRE → PET | EmulatorJS + VICE xpet | 3032 default, per-game 4032 override |
+| HOMECOMP → COMMODRE → PET | Thomas Skibo's pet2001 (vanilla JS) | PET 2001 / BASIC 2 / 32 K |
 | HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic | `memory_expansions='all'` |
 | HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 (Ultimax mode) | Japan-only 1982 console |
 | HOMECOMP → COMMODRE → C64 | EmulatorJS + VICE x64 | real-time IEC loading |

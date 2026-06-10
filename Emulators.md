@@ -1,6 +1,6 @@
 # Emulators
 
-19 emulators ship with GenX-DOS, driving 28 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
+20 emulators ship with GenX-DOS, driving 28 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
 
 ## The engines
 
@@ -8,7 +8,8 @@
 |---|---|
 | [[Emulator-XRoar-CoCo]] | Tandy Color Computer |
 | [[Emulator-atari800]] | Atari 400, Atari 800XL |
-| [[Emulator-VICE-family]] | PET, VIC-20, MAX, C64, C16, Plus/4, C128 |
+| [[Emulator-VICE-family]] | VIC-20, MAX, C64, C16, Plus/4, C128 |
+| [[Emulator-pet2001-Skibo]] | Commodore PET 2001 |
 | [[Emulator-gearcoleco-ColecoVision]] | ColecoVision |
 | [[Emulator-jzIntv-Intellivision]] | Mattel Intellivision |
 | [[Emulator-libretro-o2em-Odyssey2]] | Magnavox Odyssey² |
@@ -26,7 +27,7 @@
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
 | [[Emulator-JtyOne]] | ZX81 |
 
-Nine of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the seven VICE bundles, the Coleco bundle, and the NES bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
+Eight of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, and the NES bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
 
 ## How a game launches
 
@@ -47,7 +48,7 @@ Every emulator's GAMES menu has a "boot a clean machine" entry as item N+1. Labe
 - **BASIC** for systems whose BASIC banner is the boot screen (`READY`, `Ready`, `READY.`)
 - **DESKTOP** for OS-driven machines (none currently — reserved for future 16-bit additions)
 
-All eight VICE-family + 800XL bundles route through a small `empty.prg` for the BASIC entry; Spectrum, ZX81, and CPC pass no query at all (their emulators already drop to ROM BASIC with no software inserted).
+All seven VICE-family + 800XL bundles route through a small `empty.prg` for the BASIC entry; the PET (now under Skibo) uses the same `empty.prg` pattern via its own runtime; Spectrum, ZX81, and CPC pass no query at all (their emulators already drop to ROM BASIC with no software inserted).
 
 ## Controls reference pages
 

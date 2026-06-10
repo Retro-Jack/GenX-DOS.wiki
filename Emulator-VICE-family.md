@@ -1,6 +1,8 @@
 # EmulatorJS + VICE — the whole Commodore family
 
-The VICE-family bundle was the first time we leaned on [EmulatorJS](https://emulatorjs.org) as a host framework instead of integrating a standalone emulator. Seven sub-systems (PET, VIC-20, MAX, C64, C16, Plus/4, C128) share one copy of EmulatorJS and five VICE libretro cores in `emulators/_shared-ejs/`. Every gotcha listed below was paid for at least once.
+The VICE-family bundle was the first time we leaned on [EmulatorJS](https://emulatorjs.org) as a host framework instead of integrating a standalone emulator. Six sub-systems (VIC-20, MAX, C64, C16, Plus/4, C128) share one copy of EmulatorJS and four VICE libretro cores in `emulators/_shared-ejs/`. Every gotcha listed below was paid for at least once.
+
+> The PET originally rode along as a seventh sub-system on `vice_xpet`, but libretro-vice ships PET with a hardcoded Business UK keyboard mapper that no `vicerc` resource can override — the symptom was `Enter` producing `P` and letters scrambled. We migrated PET out to Thomas Skibo's standalone emulator in June 2026; see [[Emulator-pet2001-Skibo]] for the full story.
 
 ## Where we started
 
@@ -28,7 +30,6 @@ The workaround is to ship a tiny placeholder PRG that VICE autostarts. The bytes
 |---|---|
 | C64, VIC-20 (BASIC v2) | `01 08 00 00` ($0801) |
 | Plus/4, C16 (BASIC 3.5) | `01 10 00 00` ($1001) |
-| PET 3032 / 4032 (BASIC 2 / 4) | `01 04 00 00` ($0401) |
 | C128 (BASIC 7.0) | `01 1C 00 00` ($1C01) |
 
 The 4-byte stub leaves a faint `RUN` line and a doubled `READY.` on screen. We tried six fixes — disabling VICE autostart, patching EJS to skip the URL, persisting `EJS_disableLocalStorage`, a `10 PRINT CHR$(147)` BASIC stub, a `10 SYS <reset-vector>` cold-reset stub — and each one broke a different VICE machine. The reset-vector trick worked perfectly on C64 but killed the PET stone dead. After a day of this, the verdict was: "an extra RUN command never killed anyone." We shipped the stub.
@@ -74,7 +75,7 @@ window.EJS_defaultOptions = {
 };
 ```
 
-Keyboard typing and numpad-joystick coexist because they listen on disjoint key sets. Hybrid games (Last Ninja: joystick + F-keys for items, Elite: joystick flight + 20 letter commands) work end-to-end on the unified fix. PET takes the same combination minus `vice_joyport_type` (no joystick port on a PET).
+Keyboard typing and numpad-joystick coexist because they listen on disjoint key sets. Hybrid games (Last Ninja: joystick + F-keys for items, Elite: joystick flight + 20 letter commands) work end-to-end on the unified fix.
 
 ## The `Esc` key trap
 
@@ -103,7 +104,7 @@ The 305-pixel content area becomes 637 pixels, filling the 655-pixel canvas. The
 
 ## The per-game model override pattern
 
-When a single sub-system needs different VICE models per title (PET 3032 for 1979 games but PET 4032 for PETSCII Robots; C128 VIC-IIe vs VDC per game), `games.json` carries an optional `model` or `video` field per entry and `play.html` reads it. The gotcha: in the existing `play.html`, the `game` variable is declared *inside* the `if (key) { ... }` block. Moving the `let game = null;` declaration above the `if` is mandatory or you get a silent ReferenceError inside the async IIFE.
+When a single sub-system needs different VICE models per title (C128 VIC-IIe vs VDC per game), `games.json` carries an optional `video` field per entry and `play.html` reads it. The gotcha: in the existing `play.html`, the `game` variable is declared *inside* the `if (key) { ... }` block. Moving the `let game = null;` declaration above the `if` is mandatory or you get a silent ReferenceError inside the async IIFE.
 
 ## Reuse across the family
 
@@ -111,13 +112,12 @@ Every VICE-family bundle uses the same play.html, the same EmulatorJS framework,
 
 | Bundle | `EJS_core` | Core file |
 |---|---|---|
-| PET | `vice_xpet` | `vice_xpet-legacy-wasm.data` |
 | VIC-20 | `vice_xvic` | `vice_xvic-legacy-wasm.data` |
 | MAX, C64 | `vice_x64` | `vice_x64-legacy-wasm.data` |
 | C16, Plus/4 | `vice_xplus4` | `vice_xplus4-legacy-wasm.data` |
 | C128 | `vice_x128` | `vice_x128-legacy-wasm.data` |
 
-Seven bundles, five cores, one EmulatorJS copy. Total VICE-family storage is ~12 MB (8.5 MB shared + 7 × ~250 KB bundle-specific) instead of ~25 MB if every bundle carried its own framework.
+Six bundles, four cores, one EmulatorJS copy. Total VICE-family storage is ~11 MB (8.5 MB shared + 6 × ~250 KB bundle-specific) instead of ~22 MB if every bundle carried its own framework.
 
 ## Bundle layout
 
@@ -128,7 +128,7 @@ emulators/_shared-ejs/
     ├── cores/       ← 5 VICE cores + gearcoleco + FCEUmm
     └── …
 
-emulators/c64/        (and pet, vic20, max, c16, plus4, c128)
+emulators/c64/        (and vic20, max, c16, plus4, c128)
 ├── play.html         ← ~70 lines; sets EJS_* globals, injects loader.js
 ├── controls.html
 ├── games.json
@@ -139,6 +139,7 @@ emulators/c64/        (and pet, vic20, max, c16, plus4, c128)
 
 ## Related
 
+- [[Emulator-pet2001-Skibo]] — the PET migrated out of the VICE family
 - [[Emulator-gearcoleco-ColecoVision]] — same EJS framework, different libretro core
 - [[Emulator-EmulatorJS-NES-FCEUmm]] — same EJS framework, NES via FCEUmm
 - [[Emulators]] — index
