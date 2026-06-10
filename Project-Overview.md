@@ -33,19 +33,19 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-19 emulators ship under `emulators/`, driving 28 sub-systems:
+20 emulators ship under `emulators/`, driving 28 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Vectrex
 - Apple: Apple I, Apple ][+
 - Acorn: BBC Micro, BBC Master 128 (same jsbeeb build, `?model=Master`), Electron
 - Atari home: Atari 400, Atari 800XL (same atari800 build)
-- Commodore: PET, VIC-20, MAX, C64, C16, Plus/4, C128 (seven sub-systems off five VICE libretro cores)
+- Commodore: VIC-20, MAX, C64, C16, Plus/4, C128 (six sub-systems off four VICE libretro cores); PET on its own (Thomas Skibo's pet2001, vanilla JS)
 - Sinclair: ZX81, ZX Spectrum
 - Amstrad: CPC
 - Tandy: CoCo
 - Texas Instruments: TI-99/4A
 - MSX: MSX1, MSX2
 
-Nine of these (the seven VICE bundles, ColecoVision, NES) share one copy of the EmulatorJS framework via `emulators/_shared-ejs/`. Intellivision, Electron, and Odyssey² stand alone — jzIntv, ElkJS, and libretro-o2em respectively, each with its own custom loader.
+Eight of these (the six VICE bundles, ColecoVision, NES) share one copy of the EmulatorJS framework via `emulators/_shared-ejs/`. Intellivision, Electron, Odyssey², and the PET stand alone — jzIntv, ElkJS, libretro-o2em, and Skibo's pet2001 respectively, each with its own custom loader.
 
 See [[Emulators]] for the index and individual integration stories.

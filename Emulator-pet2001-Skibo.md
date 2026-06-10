@@ -98,7 +98,7 @@ The 1.5 s boot wait covers PET RAM-clear and the BASIC banner; the 6 s LOAD wait
 
 None of these are solvable in the Skibo emulator without writing significant new emulator code (a full 1541 drive, a BASIC 4 ROM, a multi-file IEEE handler). The combined work is comparable to porting a separate emulator from scratch.
 
-The trade-off felt worth it: we lose the one modern PET title in exchange for a working keyboard on every other game. PETSCII Robots is fully playable in the [C64 version](https://retro-jack.github.io/GenX-DOS/emulators/c64/) — which we already ship via the working `vice_x64` build of EmulatorJS — so the title isn't actually missing from the site, just from the PET sub-system.
+The trade-off felt worth it: we lose the one modern PET title in exchange for a working keyboard on every other game. PETSCII Robots also has a C64 build, so adding it to the C64 bundle is a possible future move — but we don't ship it on any sub-system today.
 
 If anyone ports PETSCII Robots back to PET 2001 (BASIC 2, 32 K, single PRG, no disk), we'll add it.
 

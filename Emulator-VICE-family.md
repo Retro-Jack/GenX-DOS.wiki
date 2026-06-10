@@ -62,7 +62,7 @@ When debugging option issues, read the browser console first. The core logs `inv
 
 ## The "typed keys don't work" disaster
 
-EJS's default for "Direct Keyboard Input" is `disabled`, which routes typed keys through `keyChange()` to map them to RetroPad gamepad buttons. Symptom: pressing letters/numbers/arrows on the C64 produces random joystick motion or fire, not typing. The PETSCII Robots demo and most Plus/4 titles are unusable in this mode.
+EJS's default for "Direct Keyboard Input" is `disabled`, which routes typed keys through `keyChange()` to map them to RetroPad gamepad buttons. Symptom: pressing letters/numbers/arrows on the C64 produces random joystick motion or fire, not typing. Most Plus/4 titles and any keyboard-heavy game are unusable in this mode.
 
 The fix:
 
@@ -125,7 +125,7 @@ Six bundles, four cores, one EmulatorJS copy. Total VICE-family storage is ~11 M
 emulators/_shared-ejs/
 └── ejs/data/
     ├── src/         ← runtime-required, do not strip
-    ├── cores/       ← 5 VICE cores + gearcoleco + FCEUmm
+    ├── cores/       ← 4 VICE cores + gearcoleco + FCEUmm
     └── …
 
 emulators/c64/        (and vic20, max, c16, plus4, c128)
