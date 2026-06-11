@@ -33,10 +33,13 @@ emulators/jsbeeb/
 │   ├── teletext/               ← 21 MB Ceefax data, kept for completeness
 │   └── tapes/
 ├── controls.html               ← thin wrapper page
+├── genx-gamedoc-link.js         ← rewrites the corner link to the per-game gamedoc
 └── COPYING                     ← GPL-3.0
 ```
 
 `play.html` for jsbeeb is just `dist/index.html`. The `controls.html` next to it is GenX-specific, not from upstream.
+
+Because jsbeeb launches with keyless disc URLs (`?disc1=<Title>.ssd`), the shared `genx-controls-link.js` can't resolve a per-game gamedoc. `dist/index.html` ships a hardcoded `<a class="gx-controls-link" href="../controls.html">` plus a deferred `genx-gamedoc-link.js` that maps the disc filename → gamedoc key (e.g. `EliteMaster` → `master-elite`) and upgrades the link's `href` on load. Keyless BASIC / blank-Master launches keep the generic `controls.html`.
 
 ## Related
 
