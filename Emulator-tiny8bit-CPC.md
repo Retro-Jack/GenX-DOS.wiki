@@ -44,6 +44,21 @@ document.dispatchEvent(new KeyboardEvent(e.type, {
 
 sokol's handler sees Space; the game sees a fire button. PgUp and PgDn become alternative fire keys without the user noticing.
 
+## Rebuilding the WASM to drop the debug overlays
+
+The stock tiny8bit binary paints two things over the screen that you can't turn off at runtime: a sokol-debugtext **status bar** along the bottom (`JOYSTICK`/`DISC`/`MOTOR`/`TRACK` plus frame timing) and a **muted-speaker icon** that sits there until the first click. Inside our CRT bezel both look like bugs.
+
+We first tried hiding the status bar with a black CSS strip over the bottom of the cutout. It worked, but it was a fudge — the bar is drawn into the framebuffer, so the strip also masked a slice of any game that drew there. The cleaner answer was to rebuild the binary without the overlays, and it turned out to be a two-line patch.
+
+In `floooh/chips-test`'s `examples/emus/cpc.c`:
+
+- comment out `draw_status_bar();` in `frame()` — no more status bar;
+- hardcode `.disable_speaker_icon = true` in the `gfx_init` descriptor — the icon never shows (audio still resumes on load via the same auto-unlock burst jsbeeb and Electron use).
+
+(The forward declaration of `draw_status_bar` then gets `__attribute__((unused))` so the dead function doesn't trip `-Werror`.)
+
+Building it is its own small adventure: floooh has moved chips-test onto **fibs**, his Deno/TypeScript successor to fips, so there's no plain CMakeLists to point `emcc` at. The dance is — install Deno, symlink an existing emsdk in where fibs expects its own (`ln -sfn $HOME/emsdk .fibs/sdks/emsdk`), then `fibs config emsc-ninja-release` and `fibs build cpc`. The two artifacts drop into `.fibs/dist/emsc-ninja-release/` and we copy `cpc.js` + `cpc.wasm` over the bundle's. The full recipe lives in the repo at `emulators/amstradcpc/BUILDING-WASM.md`.
+
 ## The no-game (BASIC) branch
 
 If no `?game=` URL param, skip `genxLoadGame()` (which fails on missing key by design), set `document.title = 'Amstrad CPC'`, clear the search via `history.replaceState(null, '', location.pathname)`, and let `cpc.js` init with empty sokol_args. The WASM defaults to CPC 6128 + Locomotive BASIC. User gets `Ready` and a blinking cursor.
@@ -67,8 +82,9 @@ When evaluating a new platform's WASM emulator:
 ```
 emulators/amstradcpc/
 ├── play.html            ← URL rewrite + PgUp/PgDn remap
-├── cpc.js               ← tiny8bit emscripten glue
-├── cpc.wasm             ← emulator
+├── cpc.js               ← tiny8bit emscripten glue (locally rebuilt)
+├── cpc.wasm             ← emulator (locally rebuilt — overlays patched out)
+├── BUILDING-WASM.md     ← rebuild recipe (source patch + fibs build)
 ├── controls.html
 ├── games.json
 └── games/
