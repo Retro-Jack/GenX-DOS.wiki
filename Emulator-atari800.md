@@ -107,11 +107,29 @@ emulators/atari800/
 ├── atari800.wasm        ← AltirraOS baked in here
 ├── games.json
 ├── controls.html
-├── build-wasm.sh        ← reproducible build recipe
+├── COPYING
 └── roms/                ← cart / disk / cassette images
 ```
 
-The reproducible build script lives in the [Retro-Jack/atari800](https://github.com/Retro-Jack/atari800) fork — upstream source untouched, just `build-wasm.sh` + `BUILDING-WASM.md` on top.
+The reproducible build script lives in the [Retro-Jack/atari800](https://github.com/Retro-Jack/atari800) fork — upstream source untouched, just `build-wasm.sh` + `BUILDING-WASM.md` on top. (It is *not* copied into the bundle.)
+
+## CRT bezel (11/06/2026)
+
+The Atari 400/800 page wraps the canvas in the `80s.png` wood-cabinet TV bezel (a floating set on the 70s wallpaper, screen keyed to a transparent hole). The interesting part was making the picture fill the screen cutout corner-to-corner.
+
+The obvious approach — scale the canvas past 100% with CSS and clip the overscan — fought atari800's video pipeline. atari800 sizes its framebuffer from the canvas's *pixel* dimensions and renders with near-integer scaling, so the visible-picture size jumps in coarse, viewport-dependent steps as you nudge the CSS percentage. A value tuned to fill one window doesn't hold on another.
+
+The fix is to let the emulator do the filling. atari800's SDL build exposes its VIDEOMODE system on the command line, passed straight through `Module.arguments`:
+
+```
+-stretch full        # stretch the visible area to the whole canvas (no integer-scale letterbox)
+-fit-screen both     # fit both axes
+-image-aspect none   # don't preserve 4:3 — allow a non-uniform fill
+-horiz-area tv       # trim the overscan border to the TV-safe area
+-vert-area tv
+```
+
+With those, the canvas sits at a plain `width/height: 100%` of the cutout and the picture meets all four corners on every game, at any window size — deterministic, no calibration. (Aside: the argument builder had to be reworked to *append* cart/disk args rather than reassigning the array, or the video args got clobbered.)
 
 ## Related
 
