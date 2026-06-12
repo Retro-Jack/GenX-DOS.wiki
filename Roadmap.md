@@ -49,7 +49,7 @@ Every shipped system belongs to the 8-bit microcomputing/console era — roughly
 
 **Shared infrastructure:**
 - `_shared/` — controls.css, frame.css, NumLock JS, VICE softkeys, gamedocs link JS
-- `_shared-ejs/` — one EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm cores (8 bundles share; ~25 MB saved vs per-bundle copies)
+- `_shared-ejs/` — one EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella cores (9 bundles share; ~25 MB saved vs per-bundle copies)
 
 See [[Emulators]] for the per-platform integration stories.
 

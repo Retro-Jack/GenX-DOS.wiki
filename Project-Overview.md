@@ -46,6 +46,6 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 - Texas Instruments: TI-99/4A
 - MSX: MSX1, MSX2
 
-Eight of these (the six VICE bundles, ColecoVision, NES) share one copy of the EmulatorJS framework via `emulators/_shared-ejs/`. Intellivision, Electron, Odyssey², and the PET stand alone — jzIntv, ElkJS, libretro-o2em, and Skibo's pet2001 respectively, each with its own custom loader.
+Nine of these (the six VICE bundles, ColecoVision, NES, and the Atari 2600) share one copy of the EmulatorJS framework via `emulators/_shared-ejs/`. Intellivision, Electron, Odyssey², and the PET stand alone — jzIntv, ElkJS, libretro-o2em, and Skibo's pet2001 respectively, each with its own custom loader.
 
 See [[Emulators]] for the index and individual integration stories.

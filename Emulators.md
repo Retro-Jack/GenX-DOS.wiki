@@ -27,7 +27,7 @@
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
 | [[Emulator-JtyOne]] | ZX81 |
 
-Eight of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, and the NES bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
+Nine of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, and the Atari 2600 (Stella) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
 
 ## How a game launches
 
