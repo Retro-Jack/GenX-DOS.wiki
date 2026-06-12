@@ -47,6 +47,25 @@ A 2600 wrinkle worth documenting per-game: **Reset starts the game, but FIRE ser
 
 Like the other EJS bundles, Stella inherits the shared `.ejs_menu_bar, .ejs_context_menu { display: none }` rule in `genx-frame.css`, so EmulatorJS's control bar doesn't pop up on mouse-move — only the screen shows.
 
+## CRT bezel — the first on an EJS bundle (12/06/2026)
+
+Bezeling Stella was the *whole point* of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The trick is that EJS owns the canvas, so instead of sizing a `#canvas` ourselves (as the standalone-engine bezels do), we drop the EJS player div (`#game`) into the bezel's screen hole and let EJS draw into it:
+
+```
+.bezel-wrap  (1920x1080, aspect of 70s.png)
+  .screen    (the measured hole: 23.75% / 13.9% / 52.4% × 69.8%, black, overflow:hidden)
+    #game    (the EJS player — EJS fills it with the 2600 canvas)
+  .bezel-img (70s.png on top, transparent screen hole)
+```
+
+EJS fits the canvas to `#game` preserving aspect, which leaves a top/bottom letterbox inside the 4:3 hole. Two CSS lines on the canvas close it:
+
+```css
+#game canvas { height: 100% !important; transform: translateX(-20px); }
+```
+
+`height: 100%` stretches only the height (the width already filled the hole — forcing *both* dimensions overshot, because the EJS canvas's parent is wider than the hole). The `translateX(-20px)` is a small nudge to re-centre the picture in the glass. This same pattern (player-in-hole + height-stretch) is the template for eventually bezeling the VICE family, ColecoVision and NES. *(The 20px is a fixed offset calibrated to a desktop window — worth revisiting if it drifts at very different sizes.)*
+
 ## Bundle layout
 
 ```
