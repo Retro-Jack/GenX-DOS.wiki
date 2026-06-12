@@ -51,7 +51,7 @@ genx-dos/
     ├── jsbeeb/              BBC Micro + Master 128 (copied from mattgodbolt/jsbeeb)
     ├── electron/            Acorn Electron     (copied from dmcoles/elkjs)
     ├── jsnes/               NES                (EmulatorJS + FCEUmm libretro core)
-    ├── javatari/            Atari 2600         (copied from ppeccin/javatari.js)
+    ├── stella/              Atari 2600         (EmulatorJS + Stella, stella2014 core)
     ├── js7800/              Atari 7800         (copied from raz0red/JS7800)
     ├── webmsx/              MSX/MSX2           (mirror of ppeccin/WebMSX)
     ├── jsvecx/              Vectrex            (copied from DrSnuggles/jsvecx)
@@ -84,7 +84,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `apple1/` | apple1js pure-JS | `play.html` (`?game=<key>`) | `tapes/*.js` |
 | `apple2/` | apple2js webpack dist | `play.html` (rewrites `?game=` → apple2js `?disk=`) | `json/disks/*.json` |
 | `jsnes/`  | EmulatorJS + FCEUmm libretro core | `play.html` (`?game=<key>`) | `roms/*.nes` |
-| `javatari/` | `javatari.js` | `play.html` | `roms/*.a26` |
+| `stella/` | EmulatorJS (shared `_shared-ejs/`) | `play.html` | `roms/*.a26` |
 | `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
 | `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | single-file minified `index.html` | `index.html?rom=…` (URL-driven) | `Commercial/*.bin` |

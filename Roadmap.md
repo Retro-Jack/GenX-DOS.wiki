@@ -14,11 +14,11 @@ Every shipped system belongs to the 8-bit microcomputing/console era — roughly
 
 ---
 
-## ✅ Shipped (20 emulator engines, 28 sub-systems)
+## ✅ Shipped (19 emulator engines, 28 sub-systems)
 
 | Category | Platform | Year | Dir | Engine | Notes |
 |----------|----------|------|-----|--------|-------|
-| Console | Atari 2600 | 1977 | `javatari/` | ppeccin/javatari.js | |
+| Console | Atari 2600 | 1977 | `stella/` | EmulatorJS + Stella (stella2014) | |
 | Console | Magnavox Odyssey² | 1978 | `odyssey2/` | libretro-o2em → WASM + custom SDL2 frontend | EJS path dead; o2rom.bin BIOS bundled |
 | Console | Intellivision | 1979 | `intellivision/` | jzIntv WASM (custom loader) | exec.bin + grom.bin BIOS bundled |
 | Console | ColecoVision | 1982 | `coleco/` | EmulatorJS + gearcoleco | RetroPad → numpad keypad remap |

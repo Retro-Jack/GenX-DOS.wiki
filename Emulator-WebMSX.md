@@ -1,6 +1,6 @@
 # WebMSX — MSX
 
-WebMSX is Paulo Peccin's MSX emulator — same author as Javatari. The integration was straightforward in the sense that WebMSX is a polished web app already; complicated in the sense that "polished web app" meant pulling out a lot of analytics, donation prompts, and PWA wiring.
+WebMSX is Paulo Peccin's MSX emulator. The integration was straightforward in the sense that WebMSX is a polished web app already; complicated in the sense that "polished web app" meant pulling out a lot of analytics, donation prompts, and PWA wiring.
 
 ## Where we started
 
@@ -40,5 +40,5 @@ emulators/webmsx/
 
 ## Related
 
-- [[Emulator-Javatari]] — same author, sibling emulator
+- [[Emulator-Stella]] — same author, sibling emulator
 - [[Emulators]] — index

@@ -25,7 +25,7 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | Menu path | Backing emulator | Notes |
 |---|---|---|
 | CONSOLE → NES | EmulatorJS + FCEUmm | dir name is `jsnes/` for legacy reasons |
-| CONSOLE → ATARI → 2600 | javatari.js | |
+| CONSOLE → ATARI → 2600 | EmulatorJS + Stella | |
 | CONSOLE → ATARI → 7800 | JS7800 | |
 | CONSOLE → VECTREX | DrSnuggles/jsvecx | |
 | CONSOLE → CVISION | EmulatorJS + gearcoleco | colecovision.rom BIOS bundled |

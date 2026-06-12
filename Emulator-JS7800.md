@@ -1,6 +1,6 @@
 # JS7800 — Atari 7800
 
-JS7800 (raz0red) handles the Atari 7800 entry. Like Javatari, the engine itself was solid out of the box — the integration work was about backing out a demo-style upstream UI and wiring our URL convention.
+JS7800 (raz0red) handles the Atari 7800 entry. The engine itself was solid out of the box — the integration work was about backing out a demo-style upstream UI and wiring our URL convention.
 
 ## Where we started
 
@@ -62,5 +62,5 @@ emulators/js7800/
 
 ## Related
 
-- [[Emulator-Javatari]] — sibling Atari machine
+- [[Emulator-Stella]] — sibling Atari machine
 - [[Emulators]] — index

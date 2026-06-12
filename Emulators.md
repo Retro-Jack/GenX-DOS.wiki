@@ -1,6 +1,6 @@
 # Emulators
 
-20 emulators ship with GenX-DOS, driving 28 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
+19 emulators ship with GenX-DOS, driving 28 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
 
 ## The engines
 
@@ -21,7 +21,7 @@
 | [[Emulator-apple1js]] | Apple I |
 | [[Emulator-jsbeeb]] | BBC Micro, BBC Master 128 |
 | [[Emulator-EmulatorJS-NES-FCEUmm]] | NES |
-| [[Emulator-Javatari]] | Atari 2600 |
+| [[Emulator-Stella]] | Atari 2600 |
 | [[Emulator-JS7800]] | Atari 7800 |
 | [[Emulator-WebMSX]] | MSX, MSX2 |
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
@@ -66,7 +66,7 @@ Same recipe each time:
 2. **Strip telemetry and external runtime fetches** from the source's HTML and bundled JS/CSS *before* deploying. Each of these patterns has bitten us at least once:
    - Inline analytics (`gtag(`, `umami`, etc.) — jsbeeb and webmsx both shipped Google Analytics; removed both.
    - Framework-version checks like `fetch("https://cdn.<framework>.org/.../version.json")` — EmulatorJS does this on every bootstrap. Patched `checkForUpdates()` to a no-op `return;`.
-   - Hardcoded NetPlay / multiplayer relay servers — Javatari had `SERVER_ADDRESS: "webmsx.azurewebsites.net/"` for keep-alive + WebSocket. Set the address to `""` so any guarded `address && …` short-circuits and the wss:// URL becomes invalid.
+   - Hardcoded NetPlay / multiplayer relay servers — the former Javatari bundle had `SERVER_ADDRESS: "webmsx.azurewebsites.net/"` for keep-alive + WebSocket. Set the address to `""` so any guarded `address && …` short-circuits and the wss:// URL becomes invalid.
    - CSS web-font `@import` rules pointing at `fonts.googleapis.com` — jsbeeb's Vite-built CSS had a Lato import. Strip it; fall through to the system-font fallback unless the visual difference matters.
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy verbatim from any existing emulator page.
 4. **Write `play.html`** if the emulator needs a key-based launcher. Skip if the emulator's own page already accepts URL params (BBC, WebMSX, JSVecX patterns). The wrapper reads `?game=<key>`, fetches `games.json`, looks up `{title, rom}`, and boots the emulator with that ROM.
