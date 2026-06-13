@@ -93,12 +93,13 @@ For a while the C128 cold-booted to a screen of uninitialised-RAM garbage instea
 
 **The fix: mirror the `nightly` x128 build instead** (`cdn.emulatorjs.org/nightly/data/cores/vice_x128-legacy-wasm.data`). It boots straight to BASIC 7.0. C128 is now the one VICE machine on a nightly core; the rest stay on stable.
 
-This also **retired a long-standing CSS hack.** The stable x128 core reported a fat 856×288 framebuffer regardless of the active video chip, which forced a `scaleY(2.784/1.333)` stretch on the canvas to fill a 4:3 frame. The nightly core renders a normal framebuffer, so that hack is gone — C128 now uses the plain family fit, `#game canvas { height: 100% !important; transform: scale(1.01); }`.
+This also **retired a long-standing CSS hack.** The stable x128 core reported a fat 856×288 framebuffer regardless of the active video chip, which forced a `scaleY(2.784/1.333)` stretch on the canvas to fill a 4:3 frame. The nightly core renders a normal framebuffer, so that hack is gone. C128 keeps the family's `height: 100%` fit but with a **per-video-mode fill scale**: 40-col VIC-II takes the family `scale(1.01)`, 80-col VDC takes `scale(1.26)` (the wider VDC picture sits smaller in the glass). `perGame` tags `<html>` with `gx-vicii` / `gx-vdc` and CSS picks the scale.
 
 Two gotchas paid for along the way:
 
 - **`vice_c128_video_output` values are the bare keys `VICII` / `VDC`.** The core *also* carries the strings `"VIC-II (40 cols)"` / `"VDC (80 cols)"` — but those are the dropdown **labels**, not settable values. Passing a label makes the core silently reject it and fall back to 40-col VIC-II. (Confirmed by extracting the core `.data` and reading the WASM strings.)
-- **The 80-col VDC screen is black-background**, the 40-col VIC-II screen is gray with a green border — easy to mistake the black VDC boot for "nothing happened". 40-col and 80-col both work; commercial 80-col titles (Star Fleet I) play through. A per-game quirk remains: ML-direct homebrew like `kquest` loads with `LOAD"*",8,1` but the autostart's `RUN` can't start a non-BASIC image, so it drops to `READY.` — that's the title, not the machine.
+- **The 80-col VDC screen is black-background**, the 40-col VIC-II screen is gray with a green border — easy to mistake the black VDC boot for "nothing happened". 40-col and 80-col both work; titles with a BASIC autostart loader play through (e.g. Star Fleet I).
+- **ML-first gotcha (resolved by swapping titles).** A few homebrews ship the machine-language game as the disk's *first* file (load address `$4001`, no BASIC loader), so VICE's `LOAD"*",8,1:RUN` can't start them — RUN only runs BASIC, so they drop to `READY.`. Knight's Quest and Tetris 128 hit this and were swapped for `invaders` + `uniquest`, whose first file is a `$1C01` BASIC loader (autostarts cleanly). Injecting a BASIC `BOOT` loader onto the disk works mechanically but needs the real entry point per title (the load address is only a guess), so it doesn't generalise into an automatic pass — swapping the title is the reliable fix.
 
 ## The per-game model override pattern
 
@@ -135,7 +136,7 @@ The hole is ~4:3, so the canvas fill is gentle:
 #game canvas { height: 100% !important; transform: scale(1.01); }
 ```
 
-`height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. All six machines share this exact rule (C128 included, once it moved to the nightly core — see [above](#the-c128-garbage-boot-bug--and-the-framebuffer-hack-it-retired-13062026)).
+`height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. Five of the six machines share this exact rule; **C128 splits it by video chip** — 40-col VIC-II `scale(1.01)`, 80-col VDC `scale(1.26)` — via the `gx-vicii` / `gx-vdc` class its `perGame` adds to `<html>` (see [above](#the-c128-garbage-boot-bug--and-the-framebuffer-hack-it-retired-13062026)).
 
 One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning banner and a RUN/STOP softkey button, both `position: fixed`, so they sit above the flex-centred bezel without disturbing it.
 
