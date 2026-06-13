@@ -96,11 +96,13 @@ The fix was a CSS-only hack that mimics how a real C128 monitor stretched the VD
 ```css
 #game canvas {
   transform-origin: 50% 50%;
-  transform: scaleY(calc(2.784 / 1.333));   /* ≈ 2.088 */
+  transform: scale(1.01) scaleY(calc(2.784 / 1.333));   /* ≈ 2.088 */
 }
 ```
 
-The 305-pixel content area becomes 637 pixels, filling the 655-pixel canvas. The previously-empty letterbox bars stretch into `overflow: hidden`. The C128 content fills the 4:3 frame edge-to-edge, characters end up slightly taller than wide — authentic to VDC's display.
+The content area stretches to fill the 4:3 hole and the previously-empty letterbox bars stretch into `overflow: hidden`. The C128 content fills the frame edge-to-edge, characters end up slightly taller than wide — authentic to VDC's display. (The leading `scale(1.01)` is the same +1% fill nudge the other five machines apply; on C128 it just composes with the `scaleY`.)
+
+*Pre-existing bug, unrelated to the display hack:* the `vice_x128` core currently cold-boots to uninitialised-RAM garbage rather than the BASIC 7.0 banner — identical on the live site, so it's a core/boot issue to chase separately, not a regression from the bezel or the framebuffer hack.
 
 ## The per-game model override pattern
 
@@ -118,6 +120,28 @@ Every VICE-family bundle uses the same play.html, the same EmulatorJS framework,
 | C128 | `vice_x128` | `vice_x128-legacy-wasm.data` |
 
 Six bundles, four cores, one EmulatorJS copy. Total VICE-family storage is ~11 MB (8.5 MB shared + 6 × ~250 KB bundle-specific) instead of ~22 MB if every bundle carried its own framework.
+
+## CRT bezel — one monitor for the whole family (13/06/2026)
+
+All six machines share a single `Commodore.png` bezel — the **1084S** monitor (1223×1104), keyed to a transparent screen hole. Because they're all one shared `play.html` shape, one bezel + one set of hole coordinates does the lot. Same EmulatorJS player-in-hole recipe as [[Emulator-Stella]]: drop the EJS player div (`#game`) into the hole and let EJS draw into it.
+
+```
+.bezel-wrap  (1223×1104, aspect of Commodore.png)
+  .screen-bg (black backdrop, slightly LARGER than the hole — stops the
+              wallpaper bleeding through the cutout's soft edge)
+  #game      (the EJS player at the measured hole: 12.3% / 12.5% / 76.0% × 63.9%)
+  .bezel-img (Commodore.png on top, transparent screen hole)
+```
+
+The hole is ~4:3, so the canvas fill is gentle:
+
+```css
+#game canvas { height: 100% !important; transform: scale(1.01); }
+```
+
+`height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. **C128 is the exception** — it swaps the plain `height: 100%` for its [framebuffer `scaleY` hack](#the-c128-framebuffer-hack), with the `scale(1.01)` composed in front.
+
+One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning banner and a RUN/STOP softkey button, both `position: fixed`, so they sit above the flex-centred bezel without disturbing it.
 
 ## Bundle layout
 
