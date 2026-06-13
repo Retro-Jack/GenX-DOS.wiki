@@ -87,22 +87,18 @@ Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro 
 
 All three dispatch a synthetic Escape keydown. Synthetic events bypass the browser's Esc-capture because they aren't real user gestures, so they reach VICE cleanly.
 
-## The C128 framebuffer hack
+## The C128 garbage-boot bug — and the framebuffer hack it retired (13/06/2026)
 
-VICE x128 reports a 856×288 framebuffer regardless of which video chip is active (VIC-IIe or VDC) — the buffer packs space for both. Even with a 4:3 container, the visible content is letterboxed top + bottom. `vice_crop` is no help (`'enabled'` is rejected as an invalid value for x128).
+For a while the C128 cold-booted to a screen of uninitialised-RAM garbage instead of the BASIC 7.0 banner — and it did so on the live site too, so it wasn't a local regression. The other VICE cores (x64/xvic/xplus4) booted fine; only **`vice_x128`** was affected. The mirrored `stable` x128 build was byte-identical to the current `cdn.emulatorjs.org/stable` one, so the bug was in the stable build itself.
 
-The fix was a CSS-only hack that mimics how a real C128 monitor stretched the VDC's 640×200 framebuffer to fill its 4:3 CRT via non-square pixels:
+**The fix: mirror the `nightly` x128 build instead** (`cdn.emulatorjs.org/nightly/data/cores/vice_x128-legacy-wasm.data`). It boots straight to BASIC 7.0. C128 is now the one VICE machine on a nightly core; the rest stay on stable.
 
-```css
-#game canvas {
-  transform-origin: 50% 50%;
-  transform: scale(1.01) scaleY(calc(2.784 / 1.333));   /* ≈ 2.088 */
-}
-```
+This also **retired a long-standing CSS hack.** The stable x128 core reported a fat 856×288 framebuffer regardless of the active video chip, which forced a `scaleY(2.784/1.333)` stretch on the canvas to fill a 4:3 frame. The nightly core renders a normal framebuffer, so that hack is gone — C128 now uses the plain family fit, `#game canvas { height: 100% !important; transform: scale(1.01); }`.
 
-The content area stretches to fill the 4:3 hole and the previously-empty letterbox bars stretch into `overflow: hidden`. The C128 content fills the frame edge-to-edge, characters end up slightly taller than wide — authentic to VDC's display. (The leading `scale(1.01)` is the same +1% fill nudge the other five machines apply; on C128 it just composes with the `scaleY`.)
+Two gotchas paid for along the way:
 
-*Pre-existing bug, unrelated to the display hack:* the `vice_x128` core currently cold-boots to uninitialised-RAM garbage rather than the BASIC 7.0 banner — identical on the live site, so it's a core/boot issue to chase separately, not a regression from the bezel or the framebuffer hack.
+- **`vice_c128_video_output` values are the bare keys `VICII` / `VDC`.** The core *also* carries the strings `"VIC-II (40 cols)"` / `"VDC (80 cols)"` — but those are the dropdown **labels**, not settable values. Passing a label makes the core silently reject it and fall back to 40-col VIC-II. (Confirmed by extracting the core `.data` and reading the WASM strings.)
+- **The 80-col VDC screen is black-background**, the 40-col VIC-II screen is gray with a green border — easy to mistake the black VDC boot for "nothing happened". 40-col and 80-col both work; commercial 80-col titles (Star Fleet I) play through. A per-game quirk remains: ML-direct homebrew like `kquest` loads with `LOAD"*",8,1` but the autostart's `RUN` can't start a non-BASIC image, so it drops to `READY.` — that's the title, not the machine.
 
 ## The per-game model override pattern
 
@@ -117,7 +113,7 @@ Every VICE-family bundle uses the same play.html, the same EmulatorJS framework,
 | VIC-20 | `vice_xvic` | `vice_xvic-legacy-wasm.data` |
 | MAX, C64 | `vice_x64` | `vice_x64-legacy-wasm.data` |
 | C16, Plus/4 | `vice_xplus4` | `vice_xplus4-legacy-wasm.data` |
-| C128 | `vice_x128` | `vice_x128-legacy-wasm.data` |
+| C128 | `vice_x128` | `vice_x128-legacy-wasm.data` (**nightly** build — stable boots to garbage) |
 
 Six bundles, four cores, one EmulatorJS copy. Total VICE-family storage is ~11 MB (8.5 MB shared + 6 × ~250 KB bundle-specific) instead of ~22 MB if every bundle carried its own framework.
 
@@ -139,7 +135,7 @@ The hole is ~4:3, so the canvas fill is gentle:
 #game canvas { height: 100% !important; transform: scale(1.01); }
 ```
 
-`height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. **C128 is the exception** — it swaps the plain `height: 100%` for its [framebuffer `scaleY` hack](#the-c128-framebuffer-hack), with the `scale(1.01)` composed in front.
+`height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. All six machines share this exact rule (C128 included, once it moved to the nightly core — see [above](#the-c128-garbage-boot-bug--and-the-framebuffer-hack-it-retired-13062026)).
 
 One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning banner and a RUN/STOP softkey button, both `position: fixed`, so they sit above the flex-centred bezel without disturbing it.
 
