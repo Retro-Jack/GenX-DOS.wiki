@@ -49,22 +49,23 @@ Like the other EJS bundles, Stella inherits the shared `.ejs_menu_bar, .ejs_cont
 
 ## CRT bezel — the first on an EJS bundle (12/06/2026)
 
-Bezeling Stella was the *whole point* of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The trick is that EJS owns the canvas, so instead of sizing a `#canvas` ourselves (as the standalone-engine bezels do), we drop the EJS player div (`#game`) into the bezel's screen hole and let EJS draw into it:
+Bezeling Stella was the *whole point* of leaving Javatari, and it's the first time we've wrapped an EmulatorJS bundle in a CRT frame. The bezel is `70s.png` — a wood-cabinet console TV with legs, keyed out of its photo (background removed, screen alpha'd to a transparent hole) so the set floats on the 70s wallpaper. The trick is that EJS owns the canvas, so instead of sizing a `#canvas` ourselves (as the standalone-engine bezels do), we drop the EJS player div (`#game`) into the bezel's screen hole and let EJS draw into it:
 
 ```
-.bezel-wrap  (1920x1080, aspect of 70s.png)
-  .screen    (the measured hole: 23.75% / 13.9% / 52.4% × 69.8%, black, overflow:hidden)
-    #game    (the EJS player — EJS fills it with the 2600 canvas)
+.bezel-wrap  (1240x855, aspect of 70s.png)
+  .screen-bg (black backdrop, slightly LARGER than the hole — stops the
+              wallpaper bleeding through the cutout's soft edge)
+  #game      (the EJS player at the measured hole: 27.6% / 13.1% / 45.4% × 51.6%)
   .bezel-img (70s.png on top, transparent screen hole)
 ```
 
-EJS fits the canvas to `#game` preserving aspect, which leaves a top/bottom letterbox inside the 4:3 hole. Two CSS lines on the canvas close it:
+EJS fits the canvas to `#game` preserving aspect, which leaves a top/bottom letterbox inside the hole. One CSS line on the canvas closes and sizes it:
 
 ```css
-#game canvas { height: 100% !important; transform: translateX(-20px); }
+#game canvas { height: 100% !important; transform: translateX(-18px) scale(0.85); }
 ```
 
-`height: 100%` stretches only the height (the width already filled the hole — forcing *both* dimensions overshot, because the EJS canvas's parent is wider than the hole). The `translateX(-20px)` is a small nudge to re-centre the picture in the glass. This same pattern (player-in-hole + height-stretch) is the template for eventually bezeling the VICE family, ColecoVision and NES. *(The 20px is a fixed offset calibrated to a desktop window — worth revisiting if it drifts at very different sizes.)*
+`height: 100%` stretches only the height (the width already filled the hole — forcing *both* dimensions overshot, because the EJS canvas's parent is wider than the hole). `translateX(-18px)` nudges the picture left so a black margin shows on the right, and `scale(0.85)` shrinks it to sit comfortably inside the glass rather than running edge-to-edge. This same pattern (player-in-hole + height-stretch) is the template for eventually bezeling the VICE family, ColecoVision and NES. *(The −18px and 0.85 are tuned to a desktop window — worth revisiting if they drift at very different sizes.)*
 
 ## Bundle layout
 
