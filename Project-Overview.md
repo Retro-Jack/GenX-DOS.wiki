@@ -33,7 +33,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-19 emulators ship under `emulators/`, driving 28 sub-systems:
+19 emulators ship under `emulators/`, driving 29 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Vectrex
 - Apple: Apple I, Apple ][+

@@ -22,12 +22,13 @@
 | [[Emulator-jsbeeb]] | BBC Micro, BBC Master 128 |
 | [[Emulator-EmulatorJS-NES-FCEUmm]] | NES |
 | [[Emulator-Stella]] | Atari 2600 |
+| [[Emulator-gambatte-Game-Boy]] | Game Boy, Game Boy Color |
 | [[Emulator-JS7800]] | Atari 7800 |
 | [[Emulator-WebMSX]] | MSX, MSX2 |
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
 | [[Emulator-JtyOne]] | ZX81 |
 
-Nine of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, and the Atari 2600 (Stella) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
+Ten of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, the Atari 2600 (Stella) bundle, and the Game Boy / GBC (gambatte) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
 
 ## How a game launches
 

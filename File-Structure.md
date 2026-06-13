@@ -44,8 +44,8 @@ genx-dos/
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
     │                        + bezels/   PNG monitor frames (PC/Acorn/Pet/Amstrad/80s/70s/Commodore wired; 3 others staging)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
-    ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella cores
-    │                        (9 bundles share; saves ~25 MB vs per-bundle copies)
+    ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte cores
+    │                        (10 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
     ├── apple2/              Apple ][+          (copied from whscullin/apple2js)
     ├── jsbeeb/              BBC Micro + Master 128 (copied from mattgodbolt/jsbeeb)
