@@ -25,18 +25,18 @@ Pure HTML + JavaScript. No build step, no frameworks, no dependencies.
 
 Every visible character is its own `<div>`, styled with a CSS background-position into a 12×12 CP437 sprite sheet. The virtual filesystem is a JS object tree in `prompt/javascript/fs.js`. When the user types `dir`, the prompt walks that tree and renders the result through the sprite font.
 
-## The scope rule: 8-bit era only
+## The scope rule: 8-bit feel
 
-Every shipped system belongs to the 8-bit microcomputing/console era — roughly 1975 to 1990. The cutoff is *era*, not strict CPU bit-width. Intellivision (CP1610, 16-bit ALU) is in because it's an 8-bit-era console contemporary with the Atari 2600. Sega Genesis (1988) is out because it represents the leap to 16-bit hardware, even though the calendar year overlaps.
+Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.) Intellivision (CP1610, 16-bit ALU) is in because it plays like an 8-bit-era console. The 8-bit-feel handhelds — Game Boy / GBC, Game Gear, Lynx — are in even where they run into the late 90s (a colour GBC game from 2002 still feels 8-bit). Sega Genesis (1988) is out: it defined the 16-bit look-and-sound leap, even though the calendar year overlaps.
 
 DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's still on the slate.
 
 ## The lineup
 
-19 emulators ship under `emulators/`, driving 30 sub-systems:
+19 emulators ship under `emulators/`, driving 31 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Vectrex
-- Handheld: Game Boy / Game Boy Color, Atari Lynx
+- Handheld: Game Boy / Game Boy Color, Atari Lynx, Sega Game Gear
 - Apple: Apple I, Apple ][+
 - Acorn: BBC Micro, BBC Master 128 (same jsbeeb build, `?model=Master`), Electron
 - Atari home: Atari 400, Atari 800XL (same atari800 build)
