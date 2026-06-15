@@ -7,8 +7,8 @@ The simulated `C:` drive lives in `prompt/javascript/fs.js` as a JS object tree.
 ```
 C:\
 ├── AUTOEXEC.BAT          runs on boot — calls `menu`
-├── menu.bat              `cd emulators\nmenu` (drops straight into the EMULATOR LAUNCHER)
-└── EMULATORS\
+├── menu.bat              `cd systems\nmenu` (drops straight into the EMULATOR LAUNCHER)
+└── SYSTEMS\
     ├── CONSOLE\          ATARI (2600 / 7800) / CVISION / INTV / NES /
     │                     ODYSSEY2 / VECTREX
     └── HOMECOMP\         APPLE (APPLE1 / APPLEII) /
@@ -71,7 +71,7 @@ GAMES\
 How a user gets from the prompt to a game (NES example):
 
 ```
-1   → cd emulators / menu        (EMULATOR LAUNCHER → CONSOLE / HOMECOMP)
+1   → cd systems / menu        (EMULATOR LAUNCHER → CONSOLE / HOMECOMP)
 2   → cd console / menu          (CONSOLE SYSTEMS)
 2   → cd nes / menu              (NES GAMES — auto-cd into games)
 3   → contra                     (opens systems/jsnes/play.html?game=contra)

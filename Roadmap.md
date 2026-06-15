@@ -20,7 +20,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 |----------|----------|------|-----|--------|-------|
 | Console | Atari 2600 | 1977 | `stella/` | EmulatorJS + Stella (stella2014) | |
 | Console | Magnavox Odyssey² | 1978 | `odyssey2/` | libretro-o2em → WASM + custom SDL2 frontend | EJS path dead; o2rom.bin BIOS bundled |
-| Console | Intellivision | 1979 | `intellivision/` | jzIntv WASM (custom loader) | exec.bin + grom.bin BIOS bundled |
+| Console | Intellivision | 1979 | `intv/` | jzIntv WASM (custom loader) | exec.bin + grom.bin BIOS bundled |
 | Console | ColecoVision | 1982 | `coleco/` | EmulatorJS + gearcoleco | RetroPad → numpad keypad remap |
 | Console | Vectrex | 1982 | `jsvecx/` | DrSnuggles/jsvecx | Mine Storm in BASIC slot |
 | Console | NES | 1983 | `jsnes/` | EmulatorJS + FCEUmm libretro | dir name predates migration |
@@ -43,7 +43,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | MSX | MSX2 | 1986 | `webmsx/` | ppeccin/WebMSX | shared core, default machine |
 | Sinclair | ZX81 | 1981 | `jtyone/` | Simon Holdsworth/JtyOne | |
 | Sinclair | ZX Spectrum | 1982 | `jsspeccy/` | gasman/JSSpeccy 3 | WASM Z80 |
-| Amstrad | CPC | 1984 | `amstradcpc/` | floooh/chips-test tiny8bit | sokol_args URL params |
+| Amstrad | CPC | 1984 | `cpc/` | floooh/chips-test tiny8bit | sokol_args URL params |
 | Tandy | Color Computer (CoCo) | 1980 | `xroar/` | Ciaran Anscomb/XRoar | |
 | TI | TI-99/4A | 1981 | `js99er/` | Rasmus-M/js99er (vanilla JS) | `.rpk` carts |
 | Handheld | Game Boy / GBC | 1989 | `gbc/` | EmulatorJS + gambatte (**nightly** core) | GBC mode; classroom bezel |

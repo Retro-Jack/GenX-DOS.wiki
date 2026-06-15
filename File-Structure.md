@@ -68,9 +68,9 @@ genx-dos/
     ├── plus4/               Commodore Plus/4   (EmulatorJS + VICE xplus4)
     ├── c128/                Commodore 128      (EmulatorJS + VICE x128 native mode)
     ├── coleco/              ColecoVision       (EmulatorJS + gearcoleco + BIOS)
-    ├── intellivision/       Intellivision      (jzIntv WASM + custom loader + BIOS)
+    ├── intv/       Intellivision      (jzIntv WASM + custom loader + BIOS)
     ├── odyssey2/            Magnavox Odyssey²  (libretro-o2em + custom SDL2 frontend + BIOS)
-    └── amstradcpc/          Amstrad CPC        (floooh/chips-test tiny8bit CPC WASM)
+    └── cpc/          Amstrad CPC        (floooh/chips-test tiny8bit CPC WASM)
 ```
 
 ## Per-emulator layout
@@ -95,8 +95,8 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS baked in) | `play.html` (`?game=<key>` + `?machine=…`) | `roms/*.atr` + `*.rom` |
 | `pet`, `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
 | `coleco/` | EmulatorJS + gearcoleco + `colecovision.rom` BIOS | `play.html` (`EJS_defaultControls` numpad remap) | `games/*.col` |
-| `amstradcpc/` | floooh/tiny8bit CPC WASM | `play.html` (URL rewrite to sokol_args `?file=&input=`) | `games/*.dsk` |
-| `intellivision/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
+| `cpc/` | floooh/tiny8bit CPC WASM | `play.html` (URL rewrite to sokol_args `?file=&input=`) | `games/*.dsk` |
+| `intv/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
 | `odyssey2/` | libretro-o2em + custom SDL2 frontend + `o2rom.bin` BIOS | `play.html` (uses shared `genxLoadGame()`) | `games/*.bin` |
 
 Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.

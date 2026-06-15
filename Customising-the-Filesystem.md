@@ -125,12 +125,12 @@ Two things to remember:
 
 ## Boot behaviour
 
-`autoexec.bat` runs automatically on load. Its default `data` is just `menu\n` — which runs the root `menu.bat`. The root `menu.bat` in turn does `cd emulators\nmenu\n`, dropping the user straight into the EMULATOR LAUNCHER.
+`autoexec.bat` runs automatically on load. Its default `data` is just `menu\n` — which runs the root `menu.bat`. The root `menu.bat` in turn does `cd systems\nmenu\n`, dropping the user straight into the EMULATOR LAUNCHER.
 
 To boot to a different starting place, override `menu.bat` (or `autoexec.bat`):
 
 ```js
-{ name: 'autoexec.bat', data: 'cd emulators\\console\\nes\\games\ncls\ndir/w/o\n' }
+{ name: 'autoexec.bat', data: 'cd systems\\console\\nes\\games\ncls\ndir/w/o\n' }
 ```
 
 To set colours at boot, prepend `setcol`:

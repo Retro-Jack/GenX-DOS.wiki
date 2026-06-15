@@ -15,7 +15,7 @@ When the page loads:
    - clears, renders the System Configuration table
    - prints `Starting GenX-DOS . . .` and `Type "help" <enter> for assistance.`
    - calls `initTerminal()` which wires up the keyboard and runs `AUTOEXEC.BAT`
-3. `AUTOEXEC.BAT` runs `menu`. The root `menu.bat` does `cd emulators\menu`, dropping the user straight into the EMULATOR LAUNCHER.
+3. `AUTOEXEC.BAT` runs `menu`. The root `menu.bat` does `cd systems\menu`, dropping the user straight into the EMULATOR LAUNCHER.
 4. The user types a number (or a command name) to navigate.
 5. Selecting a game opens the emulator in a new tab via `window.open`.
 
