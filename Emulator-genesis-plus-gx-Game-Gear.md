@@ -34,7 +34,7 @@ A Sega showcase, year-sorted: Columns (the pack-in), Sonic the Hedgehog (the 8-b
 ## Bundle layout
 
 ```
-emulators/gamegear/
+systems/gamegear/
 ├── play.html            ← genxBootEJS wrapper (coreName: 'segaGG', EJS_volume 1.5)
 ├── controls.html
 ├── games.json
@@ -42,7 +42,7 @@ emulators/gamegear/
     └── *.gg
 ```
 
-The core lives once in `emulators/_shared-ejs/ejs/data/cores/genesis_plus_gx-legacy-wasm.data` (shared, and the path for an eventual Master System bundle too).
+The core lives once in `systems/_shared-ejs/ejs/data/cores/genesis_plus_gx-legacy-wasm.data` (shared, and the path for an eventual Master System bundle too).
 
 ## Related
 

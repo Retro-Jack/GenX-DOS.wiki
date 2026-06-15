@@ -14,7 +14,7 @@ We took a different path: build vanilla libretro-o2em to WASM, then write a smal
 
 ## The build pipeline
 
-`emulators/odyssey2/build.sh` does the whole thing end-to-end. The skeleton:
+`systems/odyssey2/build.sh` does the whole thing end-to-end. The skeleton:
 
 ```sh
 source ~/emsdk/emsdk_env.sh
@@ -68,7 +68,7 @@ Two gotchas in the frontend code:
 ## Bundle layout
 
 ```
-emulators/odyssey2/
+systems/odyssey2/
 ├── play.html
 ├── games.json
 ├── build.sh           ← reproducible build recipe

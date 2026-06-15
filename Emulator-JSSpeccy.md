@@ -38,7 +38,7 @@ JSSpeccy handles `.tap`, `.tzx`, `.sna`, `.z80`. Most of our entries are `.tap` 
 ## Bundle layout
 
 ```
-emulators/jsspeccy/
+systems/jsspeccy/
 ├── play.html
 ├── jsspeccy/            ← upstream JS + WASM
 ├── controls.html

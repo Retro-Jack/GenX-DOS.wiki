@@ -80,7 +80,7 @@ This recipe — emscripten `Module` loader + `launchJzintv` API — does *not* g
 ## Bundle layout
 
 ```
-emulators/intellivision/
+systems/intellivision/
 ├── play.html       ← ~80 lines, custom Module loader
 ├── controls.html
 ├── games.json

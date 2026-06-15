@@ -68,8 +68,8 @@ The standard pattern for a system with several titles is a directory whose `menu
     { name: '0.bat',    data: 'echo off\ncd ..\ncd ..\nmenu\n' },
     { name: '1.bat',    data: 'mario\n' },
     { name: '2.bat',    data: 'contra\n' },
-    { name: 'mario.bat',  link: '../emulators/jsnes/play.html?game=mario' },
-    { name: 'contra.bat', link: '../emulators/jsnes/play.html?game=contra' },
+    { name: 'mario.bat',  link: '../systems/jsnes/play.html?game=mario' },
+    { name: 'contra.bat', link: '../systems/jsnes/play.html?game=contra' },
 ] }
 ```
 

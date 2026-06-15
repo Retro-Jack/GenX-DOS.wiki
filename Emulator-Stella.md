@@ -70,7 +70,7 @@ EJS fits the canvas to `#game` preserving aspect, which leaves a top/bottom lett
 ## Bundle layout
 
 ```
-emulators/stella/
+systems/stella/
 ├── play.html            ← genxBootEJS wrapper (coreName: 'atari2600')
 ├── controls.html
 ├── games.json
@@ -78,7 +78,7 @@ emulators/stella/
     └── *.a26            ← 2600 cart images (reused from the Javatari bundle)
 ```
 
-The Stella core itself lives once in `emulators/_shared-ejs/ejs/data/cores/stella2014-legacy-wasm.data`, shared with the rest of the EJS family.
+The Stella core itself lives once in `systems/_shared-ejs/ejs/data/cores/stella2014-legacy-wasm.data`, shared with the rest of the EJS family.
 
 ## Related
 

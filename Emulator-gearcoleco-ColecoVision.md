@@ -80,7 +80,7 @@ The global name is `EJS_defaultControls` (singular `Control`); internally it's p
 ## Bundle layout
 
 ```
-emulators/coleco/
+systems/coleco/
 ├── play.html              ← ~85 lines, sets EJS_defaultControls
 ├── controls.html
 ├── games.json
@@ -89,7 +89,7 @@ emulators/coleco/
     └── *.col              ← 10 cart images
 ```
 
-The gearcoleco core lives at `emulators/_shared-ejs/ejs/data/cores/gearcoleco-legacy-wasm.data` alongside the VICE cores.
+The gearcoleco core lives at `systems/_shared-ejs/ejs/data/cores/gearcoleco-legacy-wasm.data` alongside the VICE cores.
 
 ## Related
 

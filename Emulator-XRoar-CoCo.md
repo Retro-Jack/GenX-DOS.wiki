@@ -8,7 +8,7 @@ Upstream: [6809.org.uk/xroar/online/](http://www.6809.org.uk/xroar/online/) — 
 
 ## The first attempt: blank screen
 
-We dropped `xroar.js` and `xroar.wasm` into `emulators/xroar/`, wrote a thin `play.html` with a `<canvas>` and a `<script>` tag, and… nothing. Black screen. No errors on the page. Just a dead canvas.
+We dropped `xroar.js` and `xroar.wasm` into `systems/xroar/`, wrote a thin `play.html` with a `<canvas>` and a `<script>` tag, and… nothing. Black screen. No errors on the page. Just a dead canvas.
 
 DevTools told the real story: `Uncaught ReferenceError: ui_menu_clear is not defined`. The WASM was halting mid-init because it expected a pile of JS functions to exist for things like menu population and status updates — things the upstream HTML wraps a real UI around, but which we'd thrown away when we stripped the page down to the essentials.
 
@@ -75,7 +75,7 @@ Every new emscripten emulator now runs through the same loop before we declare i
 ```bash
 chromium --headless --no-sandbox --enable-logging=stderr \
   --log-level=0 --virtual-time-budget=10000 \
-  http://127.0.0.1:8765/emulators/xroar/play.html?game=foo \
+  http://127.0.0.1:8765/systems/xroar/play.html?game=foo \
   2>&1 | grep CONSOLE
 ```
 
@@ -84,7 +84,7 @@ If the log shows valid CRC32 lines and the expected machine banner (`[part:coco]
 ## Bundle layout
 
 ```
-emulators/xroar/
+systems/xroar/
 ├── play.html
 ├── xroar.js
 ├── xroar.wasm

@@ -14,7 +14,7 @@ cd apple2js && git submodule update --init
 npm install && npm run build   # → dist/*.bundle.js (~1.3 MB total)
 ```
 
-We mirrored into `emulators/apple2/`:
+We mirrored into `systems/apple2/`:
 
 - `dist/*.bundle.js` (no `.map`) — and crucially, **all** dynamic chunks (the numbered `<id>.bundle.js` files, ~16 of them). webpack loads them lazily; missing chunks fail at runtime.
 - `dist/*.png` and `dist/*.woff*` — fonts and glyphs for chrome. Technically unused since we hide chrome, but cheap.
@@ -87,7 +87,7 @@ Code names cap at 8 chars (this is a DOS terminal). Long titles get trimmed: CHO
 ## Bundle layout
 
 ```
-emulators/apple2/
+systems/apple2/
 ├── play.html             ← chrome hider + ?game→?disk rewrite
 ├── apple2js.html         ← upstream entry, mostly unused
 ├── *.bundle.js           ← main2 + numbered chunks

@@ -30,7 +30,7 @@
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
 | [[Emulator-JtyOne]] | ZX81 |
 
-Twelve of these share one copy of the EmulatorJS framework at `emulators/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, the Atari 2600 (Stella) bundle, the Game Boy / GBC (gambatte) bundle, the Atari Lynx (handy) bundle, and the Sega Game Gear (genesis_plus_gx) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
+Twelve of these share one copy of the EmulatorJS framework at `systems/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, the Atari 2600 (Stella) bundle, the Game Boy / GBC (gambatte) bundle, the Atari Lynx (handy) bundle, and the Sega Game Gear (genesis_plus_gx) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
 
 ## How a game launches
 
@@ -55,7 +55,7 @@ All six VICE-family + 800XL bundles route through a small `empty.prg` for the BA
 
 ## Controls reference pages
 
-Every emulator directory has a `controls.html` documenting its keyboard / joystick mapping. Same dark-amber DOS-flavoured style across all pages; the page-level CSS lives in `emulators/_shared/genx-controls.css`.
+Every emulator directory has a `controls.html` documenting its keyboard / joystick mapping. Same dark-amber DOS-flavoured style across all pages; the page-level CSS lives in `systems/_shared/genx-controls.css`.
 
 **Per-game instruction pages** at `gamedocs/<platform>/<key>.html` replace `controls.html` when a game has researched gameplay instructions. The `genx-controls-link.js` script reads `?game=`, `?tape=`, or `?rom=` from the URL and routes to the matching gamedocs page, falling back to `controls.html` when no game param is present (prompt/BASIC entries).
 
@@ -65,7 +65,7 @@ Every emulator's main entry HTML carries a small bottom-right `controls` link (f
 
 Same recipe each time:
 
-1. **Copy** the deployed bundle into `emulators/<name>/`. Mirror with `wget` if it's hosted, or build from source if you must. Drop the upstream `node_modules`, the inner `.git`, any `.gitignore` that excludes deploy artefacts, and any upstream `README.md` / dev tooling.
+1. **Copy** the deployed bundle into `systems/<name>/`. Mirror with `wget` if it's hosted, or build from source if you must. Drop the upstream `node_modules`, the inner `.git`, any `.gitignore` that excludes deploy artefacts, and any upstream `README.md` / dev tooling.
 2. **Strip telemetry and external runtime fetches** from the source's HTML and bundled JS/CSS *before* deploying. Each of these patterns has bitten us at least once:
    - Inline analytics (`gtag(`, `umami`, etc.) — jsbeeb and webmsx both shipped Google Analytics; removed both.
    - Framework-version checks like `fetch("https://cdn.<framework>.org/.../version.json")` — EmulatorJS does this on every bootstrap. Patched `checkForUpdates()` to a no-op `return;`.
@@ -73,7 +73,7 @@ Same recipe each time:
    - CSS web-font `@import` rules pointing at `fonts.googleapis.com` — jsbeeb's Vite-built CSS had a Lato import. Strip it; fall through to the system-font fallback unless the visual difference matters.
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy verbatim from any existing emulator page.
 4. **Write `play.html`** if the emulator needs a key-based launcher. Skip if the emulator's own page already accepts URL params (BBC, WebMSX, JSVecX patterns). The wrapper reads `?game=<key>`, fetches `games.json`, looks up `{title, rom}`, and boots the emulator with that ROM.
-5. **Bundle the ROMs** under `emulators/<name>/<roms-dir>/`. archive.org and most preservation sites don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
+5. **Bundle the ROMs** under `systems/<name>/<roms-dir>/`. archive.org and most preservation sites don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
 6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the 45-char box format (see [[Customising the Filesystem]]) with 10 titles + a PROMPT/DESKTOP entry.
 
 ## Multi-model platforms
@@ -82,7 +82,7 @@ Some platforms host multiple machines under the same vendor — ATARI has 2600 /
 
 Single-platform manufacturers (NES, INTV, CVISION, ODYSSEY2, VECTREX, COCO) sit directly under their CONSOLE or HOMECOMP parent — no manufacturer middle level.
 
-Note: Atari 400 + 800XL share **one emulator build** (`emulators/atari800/`). The menus differ only in which `?machine=` URL param their launchers pass.
+Note: Atari 400 + 800XL share **one emulator build** (`systems/atari800/`). The menus differ only in which `?machine=` URL param their launchers pass.
 
 ## Testing changes
 

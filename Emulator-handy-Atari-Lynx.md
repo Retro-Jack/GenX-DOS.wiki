@@ -34,7 +34,7 @@ A showcase set leaning on the Lynx's colour and scaling, year-sorted: California
 ## Bundle layout
 
 ```
-emulators/lynx/
+systems/lynx/
 ├── play.html            ← genxBootEJS wrapper (coreName: 'lynx', biosUrl)
 ├── controls.html
 ├── games.json
@@ -43,7 +43,7 @@ emulators/lynx/
     └── *.lnx
 ```
 
-The handy core lives once in `emulators/_shared-ejs/ejs/data/cores/handy-legacy-wasm.data`.
+The handy core lives once in `systems/_shared-ejs/ejs/data/cores/handy-legacy-wasm.data`.
 
 ## Related
 

@@ -51,7 +51,7 @@ Same shadow-then-bezel story as the rest of the bundles.
 ## Bundle layout
 
 ```
-emulators/js7800/
+systems/js7800/
 ├── play.html
 ├── js/                  ← JS7800 bundle scripts
 ├── controls.html

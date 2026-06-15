@@ -119,7 +119,7 @@ All eleven entries auto-LOAD and auto-RUN from BASIC. Total bundle size includin
 ## Bundle layout
 
 ```
-emulators/pet/
+systems/pet/
 ├── play.html          ← ~90 lines; constructs Pet2001, drives keys + cycle loop
 ├── controls.html
 ├── games.json         ← 11 entries, optional autostart override

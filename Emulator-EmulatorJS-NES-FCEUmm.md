@@ -1,6 +1,6 @@
 # EmulatorJS + FCEUmm — NES
 
-The NES bundle lives at `emulators/jsnes/`. The directory name is a legacy artefact — the bundle migrated from bfirsh/jsnes to EmulatorJS + FCEUmm a while ago. The dir was kept to avoid forcing every `fs.js` link to change. If you're looking at the directory and wondering why an EmulatorJS bundle is named `jsnes/`, that's why.
+The NES bundle lives at `systems/jsnes/`. The directory name is a legacy artefact — the bundle migrated from bfirsh/jsnes to EmulatorJS + FCEUmm a while ago. The dir was kept to avoid forcing every `fs.js` link to change. If you're looking at the directory and wondering why an EmulatorJS bundle is named `jsnes/`, that's why.
 
 ## Where we started
 
@@ -44,7 +44,7 @@ When adding new emulator-list claims to README / ATTRIBUTION / Roadmap / File-St
 ## Bundle layout
 
 ```
-emulators/jsnes/      ← name is legacy; runtime is EJS+FCEUmm
+systems/jsnes/      ← name is legacy; runtime is EJS+FCEUmm
 ├── play.html         ← B/A swap + standard EJS bootstrap
 ├── controls.html
 ├── games.json
@@ -52,7 +52,7 @@ emulators/jsnes/      ← name is legacy; runtime is EJS+FCEUmm
     └── *.nes
 ```
 
-The FCEUmm core lives at `emulators/_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`.
+The FCEUmm core lives at `systems/_shared-ejs/ejs/data/cores/fceumm-legacy-wasm.data`.
 
 ## Related
 

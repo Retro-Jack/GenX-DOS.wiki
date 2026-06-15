@@ -41,7 +41,7 @@ Browser autoplay policy prevents audio before user interaction. ElkJS's sound st
 ## Bundle layout
 
 ```
-emulators/electron/
+systems/electron/
 ├── play.html            ← minimal wrapper
 ├── elkjs.js             ← core emulator (with row-doubling display.js patch)
 ├── jquery/jquery-1.9.1.min.js

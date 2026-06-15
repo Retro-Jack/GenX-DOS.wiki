@@ -38,7 +38,7 @@ We default to `.p` where available.
 ## Bundle layout
 
 ```
-emulators/jtyone/
+systems/jtyone/
 ├── play.html
 ├── zx81_emu.js          ← JtyOne runtime
 ├── controls.html

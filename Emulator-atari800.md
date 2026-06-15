@@ -63,7 +63,7 @@ Why each flag is there:
 - `--without-opengl` — atari800's SDL+GL path calls `eglCreateContext`, which fails in emscripten and leaves the canvas black. The software SDL renderer works fine.
 - `--disable-netsio` / `--disable-riodevice` / `--disable-rserial` / `--disable-rnetwork` — these all need `clock_gettime` or a real host TTY/serial port, both of which trip emcc's strict implicit-declaration check. Nothing about them works in a browser anyway.
 - `--disable-audiorecording` / `--disable-videorecording` — strips RLE/ZMBV/WAV/ADPCM/μ-law codecs we don't need.
-- `--enable-altirra_bios` — this is the big one. It bakes Avery Lee's AltirraOS-XL 3.41 directly into the WASM. No copyrighted Atari OS ROM needs to ship alongside the bundle; the emulator falls back to AltirraOS automatically when no real ROM is found. This is also why `emulators/atari800/` has no `roms/` directory full of `.bin` files — the OS lives inside `atari800.wasm`.
+- `--enable-altirra_bios` — this is the big one. It bakes Avery Lee's AltirraOS-XL 3.41 directly into the WASM. No copyrighted Atari OS ROM needs to ship alongside the bundle; the emulator falls back to AltirraOS automatically when no real ROM is found. This is also why `systems/atari800/` has no `roms/` directory full of `.bin` files — the OS lives inside `atari800.wasm`.
 - `-sUSE_SDL=2` — pulls emscripten's SDL2 port for canvas, keyboard, and WebAudio.
 
 ## The relink step
@@ -101,7 +101,7 @@ Headless chromium screenshots of SDL2/WASM canvases look black even when frames 
 ## Bundle layout
 
 ```
-emulators/atari800/
+systems/atari800/
 ├── play.html
 ├── atari800.js
 ├── atari800.wasm        ← AltirraOS baked in here

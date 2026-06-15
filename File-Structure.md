@@ -34,7 +34,7 @@ genx-dos/
 ├── gamedocs/                per-game instruction pages
 │   └── <platform>/          one HTML file per game, named by URL param key
 │
-└── emulators/
+└── systems/
     ├── _shared/             shared CSS used by every gamedoc + controls.html (305 pages)
     │                        + corner controls-link CSS/JS
     │                        + genx-frame.css (universal play.html page reset + .err/.loading)

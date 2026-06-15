@@ -57,7 +57,7 @@ In `floooh/chips-test`'s `examples/emus/cpc.c`:
 
 (The forward declaration of `draw_status_bar` then gets `__attribute__((unused))` so the dead function doesn't trip `-Werror`.)
 
-Building it is its own small adventure: floooh has moved chips-test onto **fibs**, his Deno/TypeScript successor to fips, so there's no plain CMakeLists to point `emcc` at. The dance is — install Deno, symlink an existing emsdk in where fibs expects its own (`ln -sfn $HOME/emsdk .fibs/sdks/emsdk`), then `fibs config emsc-ninja-release` and `fibs build cpc`. The two artifacts drop into `.fibs/dist/emsc-ninja-release/` and we copy `cpc.js` + `cpc.wasm` over the bundle's. The full recipe lives in the repo at `emulators/amstradcpc/BUILDING-WASM.md`.
+Building it is its own small adventure: floooh has moved chips-test onto **fibs**, his Deno/TypeScript successor to fips, so there's no plain CMakeLists to point `emcc` at. The dance is — install Deno, symlink an existing emsdk in where fibs expects its own (`ln -sfn $HOME/emsdk .fibs/sdks/emsdk`), then `fibs config emsc-ninja-release` and `fibs build cpc`. The two artifacts drop into `.fibs/dist/emsc-ninja-release/` and we copy `cpc.js` + `cpc.wasm` over the bundle's. The full recipe lives in the repo at `systems/amstradcpc/BUILDING-WASM.md`.
 
 ## The no-game (BASIC) branch
 
@@ -80,7 +80,7 @@ When evaluating a new platform's WASM emulator:
 ## Bundle layout
 
 ```
-emulators/amstradcpc/
+systems/amstradcpc/
 ├── play.html            ← URL rewrite + PgUp/PgDn remap
 ├── cpc.js               ← tiny8bit emscripten glue (locally rebuilt)
 ├── cpc.wasm             ← emulator (locally rebuilt — overlays patched out)

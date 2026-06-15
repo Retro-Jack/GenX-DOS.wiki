@@ -1,6 +1,6 @@
 # EmulatorJS + VICE — the whole Commodore family
 
-The VICE-family bundle was the first time we leaned on [EmulatorJS](https://emulatorjs.org) as a host framework instead of integrating a standalone emulator. Six sub-systems (VIC-20, MAX, C64, C16, Plus/4, C128) share one copy of EmulatorJS and four VICE libretro cores in `emulators/_shared-ejs/`. Every gotcha listed below was paid for at least once.
+The VICE-family bundle was the first time we leaned on [EmulatorJS](https://emulatorjs.org) as a host framework instead of integrating a standalone emulator. Six sub-systems (VIC-20, MAX, C64, C16, Plus/4, C128) share one copy of EmulatorJS and four VICE libretro cores in `systems/_shared-ejs/`. Every gotcha listed below was paid for at least once.
 
 > The PET originally rode along as a seventh sub-system on `vice_xpet`, but libretro-vice ships PET with a hardcoded Business UK keyboard mapper that no `vicerc` resource can override — the symptom was `Enter` producing `P` and letters scrambled. We migrated PET out to Thomas Skibo's standalone emulator in June 2026; see [[Emulator-pet2001-Skibo]] for the full story.
 
@@ -79,7 +79,7 @@ Keyboard typing and numpad-joystick coexist because they listen on disjoint key 
 
 ## The `Esc` key trap
 
-Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro keyboard callback can see it, so a real `Esc` never reaches VICE as RUN/STOP. The fix lives at `emulators/_shared/genx-vice-softkeys.js` — three layered fallbacks:
+Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro keyboard callback can see it, so a real `Esc` never reaches VICE as RUN/STOP. The fix lives at `systems/_shared/genx-vice-softkeys.js` — three layered fallbacks:
 
 1. Scroll Lock keydown (Windows + Linux PC keyboards)
 2. Pause/Break keydown (PC keyboard backup)
@@ -143,13 +143,13 @@ One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning b
 ## Bundle layout
 
 ```
-emulators/_shared-ejs/
+systems/_shared-ejs/
 └── ejs/data/
     ├── src/         ← runtime-required, do not strip
     ├── cores/       ← 4 VICE cores + gearcoleco + FCEUmm
     └── …
 
-emulators/c64/        (and vic20, max, c16, plus4, c128)
+systems/c64/        (and vic20, max, c16, plus4, c128)
 ├── play.html         ← ~70 lines; sets EJS_* globals, injects loader.js
 ├── controls.html
 ├── games.json

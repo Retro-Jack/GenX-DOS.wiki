@@ -1,6 +1,6 @@
 # gambatte — Nintendo Game Boy / Game Boy Color
 
-The Game Boy line runs on **EmulatorJS + gambatte** (the accuracy-focused GB/GBC libretro core), the 10th bundle to share the framework at `emulators/_shared-ejs/`. It's the first entry in the new **Handheld Consoles** menu category (alongside the still-to-build Atari Lynx and Sega Game Gear).
+The Game Boy line runs on **EmulatorJS + gambatte** (the accuracy-focused GB/GBC libretro core), the 10th bundle to share the framework at `systems/_shared-ejs/`. It's the first entry in the new **Handheld Consoles** menu category (alongside the still-to-build Atari Lynx and Sega Game Gear).
 
 ## A new bezel style — the device in your hands, in class
 
@@ -45,7 +45,7 @@ A deliberate mix of GB classics and GBC colour showpieces, year-sorted: Tetris, 
 ## Bundle layout
 
 ```
-emulators/gbc/
+systems/gbc/
 ├── play.html            ← genxBootEJS wrapper (coreName: 'gb', GBC hwmode)
 ├── controls.html
 ├── games.json
@@ -53,7 +53,7 @@ emulators/gbc/
     └── *.gb / *.gbc
 ```
 
-The gambatte core lives once in `emulators/_shared-ejs/ejs/data/cores/gambatte-legacy-wasm.data`.
+The gambatte core lives once in `systems/_shared-ejs/ejs/data/cores/gambatte-legacy-wasm.data`.
 
 ## Related
 

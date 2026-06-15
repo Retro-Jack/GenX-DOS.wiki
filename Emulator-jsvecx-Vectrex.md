@@ -8,7 +8,7 @@ jsvecx ships a single-file `index.html` with the entire emulator inlined as a mi
 
 ## The URL pattern
 
-jsvecx loads via `emulators/jsvecx/index.html?rom=Commercial/<Name>_<Year>` — no separate `play.html`. Cart paths use spaces (URL-encoded `%20`) and underscores around the year (e.g. `Commercial/Star%20Castle_1983`). Mine Storm is built into the Vectrex BIOS, so there's no `?rom=` param for it.
+jsvecx loads via `systems/jsvecx/index.html?rom=Commercial/<Name>_<Year>` — no separate `play.html`. Cart paths use spaces (URL-encoded `%20`) and underscores around the year (e.g. `Commercial/Star%20Castle_1983`). Mine Storm is built into the Vectrex BIOS, so there's no `?rom=` param for it.
 
 That's where the first awkwardness came in: the `?rom=...` value would resolve via the standard controls-link resolver to `gamedocs/jsvecx/Commercial/<Name>_<Year>.html` — ugly and fragile.
 
@@ -66,7 +66,7 @@ When this bundle came in (07/06/2026), the orphan-prune pass removed `rtm/`, `se
 ## Bundle layout
 
 ```
-emulators/jsvecx/
+systems/jsvecx/
 ├── index.html          ← upstream entry, with our #menu-hider CSS appended
 ├── js/rtm.js
 ├── css/rtm.css

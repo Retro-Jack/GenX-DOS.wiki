@@ -28,7 +28,7 @@ WebMSX manages its own canvas sizing inside the page. The bezel work for this bu
 ## Bundle layout
 
 ```
-emulators/webmsx/
+systems/webmsx/
 ├── index.html           ← upstream entry, edited (GA + donate scrubbed)
 ├── cache.manifest       ← PWA cache manifest
 ├── manifest.webapp      ← PWA manifest

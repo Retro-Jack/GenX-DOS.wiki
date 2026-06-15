@@ -34,7 +34,7 @@ Result: just the text display, scaled to 4:3.
 ## Bundle layout
 
 ```
-emulators/apple1/
+systems/apple1/
 ├── play.html         ← chrome hider + tape loader
 ├── controls.html     ← Woz Monitor / Integer BASIC reference
 ├── apple1.js         ← upstream entry

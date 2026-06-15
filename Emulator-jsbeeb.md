@@ -23,7 +23,7 @@ There are two `.bat` launchers — `bbc.bat` and `master.bat` — pointing at di
 ## Bundle layout
 
 ```
-emulators/jsbeeb/
+systems/jsbeeb/
 ├── dist/
 │   ├── index.html              ← jsbeeb entry, used directly
 │   ├── assets/                 ← Vite-built bundle (this is most of jsbeeb)

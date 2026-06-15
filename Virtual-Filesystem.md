@@ -74,7 +74,7 @@ How a user gets from the prompt to a game (NES example):
 1   → cd emulators / menu        (EMULATOR LAUNCHER → CONSOLE / HOMECOMP)
 2   → cd console / menu          (CONSOLE SYSTEMS)
 2   → cd nes / menu              (NES GAMES — auto-cd into games)
-3   → contra                     (opens emulators/jsnes/play.html?game=contra)
+3   → contra                     (opens systems/jsnes/play.html?game=contra)
 0   → cd .. / cd .. / menu       (back to CONSOLE menu)
 ```
 
@@ -92,7 +92,7 @@ Game `.bat` files use `link:`. `menu.bat` and numbered launchers use `data:`.
 
 ## The no-`.html`-files rule
 
-The virtual filesystem only lists `.bat` files — game launchers, menu scripts, and the numbered shortcuts that route between them. Auxiliary HTML pages (each emulator's `controls.html`, future bezels, etc.) live on disk under `emulators/<name>/` but are reached from inside the emulator's entry HTML via a corner link, not from the DOS prompt.
+The virtual filesystem only lists `.bat` files — game launchers, menu scripts, and the numbered shortcuts that route between them. Auxiliary HTML pages (each emulator's `controls.html`, future bezels, etc.) live on disk under `systems/<name>/` but are reached from inside the emulator's entry HTML via a corner link, not from the DOS prompt.
 
 This is period-correct: a DOS user typing `dir` shouldn't see `.html`.
 

@@ -61,7 +61,7 @@ Filenames don't follow a single pattern. Some are slugified (`alpiner.rpk`, `par
 
 ## URL pattern
 
-`?game=<key>` is read directly by `play.html` and never rewritten, so the key is still in the URL when the deferred `genx-controls-link.js` runs and resolves `gamedocs/js99er/<key>.html` cleanly. Cart files live at `emulators/js99er/carts/<key>.rpk` — rename on download to match the key.
+`?game=<key>` is read directly by `play.html` and never rewritten, so the key is still in the URL when the deferred `genx-controls-link.js` runs and resolves `gamedocs/js99er/<key>.html` cleanly. Cart files live at `systems/js99er/carts/<key>.rpk` — rename on download to match the key.
 
 ## What we kept vs stripped
 
@@ -81,7 +81,7 @@ When we added this bundle we ran the standard orphan-prune pass and pruned 11 fi
 ## Bundle layout
 
 ```
-emulators/js99er/
+systems/js99er/
 ├── play.html
 ├── controls.html
 ├── games.json
