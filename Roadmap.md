@@ -14,7 +14,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 
 ---
 
-## ✅ Shipped (19 emulator engines, 31 sub-systems)
+## ✅ Shipped (18 emulator engines, 31 sub-systems)
 
 | Category | Platform | Year | Dir | Engine | Notes |
 |----------|----------|------|-----|--------|-------|
@@ -24,7 +24,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | Console | ColecoVision | 1982 | `coleco/` | EmulatorJS + gearcoleco | RetroPad → numpad keypad remap |
 | Console | Vectrex | 1982 | `jsvecx/` | DrSnuggles/jsvecx | Mine Storm in BASIC slot |
 | Console | NES | 1983 | `jsnes/` | EmulatorJS + FCEUmm libretro | dir name predates migration |
-| Console | Atari 7800 | 1986 | `js7800/` | raz0red/JS7800 | |
+| Console | Atari 7800 | 1986 | `js7800/` | EmulatorJS + ProSystem | migrated from JS7800 for the bezel |
 | Apple | Apple I | 1976 | `apple1/` | scullin/apple1js | 10 tapes (Integer BASIC + 6502 asm) |
 | Apple | Apple ][+ | 1977 | `apple2/` | whscullin/apple2js (webpack) | URL rewrite `?game=` → `?disk=` |
 | Acorn | BBC Micro | 1981 | `jsbeeb/` | mattgodbolt/jsbeeb | |
@@ -52,7 +52,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 
 **Shared infrastructure:**
 - `_shared/` — controls.css, frame.css, NumLock JS, VICE softkeys, gamedocs link JS
-- `_shared-ejs/` — one EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx cores (12 bundles share; ~25 MB saved vs per-bundle copies)
+- `_shared-ejs/` — one EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores (13 bundles share; ~25 MB saved vs per-bundle copies)
 
 See [[Emulators]] for the per-platform integration stories.
 
@@ -102,5 +102,5 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 - **C128 indie dates** — 4 of 7 homebrews (Phazer, Rockfall 128, Wumpus 2.0, World at War) have no internal version stamp anywhere; fall back to zimmers.net file mtimes (one definitive, one fuzzy).
 - **MAX Multimax-extracted carts** — 7 games extracted from the MultiMax EasyFlash compilation ([CSDb release 210760](https://csdb.dk/release/?id=210760)). Remaining unknown banks (Sea Wolf, Le Mans, Avenger, etc.) lack identifiable strings; would need empirical VICE testing or menu-table decode to extract.
 - **PET: 3 games skipped** — Microchess 2.0, 3D Star Trek, Cosmiads load at non-standard addresses VICE doesn't autostart. Recoverable with manual cleanup.
-- **CRT 4:3 bezels** — seven wired as of 13/06/2026: `PC.png` (DOS prompt, 09/06), `Acorn.png` (Electron, 10/06), `Pet.png` (PET, 10/06), `Amstrad.png` (CPC, 10/06), `80s.png` (Atari 400/800, 11/06), `70s.png` (Atari 2600 / Stella, 12/06 — the **first bezel on an EmulatorJS bundle**), and `Commodore.png` (the 1084S, across the whole VICE family — `c64`/`c128`/`c16`/`plus4`/`vic20`/`max`, one monitor + one hole, 13/06). The core recipe is a layered stack inside `.bezel-wrap` — black backdrop behind, canvas in the middle, the transparent-hole PNG on top — but the canvas-fill method varies by engine: the PC bezel uses non-uniform `transform: scale` on the canvas; the atari800 bezel tells the emulator itself to fill via `-stretch full -fit-screen both -image-aspect none` (its integer scaling made a CSS scale quantised and viewport-fragile); the **EJS bundles** put the EJS player (`#game`) in the hole and stretch the canvas to fill — Stella uses `#game canvas { height: 100% !important; transform: translateX(-18px) scale(0.85) }` and the VICE family (all six, C128 included) uses `#game canvas { height: 100% !important; transform: scale(1.01) }`. The other three PNGs (`Apple/Sinclair/Vectrex`) remain staging at `systems/_shared/bezels/`. Source-verification note: the maintainer has adopted a no-graphic-provenance-tracking policy for bezels/wallpapers/textures, so wired bezels no longer carry per-image credit comments (the earlier PC/Acorn/Pet "open an issue" comments predate that policy; `Amstrad.png` keeps a real CC-BY-SA credit because it is genuinely source-cleared).
+- **CRT 4:3 bezels** — every platform is now bezeled (completed 16/06/2026). The first seven wired by 13/06/2026: `PC.png` (DOS prompt, 09/06), `Acorn.png` (Electron, 10/06), `Pet.png` (PET, 10/06), `Amstrad.png` (CPC, 10/06), `80s.png` (Atari 400/800, 11/06), `70s.png` (Atari 2600 / Stella, 12/06 — the **first bezel on an EmulatorJS bundle**), and `Commodore.png` (the 1084S, across the whole VICE family — `c64`/`c128`/`c16`/`plus4`/`vic20`/`max`, one monitor + one hole, 13/06). The core recipe is a layered stack inside `.bezel-wrap` — black backdrop behind, canvas in the middle, the transparent-hole PNG on top — but the canvas-fill method varies by engine: the PC bezel uses non-uniform `transform: scale` on the canvas; the atari800 bezel tells the emulator itself to fill via `-stretch full -fit-screen both -image-aspect none` (its integer scaling made a CSS scale quantised and viewport-fragile); the **EJS bundles** put the EJS player (`#game`) in the hole and stretch the canvas to fill — Stella uses `#game canvas { height: 100% !important; transform: translateX(-18px) scale(0.85) }` and the VICE family (all six, C128 included) uses `#game canvas { height: 100% !important; transform: scale(1.01) }`. The rest were wired through 16/06/2026: `Apple.png` (Apple ][/I), `Vectrex.png` (jsvecx), the keyed `nes.png` (NES), `70s.png` reused for ColecoVision / Intellivision / Odyssey², `80s.png` for the Atari 7800, and `Sinclair.png` for the MSX, CoCo and TI-99/4A — so every platform now sits in a bezel. Source-verification note: the maintainer has adopted a no-graphic-provenance-tracking policy for bezels/wallpapers/textures, so wired bezels no longer carry per-image credit comments (the earlier PC/Acorn/Pet "open an issue" comments predate that policy; `Amstrad.png` keeps a real CC-BY-SA credit because it is genuinely source-cleared).
 - **Sitewide 70s wallpaper** — ✅ landed 09/06/2026. `systems/_shared/textures/70s-bg.png` (seamless arrow-arch pattern) tiled at 220 px via the shared body rule. Suppressed on per-platform `controls.html` pages via a `body.controls-page` opt-out.

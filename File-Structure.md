@@ -42,17 +42,17 @@ genx-dos/
     │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
-    │                        + bezels/   PNG monitor frames (PC/Acorn/Pet/Amstrad/80s/70s/Commodore wired; 3 others staging)
+    │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx cores
-    │                        (12 bundles share; saves ~25 MB vs per-bundle copies)
+    │                        (13 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
     ├── apple2/              Apple ][+          (copied from whscullin/apple2js)
     ├── jsbeeb/              BBC Micro + Master 128 (copied from mattgodbolt/jsbeeb)
     ├── electron/            Acorn Electron     (copied from dmcoles/elkjs)
     ├── jsnes/               NES                (EmulatorJS + FCEUmm libretro core)
     ├── stella/              Atari 2600         (EmulatorJS + Stella, stella2014 core)
-    ├── js7800/              Atari 7800         (copied from raz0red/JS7800)
+    ├── js7800/              Atari 7800         (EmulatorJS + ProSystem, shared _shared-ejs/)
     ├── webmsx/              MSX/MSX2           (mirror of ppeccin/WebMSX)
     ├── jsvecx/              Vectrex            (copied from DrSnuggles/jsvecx)
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
@@ -85,8 +85,8 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `apple2/` | apple2js webpack dist | `play.html` (rewrites `?game=` → apple2js `?disk=`) | `json/disks/*.json` |
 | `jsnes/`  | EmulatorJS + FCEUmm libretro core | `play.html` (`?game=<key>`) | `roms/*.nes` |
 | `stella/` | EmulatorJS (shared `_shared-ejs/`) | `play.html` | `roms/*.a26` |
-| `js7800/` | `js/js7800.min.js` + `js/bupboop.wasm` | `play.html` | `roms/*.a78` |
-| `webmsx/` | single 5 MB `index.html` (engine + UI + BIOSes inlined) | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
+| `js7800/` | EmulatorJS (shared `_shared-ejs/`) | `play.html` | `roms/*.a78` |
+| `webmsx/` | stock `wmsx.js` engine + our wrapper `index.html` | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | single-file minified `index.html` | `index.html?rom=…` (URL-driven) | `Commercial/*.bin` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p` |

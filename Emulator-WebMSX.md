@@ -1,44 +1,51 @@
 # WebMSX — MSX
 
-WebMSX is Paulo Peccin's MSX emulator. The integration was straightforward in the sense that WebMSX is a polished web app already; complicated in the sense that "polished web app" meant pulling out a lot of analytics, donation prompts, and PWA wiring.
+WebMSX is Paulo Peccin's MSX emulator (MIT). It covers MSX, MSX2, MSX2+, MSX turbo R. We shipped it twice: an early all-in-one integration that proved fragile, then a clean rebuild (16/06/2026) that's the current bundle.
 
-## Where we started
+## Why we rebuilt it
 
-[WebMSX](https://github.com/ppeccin/webmsx) is MIT-licensed and covers MSX, MSX2, MSX2+, MSX turbo R. The bundle is single-file (one ~5 MB `index.html` with everything inline), plus image and game-cart directories alongside.
+The first integration edited the upstream single-file `index.html` directly — stripping Google Analytics, neutering the donation modal, keeping the PWA wiring — all inside one ~5 MB file with the engine inlined. Editing a minified all-in-one is exactly as brittle as it sounds: an injected closing `</script>` tag once leaked into the inlined engine and broke the whole page.
 
-## The cleanup work
+The rebuild splits engine from wrapper:
 
-Pulling WebMSX in cleanly meant editing the upstream `index.html`:
+- **`wmsx.js`** — the stock WebMSX 6.0 *embedded* build, ~5 MB, **never edited**. Because we don't touch it, there's nothing to re-scrub on an upstream re-sync and no risk of breaking the engine with a stray edit.
+- **`index.html`** — *our* wrapper. It sets the WebMSX config object, loads `wmsx.js`, then adds the GenX controls link as a normal element *after* the engine (so no `</script>` can leak in).
 
-- **Strip Google Analytics.** Marked with a `/* GA stripped for self-host */` comment so future re-syncs of upstream know what to remove.
-- **Neuter the donation prompt.** The upstream `donate()` function pops a modal asking for PayPal donations to Paulo. Replaced with a stub that does nothing (kept as a function so any handler that references it doesn't throw).
-- **Keep the PWA manifest and cache manifest.** WebMSX is built to work as an installed PWA; the manifest works fine when self-hosted, no harm leaving it in.
-- **Keep the fullscreen CSS setup.** It's how WebMSX styles its canvas inside its own page; removing it would break the layout we depend on.
+## The wrapper config
+
+WebMSX reads URL params when `ALLOW_URL_PARAMETERS` is on, so the menu's `?ROM=` / `?M=` / `?ANY=` map straight to the engine's own abbreviations (`ROM`→`CARTRIDGE1_URL`, `M`→`MACHINE`, `ANY`→`AUTODETECT_URL`). The extra `?game=` param is ignored by the engine and consumed by `genx-controls-link.js`.
+
+```js
+window.WMSX = {
+  SCREEN_ELEMENT_ID: 'wmsx-screen',
+  ALLOW_URL_PARAMETERS: true,
+  SCREEN_CONTROL_BAR: 0          // 0 = auto-hide on hover
+};
+```
+
+The WebMSX control bar (`#wmsx-bar`) is hidden site-wide — GenX bundles don't show emulator chrome.
+
+## The CRT bezel
+
+WebMSX (`SCREEN_RESIZE_DISABLED: false`) sizes `#wmsx-screen-canvas` to fit its container, so the MSX takes the shared **`Sinclair.png`** vintage-TV bezel like the Spectrum/CoCo: `#wmsx` is pinned into the screen hole and the canvas is forced to fill it (`transform: translate(8px, -10px) scale(0.842)`). No barrel/fisheye — the MSX picture reads better flat.
 
 ## Cart loading
 
-WebMSX accepts `?ROM=<url>` and `?CARTRIDGE1=<url>` URL params. Our menu links pass these directly. No URL rewrite needed.
-
-The MSX cart format is varied (Konami, Konami-SCC, ASCII8, ASCII16, mapped vs flat) and WebMSX handles auto-detection in most cases. For carts that need a specific mapper hint, the URL param takes a `&FORCE_*` flag.
-
-## Layout
-
-WebMSX manages its own canvas sizing inside the page. The bezel work for this bundle will need to defer to whatever the WebMSX fullscreen CSS picks, rather than forcing a 4:3 viewport from outside.
+Carts auto-load by URL — every MSX game in this build is a cartridge that boots straight to play (no disk titles). The menu links pass `?ROM=games/<sub>/<name>.zip[&M=MSX1]`.
 
 ## Bundle layout
 
 ```
 systems/webmsx/
-├── index.html           ← upstream entry, edited (GA + donate scrubbed)
-├── cache.manifest       ← PWA cache manifest
-├── manifest.webapp      ← PWA manifest
+├── wmsx.js              ← stock WebMSX 6.0 embedded engine (never edited)
+├── index.html           ← OUR wrapper (config + engine + controls link)
 ├── controls.html
-├── images/              ← logo, icons (referenced by manifest)
 └── games/
-    └── *.rom / *.mx2 / *.dsk
+    ├── msx1/*.zip
+    └── msx2/*.zip
 ```
 
 ## Related
 
-- [[Emulator-Stella]] — same author, sibling emulator
+- [[Emulator-XRoar-CoCo]] — same `Sinclair.png` bezel
 - [[Emulators]] — index

@@ -84,5 +84,5 @@ The Stella core itself lives once in `systems/_shared-ejs/ejs/data/cores/stella2
 
 - [[Emulator-EmulatorJS-NES-FCEUmm]] — sibling EJS bundle
 - [[Emulator-gearcoleco-ColecoVision]] — sibling EJS bundle
-- [[Emulator-JS7800]] — sibling Atari machine
+- [[Emulator-EmulatorJS-7800-ProSystem]] — sibling Atari console (same Javatari/JS7800 → EmulatorJS migration)
 - [[Emulators]] — index
