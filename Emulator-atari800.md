@@ -80,6 +80,8 @@ emcc -O2 -sUSE_SDL=2 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB \
 
 `-sASYNCIFY` is non-optional. atari800's `for(;;)` main loop in `sdl/main.c` would hang the browser without it. ASYNCIFY suspends and resumes at `SDL_Delay` so the page can paint between frames.
 
+This is the verbatim relink from the fork's `build-wasm.sh` — note there's **no `-sEXPORTED_FUNCTIONS` list**: the `gx_state_*` / `gx_request_*` save-state entry points (see the section above) export themselves via `EMSCRIPTEN_KEEPALIVE` in `src/atari.c`, so they survive DCE without being named here. And `FS` is in `-sEXPORTED_RUNTIME_METHODS` for double duty — `play.html`'s `preRun` uses it to preload the ROM, and the save-state adapter uses it to read/write the MEMFS `/gx-state.a8s` snapshot file.
+
 Output: `atari800.js` (186 KB) + `atari800.wasm` (1.7 MB). The default emcc shell HTML gets thrown away — `play.html` replaces it.
 
 ## Save / load state — and the ASYNCIFY trap
