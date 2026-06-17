@@ -40,7 +40,7 @@ Final link flags:
 -s USE_SDL=2
 -s MODULARIZE=1
 -s EXPORT_NAME=createO2EM
--s EXPORTED_RUNTIME_METHODS=FS,callMain
+-s EXPORTED_RUNTIME_METHODS=FS,callMain,HEAPU8
 -s INITIAL_MEMORY=33554432
 -s ALLOW_MEMORY_GROWTH=1
 ```
@@ -61,6 +61,23 @@ Two gotchas in the frontend code:
 
 `play.html` uses the shared `genxLoadGame()` from `_shared/genx-game-loader.js` (the same helper Intellivision, CPC, and apple2 use). It fetches `o2rom.bin` + the chosen cart in parallel, queues them as `preRun` writes (`/o2rom.bin` and `/game.bin` in MEMFS), then calls `createO2EM(Module)` to start the runtime. The frontend opens both via standard `fopen`.
 
+## Save / load state — exposing `retro_serialize`
+
+The Odyssey² was, briefly, the one platform we'd written off as un-save-stateable — then realised the fix was ours to make. Every libretro core implements `retro_serialize` / `retro_unserialize`, and o2em is no exception (they wrap `savestate_to_mem` / `savestate_size`). The catch: **our `frontend.c` never called them**, so with `STATIC_LINKING` the linker dead-code-eliminated them — `o2em.wasm` had no `retro_serialize` symbol at all.
+
+Since we own the frontend, the feature was a rebuild away. `frontend.c` gained four `EMSCRIPTEN_KEEPALIVE` wrappers:
+
+```c
+int gx_state_save(void);      // retro_serialize into gx_buf → returns HEAP ptr
+int gx_state_size(void);      // length of the last save
+int gx_state_buffer(int n);   // realloc gx_buf to n, return ptr for JS to fill
+int gx_state_load(int n);     // retro_unserialize from gx_buf
+```
+
+The serialized blob is owned by a static `gx_buf` in C, so JS never needs `_malloc`/`_free` exported — it just reads/writes `HEAPU8` at the returned pointer. **One gotcha that cost a rebuild:** `HEAPU8` isn't on the Module unless it's in `EXPORTED_RUNTIME_METHODS`. Without it the adapter's `ready()` check fails silently and no buttons ever appear — easy to miss because nothing errors. (That's why the flag list above reads `FS,callMain,HEAPU8`.)
+
+`play.html` captures the instance from `createO2EM(Module).then(m => …)` and registers a `GenXStateAdapter` (`getState` = `_gx_state_save` → slice `HEAPU8`; `setState` = `_gx_state_buffer` → fill → `_gx_state_load`), which `_shared/genx-savestate-std.js` turns into the bottom-left **save** / **load** buttons. This is the reusable pattern for any libretro-core-on-custom-frontend bundle.
+
 ## BIOS
 
 `o2rom.bin`, 1024 bytes, MD5 `562d5ebf9e030a40d6fabfc2f33139fd`. Sourced from the BizHawk firmware archive on archive.org. Bundled under the same emulator-only-use precedent as the ColecoVision and Intellivision BIOSes. G7400/C52/JOPAC variants exist in the same archive (`O2_G7400_bios.bin`, `O2_PhillipsC52.bin`) if multi-region support is wanted later.
@@ -72,15 +89,16 @@ systems/odyssey2/
 ├── play.html
 ├── games.json
 ├── build.sh           ← reproducible build recipe
-├── frontend.c         ← ~200 LOC SDL2 frontend
+├── frontend.c         ← ~240 LOC SDL2 frontend (+ gx_state_* wrappers)
+├── controls.html      ← keyboard reference (added 17/06/2026)
 ├── o2em.js            ← emscripten glue
-├── o2em.wasm          ← 840 KB
+├── o2em.wasm          ← 860 KB
 ├── o2rom.bin          ← BIOS, 1 KB
 └── games/
     └── *.bin          ← 10 cart images, ~36 KB total
 ```
 
-Unlike the rest of the bundles this one ships without a `controls.html` — every launch in fs.js goes through `?game=<key>`, so the corner link always resolves to the gamedocs page instead of a per-platform keyboard reference.
+It now ships a `controls.html` like the rest of the bundles (added 17/06/2026, completing the set). When a launch carries `?game=<key>` the corner link resolves to the gamedocs page; the controls page is the fallback for a keyless launch.
 
 Total bundle ~1.05 MB. Comparable to Intellivision.
 

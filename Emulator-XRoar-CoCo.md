@@ -81,6 +81,10 @@ chromium --headless --no-sandbox --enable-logging=stderr \
 
 If the log shows valid CRC32 lines and the expected machine banner (`[part:coco] Tandy | Colour Computer`), it'll render. Headless can't verify pixels without a GPU, but a clean boot log is a strong proxy.
 
+## Save / load state
+
+XRoar exports `Module._write_snapshot(filename)`, which writes a full-machine `.sna` to the emscripten FS. The adapter cwraps it, writes to `/gx-state.sna`, and reads the bytes straight back out with `Module.FS.readFile()` — that `Uint8Array` is the state. Restore is the mirror: write the bytes to the FS, then call `wasm_load_file('/gx-state.sna', 0, 0)` — the **same** cwrapped loader `play.html` already uses to load games (XRoar auto-detects the `.sna` and restores the machine). So no new core surface was needed; the existing load path does the heavy lifting. `_shared/genx-savestate-std.js` draws the buttons.
+
 ## Bundle layout
 
 ```

@@ -25,6 +25,10 @@ Pure HTML + JavaScript. No build step, no frameworks, no dependencies.
 
 Every visible character is its own `<div>`, styled with a CSS background-position into a 12×12 CP437 sprite sheet. The virtual filesystem is a JS object tree in `prompt/javascript/fs.js`. When the user types `dir`, the prompt walks that tree and renders the result through the sprite font.
 
+## Save / load state
+
+Most bundles carry **save** / **load** buttons (bottom-left) — an instant in-browser snapshot of the running machine, held in memory and mirrored to `localStorage` so it survives a reload. The 13 EmulatorJS bundles drive the libretro cores' state API via `_shared/genx-savestate.js`; the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, CoCo and the Odyssey² — register a per-bundle `GenXStateAdapter` that `_shared/genx-savestate-std.js` wires to the same buttons. Each engine reaches it differently (`processor.snapshotState()`, `WMSX.room.machine.saveState()`, XRoar's `write_snapshot`, the o2em `retro_serialize` rebuild…), documented per page. The engines with no reachable state API (Apple, Electron, Spectrum, ZX81, Atari 8-bit, Amstrad, Vectrex, PET) have no buttons.
+
 ## The scope rule: 8-bit feel
 
 Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.) Intellivision (CP1610, 16-bit ALU) is in because it plays like an 8-bit-era console. The 8-bit-feel handhelds — Game Boy / GBC, Game Gear, Lynx — are in even where they run into the late 90s (a colour GBC game from 2002 still feels 8-bit). Sega Genesis (1988) is out: it defined the 16-bit look-and-sound leap, even though the calendar year overlaps.

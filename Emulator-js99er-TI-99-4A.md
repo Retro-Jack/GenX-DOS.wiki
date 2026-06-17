@@ -78,6 +78,10 @@ The F18A is an enhanced VDP — a community-developed FPGA replacement for the o
 
 When we added this bundle we ran the standard orphan-prune pass and pruned 11 files (~200 KB) that `play.html` doesn't load: `emu/ams.js`, `emu/googledrive.js`, `lib/audioBufferToWav.js`, `lib/bootstrap*.min.js` (4 variants), `lib/fileSaver.js`, `lib/imageMapResizer.js`, `lib/zip/mime-types.js`, `lib/zip/zip-fs.js`. **Kept `lib/zip/inflate.js`** — it's the worker for the `.rpk` pipeline. AMS + GoogleDrive were safe to delete because `settings` disables both at boot (constructors never instantiated).
 
+## Save / load state
+
+js99er's `TI994A` instance exposes `getState()` (a JSON-serializable snapshot) / `restoreState()`, so `play.html` exposes the instance and registers a `GenXStateAdapter` around them; `_shared/genx-savestate-std.js` draws the bottom-left **save** / **load** buttons. **The gotcha that drove the shared core's design:** `memory.getState()` returns `this.ram` *by reference*, so a naive saved slot keeps mutating with the running machine (load looked like a no-op). The std core therefore deep-clones state on both save and load — `structuredClone` in memory, typed-array-tagged JSON for `localStorage`.
+
 ## Bundle layout
 
 ```

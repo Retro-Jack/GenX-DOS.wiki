@@ -23,7 +23,11 @@ window.WMSX = {
 };
 ```
 
-The WebMSX control bar (`#wmsx-bar`) is hidden site-wide — GenX bundles don't show emulator chrome.
+The WebMSX control bar (`#wmsx-bar`) is hidden site-wide — GenX bundles don't show emulator chrome. WebMSX also pops **on-screen OSD toasts** ("AUTO: NTSC 60Hz", media/state notices); chasing the monitor's `showOSD` through `WMSX.room.screen` is a dead end, but the toasts turn out to be a plain **DOM overlay `#wmsx-osd`**, so a one-line `#wmsx-osd { display: none !important }` kills them cleanly — no timing games.
+
+## Save / load state
+
+WebMSX exposes the running machine as `WMSX.room.machine`, with `saveState(true)` / `loadState(state)` — the same complete state API its netplay uses. The wrapper registers a `GenXStateAdapter` around those two calls and `_shared/genx-savestate-std.js` turns it into the bottom-left **save** / **load** buttons. The state is a plain object graph (typed arrays included), so the shared core's `structuredClone` + typed-array-tagged JSON handle the in-memory slot and the `localStorage` mirror.
 
 ## The CRT bezel
 

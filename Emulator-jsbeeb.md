@@ -20,6 +20,10 @@ The teletext blob is the only one that would meaningfully shrink the bundle if r
 
 There are two `.bat` launchers — `bbc.bat` and `master.bat` — pointing at different `?model=` URL params on the same `play.html`. jsbeeb's model picker takes either; our wrapper is identical.
 
+## Save / load state
+
+jsbeeb exposes the running machine as `window.processor`, and its own rewind feature uses `processor.snapshotState()` / `restoreState()` — a complete machine snapshot. We ride that exact API: the adapter (injected into the Vite `dist/index.html` alongside the other genx links) registers `getState`/`setState` around those two calls, and `_shared/genx-savestate-std.js` draws the bottom-left **save** / **load** buttons. Because it's a full snapshot it works mid-game in titles with no save of their own — **Elite** being the obvious one.
+
 ## Bundle layout
 
 ```
