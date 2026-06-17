@@ -59,6 +59,21 @@ In `floooh/chips-test`'s `examples/emus/cpc.c`:
 
 Building it is its own small adventure: floooh has moved chips-test onto **fibs**, his Deno/TypeScript successor to fips, so there's no plain CMakeLists to point `emcc` at. The dance is — install Deno, symlink an existing emsdk in where fibs expects its own (`ln -sfn $HOME/emsdk .fibs/sdks/emsdk`), then `fibs config emsc-ninja-release` and `fibs build cpc`. The two artifacts drop into `.fibs/dist/emsc-ninja-release/` and we copy `cpc.js` + `cpc.wasm` over the bundle's. The full recipe lives in the repo at `systems/cpc/BUILDING-WASM.md`.
 
+## Save / load state — exporting the chips snapshot
+
+chips already has the hard part done: `cpc_save_snapshot(sys, dst)` and `cpc_load_snapshot(sys, version, src)` (declared in `chips/systems/cpc.h`) take a full machine snapshot as a self-contained `cpc_t` struct copy. The stock build just never exported them. Since we already rebuild the WASM for the overlay removal, exposing them was cheap — `examples/emus/cpc.c` (right after the `} state;` global) gets four `EMSCRIPTEN_KEEPALIVE` wrappers around a static `cpc_t gx_snap`:
+
+```c
+EMSCRIPTEN_KEEPALIVE int   gx_state_size(void) { return (int)sizeof(cpc_t); }
+EMSCRIPTEN_KEEPALIVE void* gx_state_ptr(void)  { return (void*)&gx_snap; }
+EMSCRIPTEN_KEEPALIVE int   gx_state_save(void) { cpc_save_snapshot(&state.cpc, &gx_snap); return (int)sizeof(cpc_t); }
+EMSCRIPTEN_KEEPALIVE int   gx_state_load(void) { return cpc_load_snapshot(&state.cpc, CPC_SNAPSHOT_VERSION, &gx_snap) ? 1 : 0; }
+```
+
+The key contrast with [[Emulator-atari800]]: the chips snapshot is a plain struct copy with **no `emscripten_sleep`** anywhere in it, so there's no ASYNCIFY clash — the adapter calls `gx_state_save`/`load` straight from the button, no frame-loop deferral. `play.html`'s `GenXStateAdapter` is synchronous: `getState` = `_gx_state_save()` size + `HEAPU8.slice(_gx_state_ptr(), +n)`; `setState` = `HEAPU8.set(bytes, ptr)` + `_gx_state_load()`.
+
+**The HEAPU8 gotcha (same one o2em hit):** the stock fibs `emscripten.ts` sets no `EXPORTED_RUNTIME_METHODS` *and* `NO_FILESYSTEM=1`, so `Module.HEAPU8` doesn't exist and there's no MEMFS file fallback either. The fix is one line added to the imported `fibs-extras/emscripten.ts` `build()` hook — `-sEXPORTED_RUNTIME_METHODS=['HEAPU8','ccall','cwrap']` — then re-run `config` before `build` so it's baked into the ninja files. (The build sets `INITIAL_MEMORY=32MB` with growth, so `Module.HEAPU8` could go stale after a memory grow, but the CPC's footprint never triggers one.)
+
 ## The no-game (BASIC) branch
 
 If no `?game=` URL param, skip `genxLoadGame()` (which fails on missing key by design), set `document.title = 'Amstrad CPC'`, clear the search via `history.replaceState(null, '', location.pathname)`, and let `cpc.js` init with empty sokol_args. The WASM defaults to CPC 6128 + Locomotive BASIC. User gets `Ready` and a blinking cursor.
@@ -83,7 +98,7 @@ When evaluating a new platform's WASM emulator:
 systems/cpc/
 ├── play.html            ← URL rewrite + PgUp/PgDn remap
 ├── cpc.js               ← tiny8bit emscripten glue (locally rebuilt)
-├── cpc.wasm             ← emulator (locally rebuilt — overlays patched out)
+├── cpc.wasm             ← emulator (locally rebuilt — overlays patched out + gx_state_* save-state)
 ├── BUILDING-WASM.md     ← rebuild recipe (source patch + fibs build)
 ├── controls.html
 ├── games.json

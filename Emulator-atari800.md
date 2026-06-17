@@ -82,6 +82,25 @@ emcc -O2 -sUSE_SDL=2 -sASYNCIFY -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=64MB \
 
 Output: `atari800.js` (186 KB) + `atari800.wasm` (1.7 MB). The default emcc shell HTML gets thrown away — `play.html` replaces it.
 
+## Save / load state — and the ASYNCIFY trap
+
+atari800 has a real save-state system in C (`StateSav_SaveAtariState` / `StateSav_ReadAtariState`, file-based), so the fork's `build-wasm.sh` exports `gx_state_*` `EMSCRIPTEN_KEEPALIVE` wrappers around it. The catch is the same `-sASYNCIFY` that keeps the main loop alive in the first place.
+
+The naïve version — a button that calls `StateSav_ReadAtariState` directly — corrupts the wasm heap instantly (`memory access out of bounds` flood). Here's why: `StateSav` reaches `emscripten_sleep` (machine reinit on load), so it's an asyncify operation. But the `for(;;)` main loop is *already* a suspended asyncify operation. Calling a second one from a JS event handler while the first is mid-suspend means two concurrent unwinds sharing one asyncify stack — they stomp each other.
+
+The fix is to **defer the work onto the main loop's own asyncify context** instead of starting a competing one. JS never calls `StateSav` directly; it only sets a flag:
+
+```c
+// in sdl/main.c's for(;;) loop, each frame:
+gx_state_poll();   // runs the actual StateSav_* iff a request flag is set
+```
+
+- `gx_request_save()` / `gx_request_load()` — set a flag, no sleep, return immediately (safe from a button).
+- `gx_state_poll()` — called once per frame from the main loop, *on the loop's asyncify stack*, so the nested `emscripten_sleep` inside `StateSav` is safe. It runs the real save/load and writes a status code.
+- `gx_state_status()` — JS polls this; `0` busy, `1` ok, `-1` fail.
+
+The state itself moves through a MEMFS file (`/gx-state.a8s`) that JS reads/writes with `Module.FS`. Because the round-trip is asynchronous, `play.html`'s `GenXStateAdapter` is **async** (`getState`/`setState` return Promises that resolve when `gx_state_status` flips) — `_shared/genx-savestate-std.js` `await`s the adapter, which is a no-op for the synchronous engines. Any blocking-ASYNCIFY-main-loop emulator needs this deferral pattern, not a direct call. (Contrast [[Emulator-tiny8bit-CPC]], whose chips snapshot has no `emscripten_sleep` and so calls straight from the button.)
+
 ## The `play.html` contract
 
 `play.html` sets up `window.Module` *before* injecting `atari800.js`:
