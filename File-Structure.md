@@ -58,6 +58,7 @@ genx-dos/
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
     ├── jtyone/              Sinclair ZX81      (copied from JtyOne)
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
+    ├── trs80/               Tandy TRS-80 Model I (sdltrs, built from source to WASM)
     ├── js99er/              TI-99/4A           (copied from Rasmus-M/js99er — vanilla-JS build)
     ├── atari800/            Atari 400 + 800XL  (built from source to WASM)
     ├── pet/                 Commodore PET      (Thomas Skibo's pet2001 — vanilla JS)
@@ -91,6 +92,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p` |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
+| `trs80/` | `sdltrs.js` + `sdltrs.wasm` (Level II ROM embedded) | `play.html` | `games/*.cmd` |
 | `js99er/` | vanilla-JS modules + `lib/` (jQuery + zip.js) | `play.html` (`.rpk` first, `.bin` fallback) | `carts/*.rpk` |
 | `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS baked in) | `play.html` (`?game=<key>` + `?machine=…`) | `roms/*.atr` + `*.rom` |
 | `pet`, `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |

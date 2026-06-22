@@ -6,7 +6,7 @@ What we've shipped, what's next, and what we've ruled out. This page is the proj
 
 Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptune, low-res. The test is the aesthetic, not the calendar year or strict CPU bit-width. (Updated 14/06/2026 from the earlier "8-bit era, ~1975-1990" framing.)
 
-**In:** the classic 8-bit machines — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4 / 128, MSX1 / MSX2, NES, Vectrex, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo, TI-99/4A — plus the 8-bit-feel handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
+**In:** the classic 8-bit machines — Apple I/II, Atari 2600 / 400 / 800XL / 7800, BBC Micro / Master / Electron, Commodore PET / VIC-20 / MAX / 64 / 16 / Plus/4 / 128, MSX1 / MSX2, NES, Vectrex, ColecoVision, Intellivision, ZX81 / Spectrum, Amstrad CPC, Tandy CoCo / TRS-80, TI-99/4A — plus the 8-bit-feel handhelds: Game Boy / Game Boy Color, Sega Game Gear, Atari Lynx.
 
 **Out:** systems that defined the 16-bit GUI/console leap (Atari ST, Amiga, Macintosh, Archimedes, Sega Genesis, SNES, PC-Engine), and anything 32-bit+ (Saturn, N64, PlayStation, Neo Geo). The rule is about *feel*, not the calendar year — Genesis (1988) doesn't have the 8-bit feel and is out, while a late GBC game (2002) does and is in.
 
@@ -45,6 +45,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | Sinclair | ZX Spectrum | 1982 | `jsspeccy/` | gasman/JSSpeccy 3 | WASM Z80 |
 | Amstrad | CPC | 1984 | `cpc/` | floooh/chips-test tiny8bit | sokol_args URL params |
 | Tandy | Color Computer (CoCo) | 1980 | `xroar/` | Ciaran Anscomb/XRoar | |
+| Tandy | TRS-80 Model I | 1977 | `trs80/` | jengun/sdltrs (our WASM build) | 10 `.cmd` games |
 | TI | TI-99/4A | 1981 | `js99er/` | Rasmus-M/js99er (vanilla JS) | `.rpk` carts |
 | Handheld | Game Boy / GBC | 1989 | `gbc/` | EmulatorJS + gambatte (**nightly** core) | GBC mode; classroom bezel |
 | Handheld | Atari Lynx | 1989 | `lynx/` | EmulatorJS + handy | `lynxboot.img` BIOS bundled |
@@ -97,7 +98,7 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 ## Maintenance threads (shipped systems, open follow-ups)
 
 - **Menu reformat sweep** — ✅ done 05/06/2026. Every game menu is a 4-column `# Title (Year) CODE` layout, year-sorted ascending, alphabetical within year. All 609 echo rows across `fs.js` verify at exactly 45 chars.
-- **Per-game gamedocs pages** — ✅ done 09/06/2026. 311 pages across all 31 sub-systems. The 20 `gamedocs/jsbeeb/*.html` (BBC Micro + Master) were briefly runtime orphans (jsbeeb launches keyless `?disc1=` URLs and its Vite `dist/index.html` hardcodes the corner link to `../controls.html`) — **wired 11/06/2026** via `systems/jsbeeb/genx-gamedoc-link.js`, which maps the disc filename → gamedoc key and rewrites the link `href` on load. Keyless BASIC / blank-Master launches still fall through to `controls.html`.
+- **Per-game gamedocs pages** — ✅ done 09/06/2026. 321 pages across all 32 sub-systems. The 20 `gamedocs/jsbeeb/*.html` (BBC Micro + Master) were briefly runtime orphans (jsbeeb launches keyless `?disc1=` URLs and its Vite `dist/index.html` hardcodes the corner link to `../controls.html`) — **wired 11/06/2026** via `systems/jsbeeb/genx-gamedoc-link.js`, which maps the disc filename → gamedoc key and rewrites the link `href` on load. Keyless BASIC / blank-Master launches still fall through to `controls.html`.
 - **Controls-link URL wiring** — `genx-controls-link.js` reads the game key from the live URL params (`?game=` / `?tape=` / `?rom=`) when the deferred script runs. amstradcpc and jtyone rewrite their URL on load (stripping `?game=`), but the rewrite sits behind an awaited `fetch('games.json')`, so the deferred link script reads the key *before* the rewrite lands — no extra plumbing needed. (There is **no** `window._genxGameKey` stash; earlier drafts of this page described one that was never implemented.) jsbeeb is the exception that doesn't fit this URL-param model — it has no game key in its URL at all, so it ships its own `genx-gamedoc-link.js` that maps the disc filename to the gamedoc key instead (see the gamedocs thread above).
 - **C128 indie dates** — 4 of 7 homebrews (Phazer, Rockfall 128, Wumpus 2.0, World at War) have no internal version stamp anywhere; fall back to zimmers.net file mtimes (one definitive, one fuzzy).
 - **MAX Multimax-extracted carts** — 7 games extracted from the MultiMax EasyFlash compilation ([CSDb release 210760](https://csdb.dk/release/?id=210760)). Remaining unknown banks (Sea Wolf, Le Mans, Avenger, etc.) lack identifiable strings; would need empirical VICE testing or menu-table decode to extract.
