@@ -1,12 +1,13 @@
 # Emulators
 
-18 emulators ship with GenX-DOS, driving 31 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
+19 emulators ship with GenX-DOS, driving 32 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
 
 ## The engines
 
 | Article | Sub-systems |
 |---|---|
 | [[Emulator-XRoar-CoCo]] | Tandy Color Computer |
+| [[Emulator-sdltrs-TRS-80]] | Tandy TRS-80 Model I |
 | [[Emulator-atari800]] | Atari 400, Atari 800XL |
 | [[Emulator-VICE-family]] | VIC-20, MAX, C64, C16, Plus/4, C128 |
 | [[Emulator-pet2001-Skibo]] | Commodore PET 2001 |

@@ -37,7 +37,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-18 emulators ship under `systems/`, driving 31 sub-systems:
+19 emulators ship under `systems/`, driving 32 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Vectrex
 - Handheld: Game Boy / Game Boy Color, Atari Lynx, Sega Game Gear
@@ -47,7 +47,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 - Commodore: VIC-20, MAX, C64, C16, Plus/4, C128 (six sub-systems off four VICE libretro cores); PET on its own (Thomas Skibo's pet2001, vanilla JS)
 - Sinclair: ZX81, ZX Spectrum
 - Amstrad: CPC
-- Tandy: CoCo
+- Tandy: CoCo, TRS-80 Model I
 - Texas Instruments: TI-99/4A
 - MSX: MSX1, MSX2
 

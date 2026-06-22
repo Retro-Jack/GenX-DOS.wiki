@@ -156,4 +156,5 @@ With those, the canvas sits at a plain `width/height: 100%` of the cutout and th
 
 - [[Emulators]] — index of all engines
 - [[Emulator-XRoar-CoCo]] — the other from-source emscripten build
+- [[Emulator-sdltrs-TRS-80]] — the TRS-80 build; same ASYNCIFY pattern
 - [[File-Structure]] — where bundles sit in the repo

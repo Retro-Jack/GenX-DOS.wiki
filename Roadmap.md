@@ -14,7 +14,7 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 
 ---
 
-## ✅ Shipped (18 emulator engines, 31 sub-systems)
+## ✅ Shipped (19 emulator engines, 32 sub-systems)
 
 | Category | Platform | Year | Dir | Engine | Notes |
 |----------|----------|------|-----|--------|-------|
