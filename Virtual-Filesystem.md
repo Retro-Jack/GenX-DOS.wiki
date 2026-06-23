@@ -8,41 +8,41 @@ The simulated `C:` drive lives in `prompt/javascript/fs.js` as a JS object tree.
 C:\
 ├── AUTOEXEC.BAT          runs on boot — calls `menu`
 ├── menu.bat              `cd systems\nmenu` (drops straight into the EMULATOR LAUNCHER)
-└── SYSTEMS\
+└── SYSTEMS\              EMULATOR LAUNCHER: 1 HOMECOMP / 2 CONSOLE / 3 HANDHELD / 4 WIKI / 0 Exit
+    ├── HOMECOMP\         ACORN (BBC / ELECTRON / MASTER) / AMSTRAD (CPC) /
+    │                     APPLE (APPLE1 / APPLEII) / ATARI (400 / 800XL) /
+    │                     COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
+    │                     MSX (MSX1 / MSX2) / SINCLAIR (SPECTRUM / ZX81) /
+    │                     TANDY (TRS80 / COCO) / TI99
     ├── CONSOLE\          ATARI (2600 / 7800) / CVISION / INTV / NES /
     │                     ODYSSEY2 / VECTREX
-    └── HOMECOMP\         APPLE (APPLE1 / APPLEII) /
-                          COMMODRE (PET / VIC20 / MAX / C64 / C16 / PLUS4 / C128) /
-                          ATARI (400 / 800XL) / ACORN (BBC / ELECTRON / MASTER) /
-                          SINCLAIR (SPECTRUM / ZX81) /
-                          CPC / COCO / MSX (MSX1 / MSX2) / TI99
+    └── HANDHELD\         GAMEBOY (Game Boy / Color) / LYNX / GAMEGEAR
 ```
 
 ## Which menus map to which emulators
 
-All 28 bundled sub-systems run their games locally — every byte of game data is on the same origin.
+All 32 bundled sub-systems run their games locally — every byte of game data is on the same origin.
 
 | Menu path | Backing emulator | Notes |
 |---|---|---|
 | CONSOLE → NES | EmulatorJS + FCEUmm | dir name is `jsnes/` for legacy reasons |
 | CONSOLE → ATARI → 2600 | EmulatorJS + Stella | |
-| CONSOLE → ATARI → 7800 | EmulatorJS + ProSystem | |
-| CONSOLE → VECTREX | DrSnuggles/jsvecx | |
+| CONSOLE → ATARI → 7800 | EmulatorJS + ProSystem | dir name is `js7800/` for legacy reasons |
+| CONSOLE → VECTREX | DrSnuggles/jsvecx | built-in Mine Storm as #11 |
 | CONSOLE → CVISION | EmulatorJS + gearcoleco | colecovision.rom BIOS bundled |
 | CONSOLE → INTV | jzIntv WASM | exec.bin + grom.bin BIOS bundled |
 | CONSOLE → ODYSSEY2 | libretro-o2em → WASM + custom SDL2 frontend | o2rom.bin BIOS bundled |
-| HOMECOMP → APPLE → APPLE1 | apple1js | tapes + Woz Monitor |
-| HOMECOMP → APPLE → APPLEII | apple2js | `.dsk` images converted to JSON |
+| HANDHELD → GAMEBOY | EmulatorJS + gambatte (nightly) | Game Boy + Game Boy Color, one `gbc/` menu |
+| HANDHELD → LYNX | EmulatorJS + handy | lynxboot.img bundled |
+| HANDHELD → GAMEGEAR | EmulatorJS + genesis_plus_gx | |
 | HOMECOMP → ACORN → BBC | jsbeeb | |
 | HOMECOMP → ACORN → ELECTRON | ElkJS | UEF snapshots |
 | HOMECOMP → ACORN → MASTER | jsbeeb (`?model=Master`) | Elite uses DSD for drive 2 |
+| HOMECOMP → AMSTRAD → CPC | floooh tiny8bit CPC WASM | sokol_args URL params |
+| HOMECOMP → APPLE → APPLE1 | apple1js | tapes + Woz Monitor |
+| HOMECOMP → APPLE → APPLEII | apple2js | `.dsk` images converted to JSON |
 | HOMECOMP → ATARI → 400 | atari800 (`?machine=atari` → OS-B / AltirraOS-800) | |
 | HOMECOMP → ATARI → 800XL | atari800 (default → AltirraOS-XL) | shares build with 400 |
-| HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 | |
-| HOMECOMP → SINCLAIR → ZX81 | JtyOne | |
-| HOMECOMP → CPC | floooh tiny8bit CPC WASM | sokol_args URL params |
-| HOMECOMP → COCO | XRoar | |
-| HOMECOMP → MSX → MSX1 / MSX2 | WebMSX | shared core, `?M=MSX1` flag |
 | HOMECOMP → COMMODRE → PET | Thomas Skibo's pet2001 (vanilla JS) | PET 2001 / BASIC 2 / 32 K |
 | HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic | `memory_expansions='all'` |
 | HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 (Ultimax mode) | Japan-only 1982 console |
@@ -50,9 +50,14 @@ All 28 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 (C16 mode) | |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 | |
 | HOMECOMP → COMMODRE → C128 | EmulatorJS + VICE x128 (native mode) | per-game VICII/VDC switch |
+| HOMECOMP → MSX → MSX1 / MSX2 | WebMSX | shared core, `?M=MSX1` flag |
+| HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 | |
+| HOMECOMP → SINCLAIR → ZX81 | JtyOne | |
+| HOMECOMP → TANDY → TRS80 | sdltrs (our own WASM build) | Model I; Level II BASIC ROM embedded |
+| HOMECOMP → TANDY → COCO | XRoar | Tandy Color Computer |
 | HOMECOMP → TI99 | js99er (vanilla JS build) | |
 
-Every menu has 10 games plus a `PROMPT` (command-line systems) or `BASIC` entry that boots a clean machine. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
+Each system menu lists 10 games. Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`; the Vectrex lists built-in Mine Storm as #11. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
 
 For the integration stories per emulator, see [[Emulators]].
 

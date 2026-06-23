@@ -44,7 +44,7 @@ genx-dos/
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
     │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
-    ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx cores
+    ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores
     │                        (13 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
     ├── apple2/              Apple ][+          (copied from whscullin/apple2js)
@@ -53,6 +53,9 @@ genx-dos/
     ├── jsnes/               NES                (EmulatorJS + FCEUmm libretro core)
     ├── stella/              Atari 2600         (EmulatorJS + Stella, stella2014 core)
     ├── js7800/              Atari 7800         (EmulatorJS + ProSystem, shared _shared-ejs/)
+    ├── gbc/                 Game Boy / Color   (EmulatorJS + gambatte — handheld)
+    ├── lynx/                Atari Lynx         (EmulatorJS + handy + boot ROM — handheld)
+    ├── gamegear/            Sega Game Gear     (EmulatorJS + genesis_plus_gx — handheld)
     ├── webmsx/              MSX/MSX2           (mirror of ppeccin/WebMSX)
     ├── jsvecx/              Vectrex            (copied from DrSnuggles/jsvecx)
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
@@ -87,6 +90,9 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `jsnes/`  | EmulatorJS + FCEUmm libretro core | `play.html` (`?game=<key>`) | `roms/*.nes` |
 | `stella/` | EmulatorJS (shared `_shared-ejs/`) | `play.html` | `roms/*.a26` |
 | `js7800/` | EmulatorJS (shared `_shared-ejs/`) | `play.html` | `roms/*.a78` |
+| `gbc/` | EmulatorJS + gambatte (shared `_shared-ejs/`) | `play.html` | `roms/*.gb`/`*.gbc` |
+| `lynx/` | EmulatorJS + handy + `lynxboot.img` | `play.html` | `roms/*.lnx` |
+| `gamegear/` | EmulatorJS + genesis_plus_gx | `play.html` | `roms/*.gg` |
 | `webmsx/` | stock `wmsx.js` engine + our wrapper `index.html` | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
 | `jsvecx/` | single-file minified `index.html` | `index.html?rom=…` (URL-driven) | `Commercial/*.bin` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
