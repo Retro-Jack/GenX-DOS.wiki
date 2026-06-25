@@ -1,6 +1,6 @@
 # jsbeeb — BBC Micro
 
-jsbeeb is Matt Godbolt's BBC Micro emulator — the BBC B and Master 128 entries in GenX-DOS share one bundle. The integration was mostly hands-off (jsbeeb is a polished web product in its own right), but the bundle is the largest in the suite and has some scary-looking orphan situations that are actually load-bearing.
+jsbeeb is Matt Godbolt's BBC Micro emulator. GenX-DOS ships it as **two self-contained bundles** — `systems/bbcmicro/` (Model B) and `systems/bbcmaster/` (Master 128, `?model=Master`) — so each game's URL names the machine it runs on rather than hiding the model behind a shared `systems/jsbeeb/` path. They're full copies of the same Vite build; the integration was mostly hands-off (jsbeeb is a polished web product in its own right), but each bundle is among the largest in the suite and has some scary-looking orphan situations that are actually load-bearing.
 
 ## Where we started
 
@@ -16,9 +16,9 @@ A quick `du -sh` shows ~25 MB, which raises eyebrows on a static site. Two-third
 
 The teletext blob is the only one that would meaningfully shrink the bundle if removed.
 
-## How the two entries work
+## How the two bundles work
 
-There are two `.bat` launchers — `bbc.bat` and `master.bat` — pointing at different `?model=` URL params on the same `play.html`. jsbeeb's model picker takes either; our wrapper is identical.
+Each bundle is a full copy of the jsbeeb `dist/`. The BBC Micro menu launches `systems/bbcmicro/dist/?disc1=<Title>.ssd&autoboot` (jsbeeb defaults to Model B); the BBC Master menu launches `systems/bbcmaster/dist/?model=Master&disc1=<Title>.dsd&autoboot`. Same engine, two honest paths — the only functional difference is the `?model=Master` param the Master menu adds.
 
 ## Save / load state
 
@@ -27,23 +27,23 @@ jsbeeb exposes the running machine as `window.processor`, and its own rewind fea
 ## Bundle layout
 
 ```
-systems/jsbeeb/
+systems/bbcmicro/   (and an identical systems/bbcmaster/)
 ├── dist/
 │   ├── index.html              ← jsbeeb entry, used directly
 │   ├── assets/                 ← Vite-built bundle (this is most of jsbeeb)
-│   ├── discs/                  ← bundled disc images
+│   ├── discs/                  ← bundled disc images (full upstream set in each)
 │   ├── images/, sounds/        ← jsbeeb chrome
 │   ├── roms/                   ← BBC variant system ROMs (most unused)
 │   ├── teletext/               ← 21 MB Ceefax data, kept for completeness
 │   └── tapes/
-├── controls.html               ← thin wrapper page
+├── controls.html               ← thin wrapper page (retitled per machine)
 ├── genx-gamedoc-link.js         ← rewrites the corner link to the per-game gamedoc
 └── COPYING                     ← GPL-3.0
 ```
 
-`play.html` for jsbeeb is just `dist/index.html`. The `controls.html` next to it is GenX-specific, not from upstream.
+`play.html` for each is just `dist/index.html`. The `controls.html` next to it is GenX-specific, not from upstream.
 
-Because jsbeeb launches with keyless disc URLs (`?disc1=<Title>.ssd`), the shared `genx-controls-link.js` can't resolve a per-game gamedoc. `dist/index.html` ships a hardcoded `<a class="gx-controls-link" href="../controls.html">` plus a deferred `genx-gamedoc-link.js` that maps the disc filename → gamedoc key (e.g. `EliteMaster` → `master-elite`) and upgrades the link's `href` on load. Keyless BASIC / blank-Master launches keep the generic `controls.html`.
+Because jsbeeb launches with keyless disc URLs (`?disc1=<Title>.ssd`), the shared `genx-controls-link.js` can't resolve a per-game gamedoc. `dist/index.html` ships a hardcoded `<a class="gx-controls-link" href="../controls.html">` plus a deferred `genx-gamedoc-link.js` that maps the disc filename → gamedoc key and upgrades the link's `href` on load. Each bundle's script targets its own gamedoc dir — `bbcmicro/` → `gamedocs/bbcmicro/` (e.g. `Elite` → `elite`), `bbcmaster/` → `gamedocs/bbcmaster/` (e.g. `EliteMaster` → `elite`, the old `master-` prefix dropped now each machine has its own dir). Keyless BASIC / blank-Master launches keep the generic `controls.html`.
 
 ## Related
 

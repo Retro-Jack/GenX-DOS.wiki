@@ -41,8 +41,8 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → AMSTRAD → CPC | floooh tiny8bit CPC WASM | sokol_args URL params |
 | HOMECOMP → APPLE → APPLE1 | apple1js | tapes + Woz Monitor |
 | HOMECOMP → APPLE → APPLEII | apple2js | `.dsk` images converted to JSON |
-| HOMECOMP → ATARI → 400 | atari800 (`?machine=atari` → OS-B / AltirraOS-800) | |
-| HOMECOMP → ATARI → 800XL | atari800 (default → AltirraOS-XL) | shares build with 400 |
+| HOMECOMP → ATARI → 400 | `atari400/` bundle — atari800 WASM (OS-B / AltirraOS-800) | |
+| HOMECOMP → ATARI → 800XL | `atari800/` bundle — atari800 WASM (OS-XL / AltirraOS-XL) | full copy of the same build |
 | HOMECOMP → COMMODRE → PET | Thomas Skibo's pet2001 (vanilla JS) | PET 2001 / BASIC 2 / 32 K |
 | HOMECOMP → COMMODRE → VIC20 | EmulatorJS + VICE xvic | `memory_expansions='all'` |
 | HOMECOMP → COMMODRE → MAX | EmulatorJS + VICE x64 (Ultimax mode) | Japan-only 1982 console |
@@ -50,7 +50,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → COMMODRE → C16 | EmulatorJS + VICE xplus4 (C16 mode) | |
 | HOMECOMP → COMMODRE → PLUS4 | EmulatorJS + VICE xplus4 | |
 | HOMECOMP → COMMODRE → C128 | EmulatorJS + VICE x128 (native mode) | per-game VICII/VDC switch |
-| HOMECOMP → MSX → MSX1 / MSX2 | WebMSX | shared core, `?M=MSX1` flag |
+| HOMECOMP → MSX → MSX1 / MSX2 | WebMSX — `msx1/` (`?M=MSX1`) + `msx2/` (`?M=MSX2`) bundles | full copy of the engine in each |
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 | |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne | |
 | HOMECOMP → TANDY → TRS80 | sdltrs (our own WASM build) | Model I; Level II BASIC ROM embedded |

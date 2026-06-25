@@ -27,11 +27,11 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | Console | Atari 7800 | 1986 | `js7800/` | EmulatorJS + ProSystem | migrated from JS7800 for the bezel |
 | Apple | Apple I | 1976 | `apple1/` | scullin/apple1js | 10 tapes (Integer BASIC + 6502 asm) |
 | Apple | Apple ][+ | 1977 | `apple2/` | whscullin/apple2js (webpack) | URL rewrite `?game=` → `?disk=` |
-| Acorn | BBC Micro | 1981 | `jsbeeb/` | mattgodbolt/jsbeeb | |
+| Acorn | BBC Micro | 1981 | `bbcmicro/` | mattgodbolt/jsbeeb | Model B |
 | Acorn | Acorn Electron | 1983 | `electron/` | dmcoles/elkjs | row-doubling display fix |
-| Acorn | BBC Master 128 | 1986 | `jsbeeb/` | jsbeeb `?model=Master` | shares build with BBC |
-| Atari | Atari 400 | 1979 | `atari800/` | atari800 WASM (self-built) | `?machine=atari` |
-| Atari | Atari 800XL | 1983 | `atari800/` | atari800 WASM (self-built) | default; shares core |
+| Acorn | BBC Master 128 | 1986 | `bbcmaster/` | jsbeeb `?model=Master` | full copy of the jsbeeb build |
+| Atari | Atari 400 | 1979 | `atari400/` | atari800 WASM (self-built) | boots OS-B |
+| Atari | Atari 800XL | 1983 | `atari800/` | atari800 WASM (self-built) | boots OS-XL; full copy of the same build |
 | Commodore | PET | 1977 | `pet/` | Thomas Skibo's pet2001 (vanilla JS) | PET 2001 / BASIC 2 / 32 K |
 | Commodore | VIC-20 | 1980 | `vic20/` | EmulatorJS + VICE xvic | `memory_expansions='all'` |
 | Commodore | MAX Machine | 1982 | `max/` | EmulatorJS + VICE x64 (Ultimax mode) | Japan-only |
@@ -39,8 +39,8 @@ Every shipped system has the *feel* of an 8-bit machine — sprite-based, chiptu
 | Commodore | C16 | 1984 | `c16/` | EmulatorJS + VICE xplus4 (`c16pal` mode) | shares xplus4 core |
 | Commodore | Plus/4 | 1984 | `plus4/` | EmulatorJS + VICE xplus4 | |
 | Commodore | C128 | 1985 | `c128/` | EmulatorJS + VICE x128 (native mode, **nightly** core) | per-game VICII/VDC |
-| MSX | MSX1 | 1983 | `webmsx/` | ppeccin/WebMSX | shared core, `?M=MSX1` flag |
-| MSX | MSX2 | 1986 | `webmsx/` | ppeccin/WebMSX | shared core, default machine |
+| MSX | MSX1 | 1983 | `msx1/` | ppeccin/WebMSX | boots `?M=MSX1` |
+| MSX | MSX2 | 1986 | `msx2/` | ppeccin/WebMSX | full copy; boots `?M=MSX2` |
 | Sinclair | ZX81 | 1981 | `jtyone/` | Simon Holdsworth/JtyOne | |
 | Sinclair | ZX Spectrum | 1982 | `jsspeccy/` | gasman/JSSpeccy 3 | WASM Z80 |
 | Amstrad | CPC | 1984 | `cpc/` | floooh/chips-test tiny8bit | sokol_args URL params |
@@ -98,7 +98,7 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 ## Maintenance threads (shipped systems, open follow-ups)
 
 - **Menu reformat sweep** — ✅ done 05/06/2026. Every game menu is a 4-column `# Title (Year) CODE` layout, year-sorted ascending, alphabetical within year. All 609 echo rows across `fs.js` verify at exactly 45 chars.
-- **Per-game gamedocs pages** — ✅ done 09/06/2026. 321 pages across all 32 sub-systems. The 20 `gamedocs/jsbeeb/*.html` (BBC Micro + Master) were briefly runtime orphans (jsbeeb launches keyless `?disc1=` URLs and its Vite `dist/index.html` hardcodes the corner link to `../controls.html`) — **wired 11/06/2026** via `systems/jsbeeb/genx-gamedoc-link.js`, which maps the disc filename → gamedoc key and rewrites the link `href` on load. Keyless BASIC / blank-Master launches still fall through to `controls.html`. **All gamedoc controls re-verified against the original manuals / disassemblies (23/06/2026)** and corrected platform-by-platform where keys had been guessed — every standalone-emulator bundle had errors, the EmulatorJS bundles were already accurate; see the CHANGELOG for the per-platform detail.
+- **Per-game gamedocs pages** — ✅ done 09/06/2026. 321 pages across all 32 sub-systems. The 20 `gamedocs/jsbeeb/*.html` (BBC Micro + Master) were briefly runtime orphans (jsbeeb launches keyless `?disc1=` URLs and its Vite `dist/index.html` hardcodes the corner link to `../controls.html`) — **wired 11/06/2026** via a `genx-gamedoc-link.js` that maps the disc filename → gamedoc key and rewrites the link `href` on load. Keyless BASIC / blank-Master launches still fall through to `controls.html`. (The shared `jsbeeb/` bundle was later split into `bbcmicro/` + `bbcmaster/`, 25/06/2026, each with its own copy of that script and gamedoc dir.) **All gamedoc controls re-verified against the original manuals / disassemblies (23/06/2026)** and corrected platform-by-platform where keys had been guessed — every standalone-emulator bundle had errors, the EmulatorJS bundles were already accurate; see the CHANGELOG for the per-platform detail.
 - **Controls-link URL wiring** — `genx-controls-link.js` reads the game key from the live URL params (`?game=` / `?tape=` / `?rom=`) when the deferred script runs. amstradcpc and jtyone rewrite their URL on load (stripping `?game=`), but the rewrite sits behind an awaited `fetch('games.json')`, so the deferred link script reads the key *before* the rewrite lands — no extra plumbing needed. (There is **no** `window._genxGameKey` stash; earlier drafts of this page described one that was never implemented.) jsbeeb is the exception that doesn't fit this URL-param model — it has no game key in its URL at all, so it ships its own `genx-gamedoc-link.js` that maps the disc filename to the gamedoc key instead (see the gamedocs thread above).
 - **C128 indie dates** — 4 of 7 homebrews (Phazer, Rockfall 128, Wumpus 2.0, World at War) have no internal version stamp anywhere; fall back to zimmers.net file mtimes (one definitive, one fuzzy).
 - **MAX Multimax-extracted carts** — 7 games extracted from the MultiMax EasyFlash compilation ([CSDb release 210760](https://csdb.dk/release/?id=210760)). Remaining unknown banks (Sea Wolf, Le Mans, Avenger, etc.) lack identifiable strings; would need empirical VICE testing or menu-table decode to extract.

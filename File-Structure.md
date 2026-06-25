@@ -48,7 +48,8 @@ genx-dos/
     │                        (13 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
     ├── apple2/              Apple ][+          (copied from whscullin/apple2js)
-    ├── jsbeeb/              BBC Micro + Master 128 (copied from mattgodbolt/jsbeeb)
+    ├── bbcmicro/            BBC Micro          (jsbeeb, Model B — copied from mattgodbolt/jsbeeb)
+    ├── bbcmaster/           BBC Master 128     (jsbeeb, model=Master — full copy of the same build)
     ├── electron/            Acorn Electron     (copied from dmcoles/elkjs)
     ├── jsnes/               NES                (EmulatorJS + FCEUmm libretro core)
     ├── stella/              Atari 2600         (EmulatorJS + Stella, stella2014 core)
@@ -56,14 +57,16 @@ genx-dos/
     ├── gbc/                 Game Boy / Color   (EmulatorJS + gambatte — handheld)
     ├── lynx/                Atari Lynx         (EmulatorJS + handy + boot ROM — handheld)
     ├── gamegear/            Sega Game Gear     (EmulatorJS + genesis_plus_gx — handheld)
-    ├── webmsx/              MSX/MSX2           (mirror of ppeccin/WebMSX)
+    ├── msx1/                MSX1               (mirror of ppeccin/WebMSX, boots M=MSX1)
+    ├── msx2/                MSX2               (full copy of the same WebMSX engine, boots M=MSX2)
     ├── jsvecx/              Vectrex            (copied from DrSnuggles/jsvecx)
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
     ├── jtyone/              Sinclair ZX81      (copied from JtyOne)
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
     ├── trs80/               Tandy TRS-80 Model I (sdltrs, built from source to WASM)
     ├── js99er/              TI-99/4A           (copied from Rasmus-M/js99er — vanilla-JS build)
-    ├── atari800/            Atari 400 + 800XL  (built from source to WASM)
+    ├── atari400/            Atari 400          (atari800 WASM, boots OS-B)
+    ├── atari800/            Atari 800XL        (atari800 WASM, boots OS-XL — same build)
     ├── pet/                 Commodore PET      (Thomas Skibo's pet2001 — vanilla JS)
     ├── vic20/               Commodore VIC-20   (EmulatorJS + VICE xvic)
     ├── max/                 Commodore MAX      (EmulatorJS + VICE x64 in Ultimax mode)
@@ -83,7 +86,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 
 | Emulator | Runtime | Wrapper | Game files |
 |----------|---------|---------|------------|
-| `jsbeeb/` | `dist/` (Vite build) | the dist's own `index.html` (URL-driven) | `dist/discs/<publisher>/*.ssd` |
+| `bbcmicro/`, `bbcmaster/` | `dist/` (Vite build; a full copy in each) | the dist's own `index.html` (URL-driven; Master adds `?model=Master`) | `dist/discs/<publisher>/*.ssd` |
 | `electron/` | ElkJS pure-JS + jQuery | `play.html` (`?game=<key>`) | 10× `.uef` snapshots |
 | `apple1/` | apple1js pure-JS | `play.html` (`?game=<key>`) | `tapes/*.js` |
 | `apple2/` | apple2js webpack dist | `play.html` (rewrites `?game=` → apple2js `?disk=`) | `json/disks/*.json` |
@@ -93,21 +96,21 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `gbc/` | EmulatorJS + gambatte (shared `_shared-ejs/`) | `play.html` | `roms/*.gb`/`*.gbc` |
 | `lynx/` | EmulatorJS + handy + `lynxboot.img` | `play.html` | `roms/*.lnx` |
 | `gamegear/` | EmulatorJS + genesis_plus_gx | `play.html` | `roms/*.gg` |
-| `webmsx/` | stock `wmsx.js` engine + our wrapper `index.html` | the bundle's own `index.html` (URL-driven) | `games/msx1/*.zip` + `games/msx2/*.zip` |
+| `msx1/`, `msx2/` | stock `wmsx.js` engine + our wrapper `index.html` (a full copy in each) | the bundle's own `index.html` (URL-driven; `&M=MSX1` / `&M=MSX2`) | `games/*.zip` |
 | `jsvecx/` | single-file minified `index.html` | `index.html?rom=…` (URL-driven) | `Commercial/*.bin` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p` |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
 | `trs80/` | `sdltrs.js` + `sdltrs.wasm` (Level II ROM embedded) | `play.html` | `games/*.cmd` |
 | `js99er/` | vanilla-JS modules + `lib/` (jQuery + zip.js) | `play.html` (`.rpk` first, `.bin` fallback) | `carts/*.rpk` |
-| `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS baked in) | `play.html` (`?game=<key>` + `?machine=…`) | `roms/*.atr` + `*.rom` |
+| `atari400/`, `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS baked in; a full copy in each) | `play.html` (`?game=<key>`; 400 boots OS-B, 800XL boots OS-XL) | `roms/*.atr` + `*.rom` |
 | `pet`, `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
 | `coleco/` | EmulatorJS + gearcoleco + `colecovision.rom` BIOS | `play.html` (`EJS_defaultControls` numpad remap) | `games/*.col` |
 | `cpc/` | floooh/tiny8bit CPC WASM | `play.html` (URL rewrite to sokol_args `?file=&input=`) | `games/*.dsk` |
 | `intv/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
 | `odyssey2/` | libretro-o2em + custom SDL2 frontend + `o2rom.bin` BIOS | `play.html` (uses shared `genxLoadGame()`) | `games/*.bin` |
 
-Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (jsbeeb, webmsx, jsvecx) take all their config via query string or hash and need no per-site wrapper.
+Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (bbcmicro, bbcmaster, msx1, msx2, jsvecx) take all their config via query string or hash and need no per-site wrapper.
 
 ## Notes on individual files
 

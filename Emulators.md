@@ -60,7 +60,7 @@ Every emulator directory has a `controls.html` documenting its keyboard / joysti
 
 **Per-game instruction pages** at `gamedocs/<platform>/<key>.html` replace `controls.html` when a game has researched gameplay instructions. The `genx-controls-link.js` script reads `?game=`, `?tape=`, or `?rom=` from the URL and routes to the matching gamedocs page, falling back to `controls.html` when no game param is present (prompt/BASIC entries).
 
-Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). The link sits in the entry HTML itself — `play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones (`jsbeeb`, `webmsx`, `jsvecx`). It's **not** in the virtual filesystem; the DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files.
+Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). The link sits in the entry HTML itself — `play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones (`bbcmicro`, `bbcmaster`, `msx1`, `msx2`, `jsvecx`). It's **not** in the virtual filesystem; the DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files.
 
 ## Adding a new emulator
 
@@ -83,7 +83,7 @@ Some platforms host multiple machines under the same vendor — ATARI has 2600 /
 
 Single-platform manufacturers (NES, INTV, CVISION, ODYSSEY2, VECTREX, COCO) sit directly under their CONSOLE or HOMECOMP parent — no manufacturer middle level.
 
-Note: Atari 400 + 800XL share **one emulator build** (`systems/atari800/`). The menus differ only in which `?machine=` URL param their launchers pass.
+Note: Atari 400 + 800XL run the **same atari800 engine** but ship as two self-contained bundles — `systems/atari400/` (boots OS-B) and `systems/atari800/` (boots OS-XL) — so each game's URL names the machine. MSX and BBC are split the same way: `msx1/`+`msx2/` and `bbcmicro/`+`bbcmaster/`.
 
 ## Testing changes
 

@@ -35,18 +35,20 @@ WebMSX (`SCREEN_RESIZE_DISABLED: false`) sizes `#wmsx-screen-canvas` to fit its 
 
 ## Cart loading
 
-Carts auto-load by URL — every MSX game in this build is a cartridge that boots straight to play (no disk titles). The menu links pass `?ROM=games/<sub>/<name>.zip[&M=MSX1]`.
+Carts auto-load by URL — every MSX game in this build is a cartridge that boots straight to play (no disk titles). The menu links pass `?ROM=games/<name>.zip&M=MSX1` (or `&M=MSX2`).
+
+## Two bundles, one engine
+
+WebMSX ships as **two self-contained bundles** — `systems/msx1/` (boots `M=MSX1`) and `systems/msx2/` (boots `M=MSX2`) — so the URL path names the machine instead of an ambiguous shared `systems/webmsx/`. Each is a full copy of the same `wmsx.js`; the MSX2 menu passes an explicit `M=MSX2` rather than relying on WebMSX's implicit default.
 
 ## Bundle layout
 
 ```
-systems/webmsx/
+systems/msx1/   (and an identical systems/msx2/)
 ├── wmsx.js              ← stock WebMSX 6.0 embedded engine (never edited)
 ├── index.html           ← OUR wrapper (config + engine + controls link)
 ├── controls.html
-└── games/
-    ├── msx1/*.zip
-    └── msx2/*.zip
+└── games/*.zip
 ```
 
 ## Related

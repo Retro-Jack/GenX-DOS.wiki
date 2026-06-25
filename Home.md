@@ -22,3 +22,4 @@ This wiki is the long-form companion to the repo. The README is the quick tour; 
 - [README.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/README.md) — quick start + layout summary
 - [CHANGELOG.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/CHANGELOG.md) — release notes
 - [ATTRIBUTION.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/ATTRIBUTION.md) — canonical record of every bundled third-party emulator, BIOS, ROM, bezel, and dependency
+- [Packages](https://github.com/Retro-Jack/GenX-DOS/packages) — the whole site published on each release as a container image (`ghcr.io/retro-jack/genx-dos`) and an npm package (`@retro-jack/genx-dos`)

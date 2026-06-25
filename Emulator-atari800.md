@@ -1,6 +1,6 @@
-# atari800 — Atari 800XL
+# atari800 — Atari 400 + 800XL
 
-The Atari 800XL bundle is the only one in GenX-DOS where we ended up compiling the emulator from source, because nothing else fit.
+The atari800 build is the only one in GenX-DOS where we ended up compiling the emulator from source, because nothing else fit. It now ships as **two self-contained bundles** — `systems/atari400/` (boots OS-B, the cartridge-era Atari 400) and `systems/atari800/` (boots OS-XL, the Atari 800XL) — full copies of the same WASM, so each game's URL names the machine instead of hiding it behind a `?machine=` param on one shared dir. The build story below is the same for both.
 
 ## Where we started — and got blocked
 
@@ -122,11 +122,11 @@ Headless chromium screenshots of SDL2/WASM canvases look black even when frames 
 ## Bundle layout
 
 ```
-systems/atari800/
-├── play.html
+systems/atari400/   (and systems/atari800/, a full copy of the same build)
+├── play.html           ← atari400/ defaults to OS-B; atari800/ to OS-XL
 ├── atari800.js
 ├── atari800.wasm        ← AltirraOS baked in here
-├── games.json
+├── games.json          ← 400 carts/disks in atari400/, 800XL titles in atari800/
 ├── controls.html
 ├── COPYING
 └── roms/                ← cart / disk / cassette images
