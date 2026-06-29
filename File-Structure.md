@@ -41,7 +41,7 @@ genx-dos/
     │                        + genx-noscript.css (no-JS overlay)
     │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
-    │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock + soft button)
+    │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock/Pause)
     │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores

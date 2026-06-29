@@ -79,15 +79,14 @@ Keyboard typing and numpad-joystick coexist because they listen on disjoint key 
 
 ## The `Esc` key trap
 
-Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro keyboard callback can see it, so a real `Esc` never reaches VICE as RUN/STOP. The fix lives at `systems/_shared/genx-vice-softkeys.js` — three layered fallbacks:
+Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro keyboard callback can see it, so a real `Esc` never reaches VICE as RUN/STOP. The fix lives at `systems/_shared/genx-vice-softkeys.js` — it remaps two keys:
 
 1. Scroll Lock keydown (Windows + Linux PC keyboards)
 2. Pause/Break keydown (PC keyboard backup)
-3. A top-left RUN/STOP soft button (macOS, ChromeOS, touch — no Scroll Lock key)
 
-All three dispatch a synthetic Escape keydown. Synthetic events bypass the browser's Esc-capture because they aren't real user gestures, so they reach VICE cleanly.
+Both dispatch a synthetic Escape keydown. Synthetic events bypass the browser's Esc-capture because they aren't real user gestures, so they reach VICE cleanly as RUN/STOP. (RESTORE needs no remap — libretro VICE maps it to `Page Up`, which the browser doesn't capture.)
 
-The same file also adds a **RESTORE** soft button stacked under RUN/STOP (the C64-family NMI key; RUN/STOP + RESTORE soft-resets). libretro VICE maps RESTORE to `Page Up`, which the browser *doesn't* capture, so the button just dispatches a synthetic `Page Up` — no remap needed, and the physical key works too. RESTORE only appears on machines that have the key — C64, C128, VIC-20 and MAX (C64-family keyboards); the **Plus/4 and C16** (TED machines) have no RESTORE, so the button is omitted there while RUN/STOP stays.
+There are no on-screen RUN/STOP / RESTORE buttons: neither is an in-game key (their real uses are breaking a program at the BASIC prompt and the RUN/STOP+RESTORE reset), so they'd be clutter — keyboard access only.
 
 ## The C128 garbage-boot bug — and the framebuffer hack it retired (13/06/2026)
 
@@ -140,7 +139,7 @@ The hole is ~4:3, so the canvas fill is gentle:
 
 `height: 100%` closes EJS's tiny letterbox; `scale(1.01)` is a +1% nudge to seat the picture in the glass with no border gap. Five of the six machines share this exact rule; **C128 splits it by video chip** — 40-col VIC-II `scale(1.01)`, 80-col VDC `scale(1.26)` — via the `gx-vicii` / `gx-vdc` class its `perGame` adds to `<html>` (see [above](#the-c128-garbage-boot-bug--and-the-framebuffer-hack-it-retired-13062026)).
 
-One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning banner and a RUN/STOP softkey button, both `position: fixed`, so they sit above the flex-centred bezel without disturbing it.
+One layout wrinkle worth noting: the VICE bundles inject a NumLock-off warning banner (`position: fixed`), so it sits above the flex-centred bezel without disturbing it.
 
 ## Bundle layout
 

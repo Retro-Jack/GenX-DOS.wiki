@@ -68,7 +68,7 @@ The lineup is 10 self-contained `.cmd` arcade games (Big Five Software / Adventu
 
 ## CLEAR softkey
 
-Most TRS-80 arcade games start with the **CLEAR** key, which has no obvious modern-keyboard equivalent. sdltrs maps CLEAR to PC **Home** (or Delete), so `systems/_shared/genx-trs80-softkeys.js` adds a top-left **CLEAR** button (modelled on the VICE RUN/STOP softkey) that dispatches a synthetic `Home` keydown/keyup to document/window/body/canvas — emscripten SDL2 doesn't check `isTrusted`, so the synthetic key reaches the emulator. `Esc` is the TRS-80 BREAK key.
+Most TRS-80 arcade games start with the **CLEAR** key, which has no obvious modern-keyboard equivalent. sdltrs maps CLEAR to PC **Home** (or Delete), so `systems/_shared/genx-trs80-softkeys.js` adds a top-left **CLEAR** button that dispatches a synthetic `Home` keydown/keyup to document/window/body/canvas — emscripten SDL2 doesn't check `isTrusted`, so the synthetic key reaches the emulator. `Esc` is the TRS-80 BREAK key.
 
 ## Save / load state
 
