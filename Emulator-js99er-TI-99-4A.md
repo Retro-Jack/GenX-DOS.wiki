@@ -80,7 +80,7 @@ When we added this bundle we ran the standard orphan-prune pass and pruned 11 fi
 
 ## Save / load state
 
-js99er's `TI994A` instance exposes `getState()` (a JSON-serializable snapshot) / `restoreState()`, so `play.html` exposes the instance and registers a `GenXStateAdapter` around them; `_shared/genx-savestate-std.js` draws the bottom-left **save** / **load** buttons. **The gotcha that drove the shared core's design:** `memory.getState()` returns `this.ram` *by reference*, so a naive saved slot keeps mutating with the running machine (load looked like a no-op). The std core therefore deep-clones state on both save and load — `structuredClone` in memory, typed-array-tagged JSON for `localStorage`.
+js99er's `TI994A` instance exposes `getState()` (a JSON-serializable snapshot) / `restoreState()`, so `play.html` exposes the instance and registers a `GenXStateAdapter` around them; `_shared/genx-savestate-std.js` draws the bottom-left **save** / **load** menus. **The gotcha that drove the shared core's design:** `memory.getState()` returns `this.ram` *by reference*, so a naive saved slot keeps mutating with the running machine (load looked like a no-op). The std core therefore deep-clones state on both save and load — `structuredClone` in memory (typed-array-tagged JSON as a fallback); the five per-game slots persist to IndexedDB.
 
 ## Bundle layout
 

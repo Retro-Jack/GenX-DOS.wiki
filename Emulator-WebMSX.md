@@ -27,7 +27,7 @@ The WebMSX control bar (`#wmsx-bar`) is hidden site-wide — GenX bundles don't 
 
 ## Save / load state
 
-WebMSX exposes the running machine as `WMSX.room.machine`, with `saveState(true)` / `loadState(state)` — the same complete state API its netplay uses. The wrapper registers a `GenXStateAdapter` around those two calls and `_shared/genx-savestate-std.js` turns it into the bottom-left **save** / **load** buttons. The state is a plain object graph (typed arrays included), so the shared core's `structuredClone` + typed-array-tagged JSON handle the in-memory slot and the `localStorage` mirror.
+WebMSX exposes the running machine as `WMSX.room.machine`, with `saveState(true)` / `loadState(state)` — the same complete state API its netplay uses. The wrapper registers a `GenXStateAdapter` around those two calls and `_shared/genx-savestate-std.js` turns it into the bottom-left **save** / **load** menus. The state is a plain object graph (typed arrays included), so the shared core's `structuredClone` + typed-array-tagged JSON handle the in-memory slots, which persist to IndexedDB (five per game).
 
 ## The CRT bezel
 

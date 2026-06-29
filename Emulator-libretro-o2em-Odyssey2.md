@@ -76,7 +76,7 @@ int gx_state_load(int n);     // retro_unserialize from gx_buf
 
 The serialized blob is owned by a static `gx_buf` in C, so JS never needs `_malloc`/`_free` exported — it just reads/writes `HEAPU8` at the returned pointer. **One gotcha that cost a rebuild:** `HEAPU8` isn't on the Module unless it's in `EXPORTED_RUNTIME_METHODS`. Without it the adapter's `ready()` check fails silently and no buttons ever appear — easy to miss because nothing errors. (That's why the flag list above reads `FS,callMain,HEAPU8`.)
 
-`play.html` captures the instance from `createO2EM(Module).then(m => …)` and registers a `GenXStateAdapter` (`getState` = `_gx_state_save` → slice `HEAPU8`; `setState` = `_gx_state_buffer` → fill → `_gx_state_load`), which `_shared/genx-savestate-std.js` turns into the bottom-left **save** / **load** buttons. This is the reusable pattern for any libretro-core-on-custom-frontend bundle.
+`play.html` captures the instance from `createO2EM(Module).then(m => …)` and registers a `GenXStateAdapter` (`getState` = `_gx_state_save` → slice `HEAPU8`; `setState` = `_gx_state_buffer` → fill → `_gx_state_load`), which `_shared/genx-savestate-std.js` turns into the bottom-left **save** / **load** menus. This is the reusable pattern for any libretro-core-on-custom-frontend bundle.
 
 ## BIOS
 
