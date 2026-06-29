@@ -44,7 +44,7 @@ systems/js7800/
     └── *.a78            ← 7800 cart images (reused unchanged)
 ```
 
-The core itself lives in the shared framework at `systems/_shared-ejs/ejs/data/cores/prosystem-legacy-wasm.data`; the old `js7800/js/` engine (JS7800 + bupboop) is gone. Save / load state work through the GenX save/load buttons like the other EmulatorJS bundles.
+The core itself lives in the shared framework at `systems/_shared-ejs/ejs/data/cores/prosystem-legacy-wasm.data`; the old `js7800/js/` engine (JS7800 + bupboop) is gone. Save / load state work through the GenX save/load menus like the other EmulatorJS bundles.
 
 ## Related
 

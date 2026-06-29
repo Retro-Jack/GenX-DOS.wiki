@@ -24,6 +24,10 @@ Each bundle is a full copy of the jsbeeb `dist/`. The BBC Micro menu launches `s
 
 jsbeeb exposes the running machine as `window.processor`, and its own rewind feature uses `processor.snapshotState()` / `restoreState()` — a complete machine snapshot. We ride that exact API: the adapter (injected into the Vite `dist/index.html` alongside the other genx links) registers `getState`/`setState` around those two calls, and `_shared/genx-savestate-std.js` draws the bottom-left **save** / **load** menus. Because it's a full snapshot it works mid-game in titles with no save of their own — **Elite** being the obvious one.
 
+## The COPY soft button
+
+The BBC's COPY key has no obvious PC equivalent — jsbeeb maps it to `End` (also Right-Ctrl / F11). Several BBC titles use it (e.g. **Manic Miner**'s "continue" after a freeze, the BBC's Delete = freeze), so `_shared/genx-bbc-copykey.js` adds a clickable **COPY** button (top-left, in the GenX button style) that dispatches a synthetic `End`. jsbeeb listens for keydown on `document` and reads `event.which`/`keyCode` (no `isTrusted` check), so the synthetic key maps cleanly to COPY — the same synthetic-event trick the VICE RUN/STOP softkey uses. Included in both `bbcmicro/` and `bbcmaster/` dist pages.
+
 ## Bundle layout
 
 ```

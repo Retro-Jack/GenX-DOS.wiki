@@ -72,7 +72,7 @@ Most TRS-80 arcade games start with the **CLEAR** key, which has no obvious mode
 
 ## Save / load state
 
-sdltrs has a working save-state in C (`trs_state_save.c`), but it isn't wired to the page's save/load buttons yet — so the TRS-80 bundle ships with no buttons for now. The hooks are there for a future pass.
+sdltrs has a working save-state in C (`trs_state_save.c`), but it isn't wired to the page's save/load menus yet — so the TRS-80 bundle ships without them for now. The hooks are there for a future pass.
 
 ## Bundle layout
 

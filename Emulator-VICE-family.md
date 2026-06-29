@@ -87,6 +87,8 @@ Browsers capture `Esc` to exit pointer-lock or fullscreen *before* the libretro 
 
 All three dispatch a synthetic Escape keydown. Synthetic events bypass the browser's Esc-capture because they aren't real user gestures, so they reach VICE cleanly.
 
+The same file also adds a **RESTORE** soft button stacked under RUN/STOP (the C64-family NMI key; RUN/STOP + RESTORE soft-resets). libretro VICE maps RESTORE to `Page Up`, which the browser *doesn't* capture, so the button just dispatches a synthetic `Page Up` — no remap needed, and the physical key works too. RESTORE only appears on machines that have the key — C64, C128, VIC-20 and MAX (C64-family keyboards); the **Plus/4 and C16** (TED machines) have no RESTORE, so the button is omitted there while RUN/STOP stays.
+
 ## The C128 garbage-boot bug — and the framebuffer hack it retired (13/06/2026)
 
 For a while the C128 cold-booted to a screen of uninitialised-RAM garbage instead of the BASIC 7.0 banner — and it did so on the live site too, so it wasn't a local regression. The other VICE cores (x64/xvic/xplus4) booted fine; only **`vice_x128`** was affected. The mirrored `stable` x128 build was byte-identical to the current `cdn.emulatorjs.org/stable` one, so the bug was in the stable build itself.
