@@ -64,7 +64,7 @@ ElkJS's `keyboard.js` maps PC keys to the Electron matrix **by position**, so â€
 | DELETE       | `Backspace` | 8 |
 | ESCAPE       | `Esc` | 27 |
 
-Note COPY is **Home** here, not `End` as on jsbeeb, and there is **no** on-screen COPY button on the Electron bundle. Games scan by matrix position, so e.g. Hopper's "forwards" is the `:` `*` key = `'`. The gamedocs list the PC key for each affected title.
+Note COPY is **Home** here, not `End` as on jsbeeb, and there is **no** on-screen COPY button on the Electron bundle. Games scan by matrix position, so e.g. Snapper's "up" is the `:` `*` key = `'`. The gamedocs list the PC key for each affected title.
 
 ## Related
 
