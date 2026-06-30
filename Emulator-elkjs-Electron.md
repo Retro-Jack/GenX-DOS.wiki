@@ -36,7 +36,7 @@ Games map to a `games` object in `play.html`. `?game=KEY` triggers `elkjs.openFi
 
 ## The autoplay-policy workaround
 
-Browser autoplay policy prevents audio before user interaction. ElkJS's sound stays muted until the first keystroke. A one-shot `keydown` listener calls `elkjs.soundToggle()` on the first key press, then removes itself. The user hears nothing until they press a key (typically Enter at the title screen) — at which point sound kicks in and stays on.
+Browser autoplay policy starts the AudioContext suspended. ElkJS's `soundToggle()` resumes it only on its *first* call, so games could be left silent if nothing ever resumed the context. GenX adds an idempotent `elkjs.resumeAudio()` (resume + enable, no toggle) and `play.html` calls it on **every** real user gesture (`keydown` / `pointerdown` / `touchstart`), plus a staggered window.open-activation attempt on load. So sound starts the moment the user interacts. Output is mixed to **25%** in `sound.js`'s `fillBuffer` (`* 0.25`) — the raw ±1 square wave is otherwise painfully loud.
 
 ## Bundle layout
 
