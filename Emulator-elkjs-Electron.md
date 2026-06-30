@@ -43,13 +43,12 @@ Browser autoplay policy starts the AudioContext suspended. ElkJS's `soundToggle(
 ```
 systems/electron/
 ├── play.html            ← minimal wrapper
-├── elkjs.js             ← core emulator (with row-doubling display.js patch)
-├── jquery/jquery-1.9.1.min.js
-├── jquery/jquery-ui.min.js
+├── elkjs.js             ← core (+ display.js row-doubling & sound.js audio patches)
+├── processor.js / display.js / sound.js / keyboard.js / sheila.js / memory.js / tape.js / uef_file.js / …
+├── jquery/              ← jquery-1.9.1.js + jquery-ui-1.10.3.custom.min.js
+├── basic.rom, os.rom    ← Electron ROMs
 ├── controls.html
-├── games.json
-└── games/
-    └── *.uef            ← tape snapshots
+└── *_snap.uef           ← 7 memory-snapshot UEFs (the set ElkJS ships)
 ```
 
 ## The positional keyboard gotcha
