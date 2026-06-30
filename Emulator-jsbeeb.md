@@ -28,6 +28,20 @@ jsbeeb exposes the running machine as `window.processor`, and its own rewind fea
 
 The BBC's COPY key has no obvious PC equivalent — jsbeeb maps it to `End` (also Right-Ctrl / F11). Several BBC titles use it (e.g. **Manic Miner**'s "continue" after a freeze, the BBC's Delete = freeze), so `_shared/genx-bbc-copykey.js` adds a clickable **COPY** button (top-left, in the GenX button style) that dispatches a synthetic `End`. jsbeeb listens for keydown on `document` and reads `event.which`/`keyCode` (no `isTrusted` check), so the synthetic key maps cleanly to COPY — the same synthetic-event trick the VICE RUN/STOP keyboard remap uses. Included in both `bbcmicro/` and `bbcmaster/` dist pages.
 
+## The positional keyboard gotcha (`:` `*` `@`)
+
+jsbeeb's default layout (`keyLayout='physical'`) maps PC keys to BBC keys **by physical position, not by character**. So several BBC keys land somewhere a PC user wouldn't guess, and pressing the PC key that *prints* the same glyph gives the wrong BBC key:
+
+| BBC key | Press on PC | Why |
+|---------|-------------|-----|
+| `:` `*` | apostrophe `'` | `i(k.APOSTROPHE, O.COLON_STAR)` — PC `:` (Shift+`;`) gives BBC `+` instead |
+| `/` `?` | `/` | positional match, no surprise |
+| `@`     | `[` | `i(k.LEFT_SQUARE_BRACKET, O.AT)` |
+| COPY    | `End` (or the COPY button) | also Right-Ctrl / F11 |
+| `f0`    | `F10` | `f1`–`f9` are `F1`–`F9` |
+
+Games scan the key matrix by position, so Shift state doesn't matter — e.g. Citadel/Repton "up" is the `:` `*` key, which you press as `'`. The gamedocs spell out the PC key for every affected title.
+
 ## Bundle layout
 
 ```

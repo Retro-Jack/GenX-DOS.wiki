@@ -52,6 +52,20 @@ systems/electron/
     └── *.uef            ← tape snapshots
 ```
 
+## The positional keyboard gotcha
+
+ElkJS's `keyboard.js` maps PC keys to the Electron matrix **by position**, so — exactly like jsbeeb — a few keys aren't where a PC user would reach for them. The values are the `keyCode → { row, mask }` table in `keyboard.js`:
+
+| Electron key | Press on PC | keyCode |
+|--------------|-------------|---------|
+| `:` `*`      | apostrophe `'` | 222 |
+| `/` `?`      | `/` | 191 |
+| COPY         | `Home` | 36 (`/* copy = home */`) |
+| DELETE       | `Backspace` | 8 |
+| ESCAPE       | `Esc` | 27 |
+
+Note COPY is **Home** here, not `End` as on jsbeeb, and there is **no** on-screen COPY button on the Electron bundle. Games scan by matrix position, so e.g. Hopper's "forwards" is the `:` `*` key = `'`. The gamedocs list the PC key for each affected title.
+
 ## Related
 
 - [[Emulator-jsbeeb]] — sibling Acorn machine, different emulator
