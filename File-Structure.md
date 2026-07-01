@@ -87,7 +87,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | Emulator | Runtime | Wrapper | Game files |
 |----------|---------|---------|------------|
 | `bbcmicro/`, `bbcmaster/` | `dist/` (Vite build; a full copy in each) | the dist's own `index.html` (URL-driven; Master adds `?model=Master`) | `dist/discs/<publisher>/*.ssd` |
-| `electron/` | ElkJS pure-JS + jQuery | `play.html` (`?game=<key>`) | 7× `.uef` snapshots (the set ElkJS ships) |
+| `electron/` | ElkJS pure-JS + jQuery | `play.html` (`?game=<key>`) | 6× `.uef` snapshots (from the set ElkJS ships) |
 | `apple1/` | apple1js pure-JS | `play.html` (`?game=<key>`) | `tapes/*.js` |
 | `apple2/` | apple2js webpack dist | `play.html` (rewrites `?game=` → apple2js `?disk=`) | `json/disks/*.json` |
 | `jsnes/`  | EmulatorJS + FCEUmm libretro core | `play.html` (`?game=<key>`) | `roms/*.nes` |

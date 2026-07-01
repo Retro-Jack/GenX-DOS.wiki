@@ -57,7 +57,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → TANDY → COCO | XRoar | Tandy Color Computer |
 | HOMECOMP → TI99 | js99er (vanilla JS build) | |
 
-Each system menu lists 10 games (the Acorn Electron is the exception, with 7 — the full set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`; the Vectrex lists built-in Mine Storm as #11. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
+Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`; the Vectrex lists built-in Mine Storm as #11. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
 
 For the integration stories per emulator, see [[Emulators]].
 

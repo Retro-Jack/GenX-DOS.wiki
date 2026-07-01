@@ -48,7 +48,7 @@ systems/electron/
 ├── jquery/              ← jquery-1.9.1.js + jquery-ui-1.10.3.custom.min.js
 ├── basic.rom, os.rom    ← Electron ROMs
 ├── controls.html
-└── *_snap.uef           ← 7 memory-snapshot UEFs (the set ElkJS ships)
+└── *_snap.uef           ← 6 memory-snapshot UEFs (from the set ElkJS ships; Repton 2 dropped)
 ```
 
 ## The positional keyboard gotcha
