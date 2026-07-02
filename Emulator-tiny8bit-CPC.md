@@ -80,9 +80,9 @@ If no `?game=` URL param, skip `genxLoadGame()` (which fails on missing key by d
 
 ## A game-sourcing note
 
-TOSEC `.dsk` is the preferred source — period-correct for the 3-inch floppy CPC era. `.sna` snapshots boot faster but feel inauthentic. ("I prefer .dsk — this isn't a cartridge system.")
+`.dsk` is the preferred format — period-correct for the 3-inch floppy CPC era. `.sna` snapshots boot faster but feel inauthentic. ("I prefer .dsk — this isn't a cartridge system.")
 
-The 1985 *Sorcery* (Virgin) TOSEC release is French-only. We swapped in 1985's *Elite* (Firebird) for CPC instead. The C64 *Elite* had Lenslok copy-protection issues that needed a cracked release; the TOSEC CPC *Elite* dump is already cracked (autoboots via `run"ontherun` skipping the protection check), so no workaround needed.
+The 1985 *Sorcery* (Virgin) release is French-only, so we swapped in 1985's *Elite* (Firebird) for CPC instead — it autoboots via `run"ontherun`.
 
 ## What this taught us
 

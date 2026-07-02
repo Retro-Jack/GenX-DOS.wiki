@@ -70,16 +70,6 @@ A standard DOS 3.3 disk is 35 tracks × 16 sectors × 256 bytes = 143,360 bytes 
 
 Any one of those missing and the disk silently fails to load.
 
-## ROM sourcing
-
-The [4am Apple ][ preservation collection](https://archive.org/details/apple_ii_library_4am) is the cleanest source: each item ships a `00playable.dsk` (143,360 bytes, ready to mount, copy-protection removed). For titles 4am didn't crack — Karateka, etc. — TOSEC dumps work but may carry protection that breaks on first sector read.
-
-Finding what 4am preserved:
-
-```sh
-curl "https://archive.org/advancedsearch.php?q=collection:apple_ii_library_4am+AND+<title>&fl[]=identifier&fl[]=title&rows=10&output=json"
-```
-
 ## Menu codes
 
 Code names cap at 8 chars (this is a DOS terminal). Long titles get trimmed: CHOPLIFTR → CHOPLIFT, LODERUNR → LODERUN. The file key, the displayed code, and the link path's `?game=` value all have to match.

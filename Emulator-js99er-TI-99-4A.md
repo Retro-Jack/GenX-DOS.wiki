@@ -50,15 +50,6 @@ js99er can load three formats:
 
 We used `.rpk` because that's what the public archive serves.
 
-## Cart sourcing — the js99er.net mirror
-
-The Angular site's `assets/carts/` directory holds ~500 commercial + homebrew carts in `.rpk` format:
-
-- Direct URLs: `https://js99er.net/assets/carts/<filename>.rpk`
-- Filename index: `https://github.com/Rasmus-M/js99er-angular/blob/master/src/assets/carts/index.json`
-
-Filenames don't follow a single pattern. Some are slugified (`alpiner.rpk`, `parsec.rpk`); some have prefix tags (`im_microsurgeon.rpk` for Imagic, `se_buck_rogers.rpk` for Sega, `as_*` for Atarisoft); some use underscores (`ti_invaders.rpk`, `hunt_the_wumpus.rpk`, `munchman.rpk`). **Check `index.json` first** before assuming a filename.
-
 ## URL pattern
 
 `?game=<key>` is read directly by `play.html` and never rewritten, so the key is still in the URL when the deferred `genx-controls-link.js` runs and resolves `gamedocs/js99er/<key>.html` cleanly. Cart files live at `systems/js99er/carts/<key>.rpk` — rename on download to match the key.

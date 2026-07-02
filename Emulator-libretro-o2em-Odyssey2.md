@@ -80,7 +80,7 @@ The serialized blob is owned by a static `gx_buf` in C, so JS never needs `_mall
 
 ## BIOS
 
-`o2rom.bin`, 1024 bytes, MD5 `562d5ebf9e030a40d6fabfc2f33139fd`. Sourced from the BizHawk firmware archive on archive.org. Bundled under the same emulator-only-use precedent as the ColecoVision and Intellivision BIOSes. G7400/C52/JOPAC variants exist in the same archive (`O2_G7400_bios.bin`, `O2_PhillipsC52.bin`) if multi-region support is wanted later.
+`o2rom.bin`, 1024 bytes, MD5 `562d5ebf9e030a40d6fabfc2f33139fd`. Bundled under the same emulator-only-use precedent as the ColecoVision and Intellivision BIOSes. G7400/C52/JOPAC variants exist (`O2_G7400_bios.bin`, `O2_PhillipsC52.bin`) if multi-region support is wanted later.
 
 ## Bundle layout
 
