@@ -44,13 +44,12 @@ The same flow across every emulator:
 
 URL patterns vary per emulator. Each engine article documents its own.
 
-## DESKTOP vs PROMPT entries
+## PROMPT vs BASIC entries
 
 Every emulator's GAMES menu has a "boot a clean machine" entry as item N+1. Labels match what the user actually sees on boot:
 
 - **PROMPT** for `>` / `Ok` style command-line systems
 - **BASIC** for systems whose BASIC banner is the boot screen (`READY`, `Ready`, `READY.`)
-- **DESKTOP** for OS-driven machines (none currently — reserved for future 16-bit additions)
 
 All six VICE-family + 800XL bundles route through a small `empty.prg` for the BASIC entry; the PET (now under Skibo) uses the same `empty.prg` pattern via its own runtime; Spectrum, ZX81, and CPC pass no query at all (their emulators already drop to ROM BASIC with no software inserted).
 
@@ -75,7 +74,7 @@ Same recipe each time:
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy verbatim from any existing emulator page.
 4. **Write `play.html`** if the emulator needs a key-based launcher. Skip if the emulator's own page already accepts URL params (BBC, WebMSX, JSVecX patterns). The wrapper reads `?game=<key>`, fetches `games.json`, looks up `{title, rom}`, and boots the emulator with that ROM.
 5. **Bundle the ROMs** under `systems/<name>/<roms-dir>/`. External ROM sites generally don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
-6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the 45-char box format (see [[Customising the Filesystem]]) with 10 titles + a PROMPT/DESKTOP entry.
+6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the 45-char box format (see [[Customising the Filesystem]]) with 10 titles + a PROMPT or BASIC entry.
 
 ## Multi-model platforms
 
