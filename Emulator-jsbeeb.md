@@ -49,7 +49,7 @@ systems/bbcmicro/   (and an identical systems/bbcmaster/)
 ├── dist/
 │   ├── index.html              ← jsbeeb entry, used directly
 │   ├── assets/                 ← Vite-built bundle (this is most of jsbeeb)
-│   ├── discs/                  ← bundled disc images (full upstream set in each)
+│   ├── discs/                  ← bundled disc images (each bundle carries only its own menu's discs)
 │   ├── images/, sounds/        ← jsbeeb chrome
 │   ├── roms/                   ← BBC variant system ROMs (most unused)
 │   ├── teletext/               ← 21 MB Ceefax data, kept for completeness
