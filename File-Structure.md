@@ -7,10 +7,17 @@ genx-dos/
 ├── README.md                 one-page entry point
 ├── CHANGELOG.md
 ├── ATTRIBUTION.md            canonical record of every bundled third-party asset
+├── LICENSE.TXT               CC BY-NC 4.0 for the original work (third-party excluded)
+├── SECURITY.md               scope + private vulnerability reporting
 ├── serve.sh                  starts local http.server, opens browser
 ├── index.html                <meta refresh> to prompt/
 ├── favicon.ico
 ├── make_fonts.py             generates f12.N.png palette variants
+├── package.json / index.js   the npm package (@retro-jack/genx-dos)
+├── Dockerfile                the ghcr.io container image (site served by nginx)
+├── .github/                  publish-package workflow (release → ghcr + npm) + Dependabot config
+│
+├── docs/                     tech article + README screenshots + social-preview image
 │
 ├── prompt/                   the DOS terminal
 │   ├── index.html
@@ -42,6 +49,8 @@ genx-dos/
     │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
     │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock/Pause)
+    │                        + genx-savestate.js / genx-savestate-std.js (save/load slots → IndexedDB)
+    │                        + genx-bbc-copykey.js / genx-trs80-softkeys.js (COPY / CLEAR soft buttons)
     │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores
@@ -75,9 +84,9 @@ genx-dos/
     ├── plus4/               Commodore Plus/4   (EmulatorJS + VICE xplus4)
     ├── c128/                Commodore 128      (EmulatorJS + VICE x128 native mode)
     ├── coleco/              ColecoVision       (EmulatorJS + gearcoleco + BIOS)
-    ├── intv/       Intellivision      (jzIntv WASM + custom loader + BIOS)
+    ├── intv/                Intellivision      (jzIntv WASM + custom loader + BIOS)
     ├── odyssey2/            Magnavox Odyssey²  (libretro-o2em + custom SDL2 frontend + BIOS)
-    └── cpc/          Amstrad CPC        (floooh/chips-test tiny8bit CPC WASM)
+    └── cpc/                 Amstrad CPC        (floooh/chips-test tiny8bit CPC WASM)
 ```
 
 ## Per-emulator layout
@@ -104,7 +113,8 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `trs80/` | `sdltrs.js` + `sdltrs.wasm` (Level II ROM embedded) | `play.html` | `games/*.cmd` |
 | `js99er/` | vanilla-JS modules + `lib/` (jQuery + zip.js) | `play.html` (`.rpk` first, `.bin` fallback) | `carts/*.rpk` |
 | `atari400/`, `atari800/` | `atari800.js` + `atari800.wasm` (AltirraOS baked in; a full copy in each) | `play.html` (`?game=<key>`; 400 boots OS-B, 800XL boots OS-XL) | `roms/*.atr` + `*.rom` |
-| `pet`, `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
+| `pet/` | Thomas Skibo's pet2001 (vanilla JS, `pet2001/` modules) | `play.html` (`?game=<key>`, IEEE-488 PRG injection) | `games/*.prg` |
+| `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
 | `coleco/` | EmulatorJS + gearcoleco + `colecovision.rom` BIOS | `play.html` (`EJS_defaultControls` numpad remap) | `games/*.col` |
 | `cpc/` | floooh/tiny8bit CPC WASM | `play.html` (URL rewrite to sokol_args `?file=&input=`) | `games/*.dsk` |
 | `intv/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
