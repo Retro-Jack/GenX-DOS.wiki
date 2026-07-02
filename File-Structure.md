@@ -9,13 +9,15 @@ genx-dos/
 ├── ATTRIBUTION.md            canonical record of every bundled third-party asset
 ├── LICENSE.TXT               CC BY-NC 4.0 for the original work (third-party excluded)
 ├── SECURITY.md               scope + private vulnerability reporting
+├── CONTRIBUTING.md           local setup + PR ground rules
+├── CODE_OF_CONDUCT.md        Contributor Covenant 2.1
 ├── serve.sh                  starts local http.server, opens browser
 ├── index.html                <meta refresh> to prompt/
 ├── favicon.ico
 ├── make_fonts.py             generates f12.N.png palette variants
 ├── package.json / index.js   the npm package (@retro-jack/genx-dos)
 ├── Dockerfile                the ghcr.io container image (site served by nginx)
-├── .github/                  publish-package workflow (release → ghcr + npm) + Dependabot config
+├── .github/                  publish-package workflow (release → ghcr + npm), Dependabot config, issue/PR templates
 │
 ├── docs/                     tech article + README screenshots + social-preview image
 │
