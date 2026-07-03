@@ -11,7 +11,7 @@ When the page loads:
 1. `index.html` does an instant `<meta refresh>` to `prompt/`. The actual POST animation lives inside the prompt page.
 2. `prompt/index.html` is the DOS terminal. On load, `init()`:
    - renders the AMIBIOS POST — AMI logo, AMIBIOS header, CPU/coprocessor/memory test with animated 0000 → 8064 KB count, six device-detection lines streamed at 500 ms each, footer with BIOS ID
-   - pauses 5 seconds with the full POST on screen — and yes, the `Hit <DEL> if you want to run SETUP` prompt is live. Press Delete during the pause and you get the CMOS password box (white on BIOS blue). There is no password. Three wrong attempts and the box turns red with `System Halted!` — keyboard dead, reload to reboot. AMI would be proud.
+   - pauses 5 seconds with the full POST on screen — and yes, the `Hit <DEL> if you want to run SETUP` prompt is live. Press Delete during the pause and you get the CMOS password box (white on BIOS blue). There is no password. Esc backs out to the POST (pause re-armed, Delete still live), but three wrong attempts turn the box red with `System Halted!` — keyboard dead, reload to reboot. AMI would be proud.
    - clears, renders the System Configuration table
    - prints `Starting GenX-DOS . . .` and `Type "help" <enter> for assistance.`
    - calls `initTerminal()` which wires up the keyboard and runs `AUTOEXEC.BAT`
