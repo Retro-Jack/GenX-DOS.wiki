@@ -44,7 +44,7 @@ genx-dos/
 │   └── <platform>/          one HTML file per game, named by URL param key
 │
 └── systems/
-    ├── _shared/             shared CSS used by every gamedoc + controls.html (349 pages)
+    ├── _shared/             shared CSS used by every gamedoc + controls.html (348 pages)
     │                        + corner controls-link CSS/JS
     │                        + genx-frame.css (universal play.html page reset + .err/.loading)
     │                        + genx-noscript.css (no-JS overlay)
@@ -56,7 +56,7 @@ genx-dos/
     │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores
-    │                        (13 bundles share; saves ~25 MB vs per-bundle copies)
+    │                        (14 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
     ├── apple2/              Apple ][+          (copied from whscullin/apple2js)
     ├── bbcmicro/            BBC Micro          (jsbeeb, Model B — copied from mattgodbolt/jsbeeb)
@@ -70,7 +70,7 @@ genx-dos/
     ├── gamegear/            Sega Game Gear     (EmulatorJS + genesis_plus_gx — handheld)
     ├── msx1/                MSX1               (mirror of ppeccin/WebMSX, boots M=MSX1)
     ├── msx2/                MSX2               (full copy of the same WebMSX engine, boots M=MSX2)
-    ├── jsvecx/              Vectrex            (copied from DrSnuggles/jsvecx)
+    ├── sms/                 Sega Master System (EmulatorJS + genesis_plus_gx)
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
     ├── jtyone/              Sinclair ZX81      (copied from JtyOne)
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
@@ -108,7 +108,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `lynx/` | EmulatorJS + handy + `lynxboot.img` | `play.html` | `roms/*.lnx` |
 | `gamegear/` | EmulatorJS + genesis_plus_gx | `play.html` | `roms/*.gg` |
 | `msx1/`, `msx2/` | stock `wmsx.js` engine + our wrapper `index.html` (a full copy in each) | the bundle's own `index.html` (URL-driven; `&M=MSX1` / `&M=MSX2`) | `games/*.zip` |
-| `jsvecx/` | single-file minified `index.html` | `index.html?rom=…` (URL-driven) | `Commercial/*.bin` |
+| `sms/` | EmulatorJS + genesis_plus_gx | `play.html` (`?game=<key>`) | `roms/*.sms` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p` |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
@@ -122,7 +122,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `intv/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
 | `odyssey2/` | libretro-o2em + custom SDL2 frontend + `o2rom.bin` BIOS | `play.html` (uses shared `genxLoadGame()`) | `games/*.bin` |
 
-Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (bbcmicro, bbcmaster, msx1, msx2, jsvecx) take all their config via query string or hash and need no per-site wrapper.
+Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, rom}` (or `{title, bundle}`). The URL-driven emulators (bbcmicro, bbcmaster, msx1, msx2) take all their config via query string or hash and need no per-site wrapper.
 
 ## Notes on individual files
 

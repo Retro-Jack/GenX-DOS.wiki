@@ -1,6 +1,6 @@
 # Emulators
 
-19 emulators ship with GenX-DOS, driving 32 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
+18 emulators ship with GenX-DOS, driving 32 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Each one has its own story page — the table below is the index.
 
 ## The engines
 
@@ -18,7 +18,7 @@
 | [[Emulator-tiny8bit-CPC]] | Amstrad CPC |
 | [[Emulator-elkjs-Electron]] | Acorn Electron |
 | [[Emulator-js99er-TI-99-4A]] | TI-99/4A |
-| [[Emulator-jsvecx-Vectrex]] | GCE Vectrex |
+| [[Emulator-genesis-plus-gx-Game-Gear]] | Sega Master System + Game Gear (one genesis_plus_gx core) |
 | [[Emulator-apple1js]] | Apple I |
 | [[Emulator-jsbeeb]] | BBC Micro, BBC Master 128 |
 | [[Emulator-EmulatorJS-NES-FCEUmm]] | NES |
@@ -59,7 +59,7 @@ Every emulator directory has a `controls.html` documenting its keyboard / joysti
 
 **Per-game instruction pages** at `gamedocs/<platform>/<key>.html` replace `controls.html` when a game has researched gameplay instructions. The `genx-controls-link.js` script reads `?game=`, `?tape=`, or `?rom=` from the URL and routes to the matching gamedocs page, falling back to `controls.html` when no game param is present (prompt/BASIC entries).
 
-Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). The link sits in the entry HTML itself — `play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones (`bbcmicro`, `bbcmaster`, `msx1`, `msx2`, `jsvecx`). It's **not** in the virtual filesystem; the DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files.
+Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). The link sits in the entry HTML itself — `play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones (`bbcmicro`, `bbcmaster`, `msx1`, `msx2`). It's **not** in the virtual filesystem; the DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files.
 
 ## Adding a new emulator
 
@@ -72,7 +72,7 @@ Same recipe each time:
    - Hardcoded NetPlay / multiplayer relay servers — the former Javatari bundle had `SERVER_ADDRESS: "webmsx.azurewebsites.net/"` for keep-alive + WebSocket. Set the address to `""` so any guarded `address && …` short-circuits and the wss:// URL becomes invalid.
    - CSS web-font `@import` rules pointing at `fonts.googleapis.com` — jsbeeb's Vite-built CSS had a Lato import. Strip it; fall through to the system-font fallback unless the visual difference matters.
 3. **Add the standard `<noscript>` overlay** to every new HTML entry point — copy verbatim from any existing emulator page.
-4. **Write `play.html`** if the emulator needs a key-based launcher. Skip if the emulator's own page already accepts URL params (BBC, WebMSX, JSVecX patterns). The wrapper reads `?game=<key>`, fetches `games.json`, looks up `{title, rom}`, and boots the emulator with that ROM.
+4. **Write `play.html`** if the emulator needs a key-based launcher. Skip if the emulator's own page already accepts URL params (BBC and WebMSX patterns). The wrapper reads `?game=<key>`, fetches `games.json`, looks up `{title, rom}`, and boots the emulator with that ROM.
 5. **Bundle the ROMs** under `systems/<name>/<roms-dir>/`. External ROM sites generally don't set CORS for direct browser fetch, so wrappers can't pull at runtime — every byte must be on the same origin.
 6. **Wire `fs.js`**: each game's `.bat` gets a `link:` field pointing at the URL pattern above. Per-system `GAMES` menu follows the 45-char box format (see [[Customising the Filesystem]]) with 10 titles + a PROMPT or BASIC entry.
 
@@ -80,7 +80,7 @@ Same recipe each time:
 
 Some platforms host multiple machines under the same vendor — ATARI has 2600 / 7800 as siblings under CONSOLE and 400 / 800XL as siblings under HOMECOMP; MSX has MSX1 and MSX2; SINCLAIR has SPECTRUM and ZX81. The hierarchical pattern: a parent menu with `1.<MODEL1>` / `2.<MODEL2>` rows, each pointing into its own GAMES dir. See `prompt/javascript/fs.js` for the exact tree.
 
-Single-platform manufacturers (NES, INTV, CVISION, ODYSSEY2, VECTREX, COCO) sit directly under their CONSOLE or HOMECOMP parent — no manufacturer middle level.
+Single-platform manufacturers (NES, INTV, CVISION, ODYSSEY2, SMS, COCO) sit directly under their CONSOLE or HOMECOMP parent — no manufacturer middle level.
 
 Note: Atari 400 + 800XL run the **same atari800 engine** but ship as two self-contained bundles — `systems/atari400/` (boots OS-B) and `systems/atari800/` (boots OS-XL) — so each game's URL names the machine. MSX and BBC are split the same way: `msx1/`+`msx2/` and `bbcmicro/`+`bbcmaster/`.
 

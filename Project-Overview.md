@@ -27,7 +27,7 @@ Every visible character is its own `<div>`, styled with a CSS background-positio
 
 ## Save / load state
 
-Most bundles carry **save** / **load** controls (bottom-left); each opens a drop-up menu of **five save slots per game** — an instant in-browser snapshot of the running machine, held in memory and persisted to **IndexedDB** (keyed `platform:game:slot`) so the slots survive a reload, and different games are kept independent. The 13 EmulatorJS bundles drive the libretro cores' state API via `_shared/genx-savestate.js`; the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, CoCo, Odyssey², Atari 8-bit and Amstrad CPC — register a per-bundle `GenXStateAdapter` that `_shared/genx-savestate-std.js` wires to the same menus. Each engine reaches it differently (`processor.snapshotState()`, `WMSX.room.machine.saveState()`, XRoar's `write_snapshot`, the o2em `retro_serialize` rebuild, atari800's deferred `StateSav_*`, the cpc `cpc_save_snapshot` rebuild…), documented per page. Three (Odyssey², Atari 8-bit, Amstrad CPC) needed a WASM rebuild to expose state the stock build hid. The engines with no reachable state API (Apple, Electron, Spectrum, ZX81, Vectrex, Intellivision, PET) — plus the TRS-80, whose sdltrs has a built-in but unwired save-state — have no buttons.
+Most bundles carry **save** / **load** controls (bottom-left); each opens a drop-up menu of **five save slots per game** — an instant in-browser snapshot of the running machine, held in memory and persisted to **IndexedDB** (keyed `platform:game:slot`) so the slots survive a reload, and different games are kept independent. The 14 EmulatorJS bundles drive the libretro cores' state API via `_shared/genx-savestate.js`; the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, CoCo, Odyssey², Atari 8-bit and Amstrad CPC — register a per-bundle `GenXStateAdapter` that `_shared/genx-savestate-std.js` wires to the same menus. Each engine reaches it differently (`processor.snapshotState()`, `WMSX.room.machine.saveState()`, XRoar's `write_snapshot`, the o2em `retro_serialize` rebuild, atari800's deferred `StateSav_*`, the cpc `cpc_save_snapshot` rebuild…), documented per page. Three (Odyssey², Atari 8-bit, Amstrad CPC) needed a WASM rebuild to expose state the stock build hid. The engines with no reachable state API (Apple, Electron, Spectrum, ZX81, Intellivision, PET) — plus the TRS-80, whose sdltrs has a built-in but unwired save-state — have no buttons.
 
 ## The scope rule: 8-bit feel
 
@@ -37,9 +37,9 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-19 emulators ship under `systems/`, driving 32 sub-systems:
+18 emulators ship under `systems/`, driving 32 sub-systems:
 
-- Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Vectrex
+- Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Sega Master System
 - Handheld: Game Boy / Game Boy Color, Atari Lynx, Sega Game Gear
 - Apple: Apple I, Apple ][+
 - Acorn: BBC Micro, BBC Master 128 (same jsbeeb engine, shipped as two bundles — `bbcmicro/` boots Model B, `bbcmaster/` boots `?model=Master`), Electron
@@ -51,6 +51,6 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 - Texas Instruments: TI-99/4A
 - MSX: MSX1, MSX2
 
-Thirteen of these (the six VICE bundles, ColecoVision, NES, the Atari 2600, the Atari 7800, and the three handhelds — Game Boy/GBC, Lynx, Game Gear) share one copy of the EmulatorJS framework via `systems/_shared-ejs/`. Intellivision, Electron, Odyssey², and the PET stand alone — jzIntv, ElkJS, libretro-o2em, and Skibo's pet2001 respectively, each with its own custom loader.
+Fourteen of these (the six VICE bundles, ColecoVision, NES, the Atari 2600, the Atari 7800, the Sega Master System, and the three handhelds — Game Boy/GBC, Lynx, Game Gear) share one copy of the EmulatorJS framework via `systems/_shared-ejs/`. Intellivision, Electron, Odyssey², and the PET stand alone — jzIntv, ElkJS, libretro-o2em, and Skibo's pet2001 respectively, each with its own custom loader.
 
 See [[Emulators]] for the index and individual integration stories.

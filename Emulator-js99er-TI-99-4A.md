@@ -89,5 +89,4 @@ systems/js99er/
 
 ## Related
 
-- [[Emulator-jsvecx-Vectrex]] — same vanilla-JS, no-build-step approach
 - [[Emulators]] — index

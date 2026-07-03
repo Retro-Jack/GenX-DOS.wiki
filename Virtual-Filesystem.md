@@ -15,7 +15,7 @@ C:\
     │                     MSX (MSX1 / MSX2) / SINCLAIR (SPECTRUM / ZX81) /
     │                     TANDY (TRS80 / COCO) / TI99
     ├── CONSOLE\          ATARI (2600 / 7800) / CVISION / INTV / NES /
-    │                     ODYSSEY2 / VECTREX
+    │                     ODYSSEY2 / SMS
     └── HANDHELD\         GAMEBOY (Game Boy / Color) / LYNX / GAMEGEAR
 ```
 
@@ -28,7 +28,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | CONSOLE → NES | EmulatorJS + FCEUmm | dir name is `jsnes/` for legacy reasons |
 | CONSOLE → ATARI → 2600 | EmulatorJS + Stella | |
 | CONSOLE → ATARI → 7800 | EmulatorJS + ProSystem | dir name is `js7800/` for legacy reasons |
-| CONSOLE → VECTREX | DrSnuggles/jsvecx | built-in Mine Storm as #11 |
+| CONSOLE → SMS | EmulatorJS + genesis_plus_gx | Sega Master System |
 | CONSOLE → CVISION | EmulatorJS + gearcoleco | colecovision.rom BIOS bundled |
 | CONSOLE → INTV | jzIntv WASM | exec.bin + grom.bin BIOS bundled |
 | CONSOLE → ODYSSEY2 | libretro-o2em → WASM + custom SDL2 frontend | o2rom.bin BIOS bundled |
@@ -57,7 +57,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → TANDY → COCO | XRoar | Tandy Color Computer |
 | HOMECOMP → TI99 | js99er (vanilla JS build) | |
 
-Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`; the Vectrex lists built-in Mine Storm as #11. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
+Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
 
 For the integration stories per emulator, see [[Emulators]].
 
