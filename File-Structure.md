@@ -53,6 +53,8 @@ genx-dos/
     │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock/Pause)
     │                        + genx-savestate.js / genx-savestate-std.js (save/load slots → IndexedDB)
     │                        + genx-bbc-copykey.js / genx-trs80-softkeys.js (COPY / CLEAR soft buttons)
+    │                        + genx-gamepad-keys.js (USB pad → key events, per-bundle map)
+    │                        + favicon.ico / animated_favicon1.gif (site favicon, linked by every page)
     │                        + bezels/   PNG monitor frames (every platform now bezeled)
     │                        + textures/ 70s wallpaper tile (sitewide body background)
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores

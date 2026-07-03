@@ -111,3 +111,9 @@ systems/cpc/
 - [[Emulator-XRoar-CoCo]] — same emscripten Module pattern
 - [[Emulator-jzIntv-Intellivision]] — also custom loader, no EJS
 - [[Emulators]] — index
+
+## USB gamepad support (04/07/2026)
+
+The engine reads only keyboard/mouse, so pads come via our wrapper: `play.html` sets a `window.GenXGamepadMap` (arrows + Space) and loads the shared `systems/_shared/genx-gamepad-keys.js`, which polls pad 0 each frame and synthesizes the mapped KeyboardEvents on edges (idle pads emit nothing, so keyboard-driven games are unaffected). Games whose CPC original had a joystick option carry a `"joystick": true` flag in `games.json`; `play.html` forwards it as the sokol `joystick=true` arg so tiny8bit's emulated 9-pin port consumes the synthesized arrows/Space. First (and so far only) wired title: 3D Starstrike. The same shared shim is reusable by any other standalone engine — define a map, include the script.
+
+Also from the same session: the bezel now fills the full viewport height (the 120px wallpaper margin in the `.bezel-wrap` width cap was dropped — `calc(100dvh * 1502 / 992 * 1.05)`), which made the canvas noticeably more legible.
