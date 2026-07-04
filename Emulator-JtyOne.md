@@ -48,6 +48,16 @@ systems/jtyone/
     └── *.p / *.tap
 ```
 
+## USB gamepad support + key filtering (04-05/07/2026)
+
+The seven action games have per-game `window.GenXGamepadMap`s on the shared shim (the three typed-command games are keyboard by design). JtyOne listens on `document` and decodes `e.key` single chars with `e.keyCode` fallbacks, so the shim's defaults work unmodified. The pad-map block must run **before** the loader script, which rewrites the URL for the engine — and the rewrite now keeps `?game=` alongside `?tzx=` (deleting it raced the deferred shared controls-link script and could cost the gamedoc link).
+
+Because every ZX81 key is live BASIC (Space is BREAK), each action game also gets a **key allowlist**: a capture-phase listener swallows any key with no in-game function before the engine sees it. Games that define a quit key (3D Monster Maze's `A`) close the game tab via `window.close()` — prompt-launched windows are script-opened, so this is allowed; hand-typed URLs fall through to the tape's patched behaviour.
+
+## 3D Monster Maze tape surgery (05/07/2026)
+
+Working from a full disassembly, the intro's inverse-video keyword labels (STOP / LIST / CONT — keycap legends a PC keyboard doesn't have) were patched byte-for-byte in `tapes/monstmze.p.hex` to the real keys "A" / "K" / "C", and the program's two `NEW` tokens (0xE6) became `RUN` (0xF7), so no keypress can strand the player at a dead BASIC prompt. The .p.hex format is plain hex of the ZX81 memory image from 0x4009; display text uses the ZX81 charset (letters 0x26-0x3F, +0x80 for inverse), BASIC lines are big-endian line number + little-endian length + tokens. In-game keys (5 turn left, 7 forward, 8 turn right) were confirmed from the disassembly's game loop.
+
 ## Related
 
 - [[Emulator-JSSpeccy]] — sibling Sinclair machine

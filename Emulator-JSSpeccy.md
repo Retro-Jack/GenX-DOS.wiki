@@ -47,6 +47,17 @@ systems/jsspeccy/
     └── *.tap / *.tzx
 ```
 
+## USB gamepad support (04/07/2026)
+
+Per-game `window.GenXGamepadMap`s in `play.html` drive the shared `systems/_shared/genx-gamepad-keys.js` shim (pad 0 polled per frame, mapped keys synthesized on edges). Two engine quirks cost real debugging time:
+
+- **JSSpeccy re-binds its key listeners.** At machine start it calls `setKeyboardEventRoot()` onto the focusable app-container div it injects into `#jsspeccy` — synthetic events dispatched at `document` never reach a descendant's listeners, so the shim's `target` is a lazy function returning `document.querySelector('#jsspeccy > div')` (the div doesn't exist until the engine boots). This is also why the real keyboard only responds after a first click: focus.
+- **No public audio handle.** JSSpeccy creates its AudioContext internally with no resume-on-gesture, so direct-URL opens (no `window.open` activation) stayed silent. `play.html` patches the `AudioContext` constructor before the engine loads, captures every context, and resumes suspended ones on load and on real user gestures.
+
+Key decoding is `Tr[e.keyCode]` with an `e.key` string fallback (the fallback resolves `,`/`.` as Symbol Shift combos). The engine emulates **no joystick hardware** — no Kempston; PC arrows land on CAPS SHIFT+5/6/7/8, i.e. the cursor-joystick convention.
+
+All ten games were pad-verified in play (04/07/2026), which doubled as the bundle's first hands-on key audit: Chuckie Egg's documented `,`/`.`/A/Z were another platform's keys (real defaults 9/0/2/W, jump Z or M — Space does nothing), and Pssst / Sabre Wulf had up/down swapped relative to each other's docs. Jet Set Willy and Underwurlde also had their snapshots replaced (the old JSW stopped at a code-entry screen and reset; the old Underwurlde booted into a lives-cheat offer).
+
 ## Related
 
 - [[Emulator-JtyOne]] — sibling Sinclair machine

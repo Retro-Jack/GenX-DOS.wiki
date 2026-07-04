@@ -65,6 +65,10 @@ ElkJS's `keyboard.js` maps PC keys to the Electron matrix **by position**, so �
 
 Note COPY is **Home** here, not `End` as on jsbeeb, and there is **no** on-screen COPY button on the Electron bundle. Games scan by matrix position, so e.g. Snapper's "up" is the `:` `*` key = `'`. The gamedocs list the PC key for each affected title.
 
+## USB gamepad support (04/07/2026)
+
+Per-game `window.GenXGamepadMap`s in `play.html` on the shared `genx-gamepad-keys.js` shim. ElkJS reads `evt.keyCode` from `document.onkeydown`/`onkeyup`, exactly what the shim synthesizes — the one engine that needed no adaptation at all. Every game maps **Start** to its own title-screen key (Boxer and Starship Command were otherwise unstartable from a pad), and Elite gets the full six-button flight set with the vertical axis inverted (stick up climbs) — the house convention for flightsim-style games.
+
 ## Related
 
 - [[Emulator-jsbeeb]] — sibling Acorn machine, different emulator
