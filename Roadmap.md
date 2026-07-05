@@ -84,6 +84,7 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 - **Microvision** (1979) — split-CPU emulators don't pair with available ROMs
 - **Commodore CBM-II / B-series** (1982-84) — VICE cores exist but the library is ~5 commercial games + business productivity. Not enough content for a 10-entry bundle.
 - **Acorn Atom** — investigated, didn't meet quality bar.
+- **GCE / Milton Bradley Vectrex** (1982) — **shipped, then removed 04/07/2026** (replaced by the Sega Master System). The only browser core, jsvecx, has AY-3-8912 sound emulation that overruns tones and can't voice Spike's speech; confirmed against upstream jsvecx and the libretro `vecx` core, so it's the emulation lineage rather than a bundle bug, with no practical browser alternative. Fails the site's accuracy bar. Door reopens only if a browser Vectrex emulator with correct AY sound appears.
 
 ### Out of scope (16-bit, removed)
 - **Macintosh Plus** (`macplus/`) — removed 25/05/2026
