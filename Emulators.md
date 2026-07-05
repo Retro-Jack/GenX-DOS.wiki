@@ -18,20 +18,19 @@
 | [[Emulator-tiny8bit-CPC]] | Amstrad CPC |
 | [[Emulator-elkjs-Electron]] | Acorn Electron |
 | [[Emulator-js99er-TI-99-4A]] | TI-99/4A |
-| [[Emulator-genesis-plus-gx-Game-Gear]] | Sega Master System + Game Gear (one genesis_plus_gx core) |
 | [[Emulator-apple1js]] | Apple I |
 | [[Emulator-jsbeeb]] | BBC Micro, BBC Master 128 |
 | [[Emulator-EmulatorJS-NES-FCEUmm]] | NES |
 | [[Emulator-Stella]] | Atari 2600 |
 | [[Emulator-gambatte-Game-Boy]] | Game Boy, Game Boy Color |
 | [[Emulator-handy-Atari-Lynx]] | Atari Lynx |
-| [[Emulator-genesis-plus-gx-Game-Gear]] | Sega Game Gear |
+| [[Emulator-genesis-plus-gx-Game-Gear]] | Sega Master System + Game Gear (one genesis_plus_gx core) |
 | [[Emulator-EmulatorJS-7800-ProSystem]] | Atari 7800 |
 | [[Emulator-WebMSX]] | MSX, MSX2 |
 | [[Emulator-JSSpeccy]] | ZX Spectrum |
 | [[Emulator-JtyOne]] | ZX81 |
 
-Thirteen of these share one copy of the EmulatorJS framework at `systems/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, the Atari 2600 (Stella) bundle, the Atari 7800 (ProSystem) bundle, the Game Boy / GBC (gambatte) bundle, the Atari Lynx (handy) bundle, and the Sega Game Gear (genesis_plus_gx) bundle. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
+Fourteen of these share one copy of the EmulatorJS framework at `systems/_shared-ejs/` — the six VICE bundles, the Coleco bundle, the NES bundle, the Atari 2600 (Stella) bundle, the Atari 7800 (ProSystem) bundle, the Game Boy / GBC (gambatte) bundle, the Atari Lynx (handy) bundle, and the two Sega bundles — Master System and Game Gear — both on genesis_plus_gx. All the EJS-specific gotchas live in [[Emulator-VICE-family]]; the Coleco and NES articles assume that context and only document what's different.
 
 ## How a game launches
 
