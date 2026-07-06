@@ -50,7 +50,7 @@ systems/jtyone/
 
 ## USB gamepad support + key filtering (04-05/07/2026)
 
-The seven action games have per-game `window.GenXGamepadMap`s on the shared shim (the three typed-command games are keyboard by design). JtyOne listens on `document` and decodes `e.key` single chars with `e.keyCode` fallbacks, so the shim's defaults work unmodified. The pad-map block must run **before** the loader script, which rewrites the URL for the engine — and the rewrite now keeps `?game=` alongside `?tzx=` (deleting it raced the deferred shared controls-link script and could cost the gamedoc link).
+The seven action games have per-game `window.GenXGamepadMap`s on the shared shim (the four typed-command games — Black Crystal, City of Zion and 1K Chess's two openings — are keyboard by design). JtyOne listens on `document` and decodes `e.key` single chars with `e.keyCode` fallbacks, so the shim's defaults work unmodified. The pad-map block must run **before** the loader script, which rewrites the URL for the engine — and the rewrite now keeps `?game=` alongside `?tzx=` (deleting it raced the deferred shared controls-link script and could cost the gamedoc link).
 
 Because every ZX81 key is live BASIC (Space is BREAK), each action game also gets a **key allowlist**: a capture-phase listener swallows any key with no in-game function before the engine sees it. Games that define a quit key (3D Monster Maze's `A`) close the game tab via `window.close()` — prompt-launched windows are script-opened, so this is allowed; hand-typed URLs fall through to the tape's patched behaviour.
 

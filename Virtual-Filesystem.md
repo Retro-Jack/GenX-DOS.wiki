@@ -57,7 +57,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → TANDY → COCO | XRoar | Tandy Color Computer |
 | HOMECOMP → TI99 | js99er (vanilla JS build) | |
 
-Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`. MSX has 10 + 10 (MSX1 + MSX2 sub-menus).
+Each system menu lists 10 games (the Acorn Electron is the exception, with 6 — from the set ElkJS ships). Command-line machines add an 11th entry that boots a clean `PROMPT` / `BASIC`. MSX has 10 + 10 (MSX1 + MSX2 sub-menus). On the ZX81, the **1K Chess** slot opens a small sub-menu to pick the computer's opening — king's pawn or queen's pawn — the first per-game sub-menu in the tree.
 
 For the integration stories per emulator, see [[Emulators]].
 

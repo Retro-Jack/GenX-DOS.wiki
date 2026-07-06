@@ -44,7 +44,7 @@ genx-dos/
 │   └── <platform>/          one HTML file per game, named by URL param key
 │
 └── systems/
-    ├── _shared/             shared CSS used by every gamedoc + controls.html (348 pages)
+    ├── _shared/             shared CSS used by every gamedoc + controls.html (349 pages)
     │                        + corner controls-link CSS/JS
     │                        + genx-frame.css (universal play.html page reset + .err/.loading)
     │                        + genx-noscript.css (no-JS overlay)
