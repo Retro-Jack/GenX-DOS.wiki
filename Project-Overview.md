@@ -27,7 +27,7 @@ Every visible character is its own `<div>`, styled with a CSS background-positio
 
 ## Save / load state
 
-Most bundles carry **save** / **load** controls (bottom-left); each opens a drop-up menu of **five save slots per game** — an instant in-browser snapshot of the running machine, held in memory and persisted to **IndexedDB** (keyed `platform:game:slot`) so the slots survive a reload, and different games are kept independent. The 14 EmulatorJS bundles drive the libretro cores' state API via `_shared/genx-savestate.js`; the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, CoCo, Odyssey², Atari 8-bit and Amstrad CPC — register a per-bundle `GenXStateAdapter` that `_shared/genx-savestate-std.js` wires to the same menus. Each engine reaches it differently (`processor.snapshotState()`, `WMSX.room.machine.saveState()`, XRoar's `write_snapshot`, the o2em `retro_serialize` rebuild, atari800's deferred `StateSav_*`, the cpc `cpc_save_snapshot` rebuild…), documented per page. Three (Odyssey², Atari 8-bit, Amstrad CPC) needed a WASM rebuild to expose state the stock build hid. The engines with no reachable state API (Apple, Electron, Spectrum, ZX81, Intellivision, PET) — plus the TRS-80, whose sdltrs has a built-in but unwired save-state — have no buttons.
+Most bundles carry **save** / **load** controls (bottom-left); each opens a drop-up menu of **five save slots per game** — an instant in-browser snapshot of the running machine, held in memory and persisted to **IndexedDB** (keyed `platform:game:slot`) so the slots survive a reload, and different games are kept independent. The 14 EmulatorJS bundles drive the libretro cores' state API via `_shared/genx-savestate.js`; the standalone engines that expose a reachable save-state — TI-99/4A, BBC Micro/Master (mid-game, even Elite), MSX, CoCo, Odyssey², Atari 8-bit and Amstrad CPC — register a per-bundle `GenXStateAdapter` that `_shared/genx-savestate-std.js` wires to the same menus. Each engine reaches it differently (`processor.snapshotState()`, `WMSX.room.machine.saveState()`, XRoar's `write_snapshot`, the o2em `retro_serialize` rebuild, atari800's deferred `StateSav_*`, the cpc `cpc_save_snapshot` rebuild…), documented per page. Three (Odyssey², Atari 8-bit, Amstrad CPC) needed a WASM rebuild to expose state the stock build hid. The engines with no reachable state API (Apple, Electron, Spectrum, ZX81, Intellivision, PET) — plus the TRS-80, whose sdltrs has a built-in but unwired save-state, and the Model 100, which persists its battery-backed RAM to browser storage instead — have no buttons.
 
 ## The scope rule: 8-bit feel
 
@@ -37,7 +37,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 
 ## The lineup
 
-18 emulators ship under `systems/`, driving 32 sub-systems:
+19 emulators ship under `systems/`, driving 33 sub-systems:
 
 - Consoles: Atari 2600, Atari 7800, ColecoVision, Intellivision, NES, Magnavox Odyssey², Sega Master System
 - Handheld: Game Boy / Game Boy Color, Atari Lynx, Sega Game Gear
@@ -47,7 +47,7 @@ DOS is the prompt host. See [[Roadmap]] for the full in/out list and what's stil
 - Commodore: VIC-20, MAX, C64, C16, Plus/4, C128 (six sub-systems off four VICE libretro cores); PET on its own (Thomas Skibo's pet2001, vanilla JS)
 - Sinclair: ZX81, ZX Spectrum
 - Amstrad: CPC
-- Tandy: CoCo, TRS-80 Model I
+- Tandy: CoCo, TRS-80 Model I, TRS-80 Model 100
 - Texas Instruments: TI-99/4A
 - MSX: MSX1, MSX2
 

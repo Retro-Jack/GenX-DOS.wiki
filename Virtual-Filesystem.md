@@ -54,6 +54,7 @@ All 32 bundled sub-systems run their games locally — every byte of game data i
 | HOMECOMP → SINCLAIR → SPECTRUM | JSSpeccy 3 | |
 | HOMECOMP → SINCLAIR → ZX81 | JtyOne | |
 | HOMECOMP → TANDY → TRS80 | sdltrs (our own WASM build) | Model I; Level II BASIC ROM embedded |
+| HOMECOMP → TANDY → M100 | VirtualT (our core-only WASM build) | Model 100; live clock + battery-backed RAM |
 | HOMECOMP → TANDY → COCO | XRoar | Tandy Color Computer |
 | HOMECOMP → TI99 | js99er (vanilla JS build) | |
 
