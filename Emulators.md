@@ -1,6 +1,6 @@
 # Emulators
 
-18 emulator engines ship with GenX-DOS, driving 32 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Every engine — plus each libretro core the shared EmulatorJS framework hosts — has its own integration story, so the index below runs to more rows than the engine count: one row per story page.
+19 emulator engines ship with GenX-DOS, driving 33 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Every engine — plus each libretro core the shared EmulatorJS framework hosts — has its own integration story, so the index below runs to more rows than the engine count: one row per story page.
 
 ## The engines
 
@@ -8,6 +8,7 @@
 |---|---|
 | [[Emulator-XRoar-CoCo]] | Tandy Color Computer |
 | [[Emulator-sdltrs-TRS-80]] | Tandy TRS-80 Model I |
+| [[Emulator-VirtualT-Model-100]] | Tandy TRS-80 Model 100 |
 | [[Emulator-atari800]] | Atari 400, Atari 800XL |
 | [[Emulator-VICE-family]] | VIC-20, MAX, C64, C16, Plus/4, C128 |
 | [[Emulator-pet2001-Skibo]] | Commodore PET 2001 |
