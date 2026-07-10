@@ -62,9 +62,6 @@ See [[Emulators]] for the per-platform integration stories.
 
 ## ⏳ Still to go
 
-### Plausible (8-bit feel, browser emulator exists, would need an integration pass)
-- **Sega Master System** (genesis_plus_gx, same core as the shipped Game Gear) — 1985, Z80
-
 ### Out of scope under the 8-bit-feel rule
 Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 
