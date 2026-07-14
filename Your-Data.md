@@ -1,5 +1,3 @@
-# Your Data
-
 GenX-DOS is a **static site with no backend** — no accounts, no cookies, no analytics, and nothing you do is ever sent anywhere. A few things, though, are written to your browser's own **semi-permanent storage** (`localStorage` / IndexedDB) so they survive a reload or a return visit. This page is the complete list of what those are and when they're written.
 
 | Data | Where it's stored | When it's written | Which bundles |
