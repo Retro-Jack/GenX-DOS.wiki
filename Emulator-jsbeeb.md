@@ -1,10 +1,10 @@
 # jsbeeb — BBC Micro
 
-jsbeeb is Matt Godbolt's BBC Micro emulator. GenX-DOS ships it as **two self-contained bundles** — `systems/bbcmicro/` (Model B) and `systems/bbcmaster/` (Master 128, `?model=Master`) — so each game's URL names the machine it runs on rather than hiding the model behind a shared `systems/jsbeeb/` path. They're full copies of the same Vite build; the integration was mostly hands-off (jsbeeb is a polished web product in its own right), but each bundle is among the largest in the suite and has some scary-looking orphan situations that are actually load-bearing.
+jsbeeb is Matt Godbolt's BBC Micro emulator. GenX-DOS ships it as **two self-contained bundles** — `systems/bbcmicro/` (Model B) and `systems/bbcmaster/` (Master 128, `?model=Master`) — so each game's URL names the machine it runs on rather than hiding the model behind a shared `systems/jsbeeb/` path. They're full copies of the same Vite build — since rebuilt from our own [`Retro-Jack/jsbeeb`](https://github.com/Retro-Jack/jsbeeb) fork (jsbeeb 1.13.1) for a d-pad gamepad remap and a monitor-frame tweak. The core integration was hands-off (jsbeeb is a polished web product in its own right), but each bundle is among the largest in the suite and has some scary-looking orphan situations that are actually load-bearing.
 
 ## Where we started
 
-[jsbeeb](https://github.com/mattgodbolt/jsbeeb) is a Vite-built TypeScript bundle, GPL-3.0-or-later. Drop in the `dist/` directory verbatim, point `play.html` at `dist/index.html?disc=<url>`, done. There wasn't really an integration step — jsbeeb already supports per-machine URL parameters and direct disc loading. We just hosted the build.
+[jsbeeb](https://github.com/mattgodbolt/jsbeeb) is a Vite-built TypeScript bundle, GPL-3.0-or-later. Drop in the `dist/` directory verbatim, point `play.html` at `dist/index.html?disc=<url>`, done. There wasn't really an integration step — jsbeeb already supports per-machine URL parameters and direct disc loading. We just hosted the build. (We've since moved to a light fork for the d-pad gamepad remap — see the gamepad section below.)
 
 ## The bundle is 25 MB and most of it isn't orphan
 
@@ -27,6 +27,12 @@ jsbeeb exposes the running machine as `window.processor`, and its own rewind fea
 ## The COPY soft button
 
 The BBC's COPY key has no obvious PC equivalent — jsbeeb maps it to `End` (also Right-Ctrl / F11). Several BBC titles use it (as an in-game "continue" or action key; the BBC's Delete = freeze), so `_shared/genx-bbc-copykey.js` adds a clickable **COPY** button (top-left, in the GenX button style) that dispatches a synthetic `End`. jsbeeb listens for keydown on `document` and reads `event.which`/`keyCode` (no `isTrusted` check), so the synthetic key maps cleanly to COPY — the same synthetic-event trick the VICE RUN/STOP keyboard remap uses. Included in both `bbcmicro/` and `bbcmaster/` dist pages.
+
+## USB gamepad support (the fork)
+
+Standard-scheme games need nothing extra: jsbeeb natively maps a pad's d-pad to the BBC's `Z`/`X`/`'`/`/` steering keys, so titles like **Snapper** are pad-playable out of the box. The problem is digital games that use *other* keys — upstream jsbeeb hardwires the d-pad to those four keys with no remap hook, so a game with different controls couldn't drive the pad at all.
+
+The [`Retro-Jack/jsbeeb`](https://github.com/Retro-Jack/jsbeeb) fork (jsbeeb 1.13.1) adds four `GP.D12`–`GP.D15` cases, so a launch URL can bind the d-pad buttons to any BBC key. First wired: **Chuckie Egg** (`GP.FIRE=SPACE&GP.D12=A&GP.D13=Z&GP.D14=COMMA&GP.D15=PERIOD` — d-pad runs and climbs, any button jumps). The remap is a general improvement, offered back upstream on the fork's clean `gamepad-dpad-remap` branch; the only GenX-local fork change is the **CUB-monitor inset** (68→120px, for wallpaper breathing room), kept on the fork's build branch. Snapper (native scheme) and Elite (analogue stick) were verified unchanged by the rebuild. Local changes are logged in the fork's `GENX-CHANGES.md` and credited in [ATTRIBUTION.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/ATTRIBUTION.md).
 
 ## The positional keyboard gotcha (`:` `*` `@`)
 
