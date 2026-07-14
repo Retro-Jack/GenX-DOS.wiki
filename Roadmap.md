@@ -61,7 +61,7 @@ See [[Emulators]] for the per-platform integration stories.
 ## ⏳ Still to go
 
 ### Someday-maybe (parked, not committed)
-- **Research Machines RM 380Z** (1977) — early UK educational 8-bit (Z80). MAME has an `rm380z` driver, but no turn-key browser build exists — a WASM MAME port would be the route. Parked as low-priority.
+- **Research Machines RM 380Z** (1977) — RM's first machine and one of the first built for UK schools, predating the BBC Micro: a £7,000 card-cage box (~£56,000 in today's money) — S100-style IEEE bus, 2 MHz Z80 (not a Z80A), 64 K max, COS ROM monitor booting CP/M and RML Extended BASIC. **The library looks like the real blocker, not the build.** It was a teaching machine: the software is BASIC tutorials, teacher's packs, an assembler and CP/M tools rather than games, so the CBM-II rule below would apply unless a genuine ten-game library turns up — worth a proper survey before any build work. Emulation is MAME-only (`rm380z` driver, no turn-key browser build), so a WASM MAME port would be the route. Parked.
 
 ### Out of scope under the 8-bit-feel rule
 Listed for clarity — these are the 16-bit/32-bit transition and beyond.
