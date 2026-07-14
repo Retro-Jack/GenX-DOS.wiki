@@ -10,6 +10,7 @@
 - [Commands](Commands)
 - [Font System](Font-System)
 - [File Structure](File-Structure)
+- [Saved Data](Saved-Data)
 - [Customising the Filesystem](Customising-the-Filesystem)
 
 **Emulators**
