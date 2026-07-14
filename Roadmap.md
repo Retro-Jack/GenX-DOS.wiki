@@ -72,24 +72,26 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 ## ❌ Rejected (don't re-investigate without new information)
 
 ### Quality / hosting / library size
-- **Sinclair QL** (1984) — no turn-key bundle; sQLux build is ~4h project
+- **Research Machines RM 380Z** (1977) — surveyed 14/07/2026. RM's first machine and one of the first built for UK schools, predating the BBC Micro: a £7,000 card-cage CP/M box (~£56,000 in today's money) — S100-style IEEE bus, 2 MHz Z80 (not a Z80A), 64 K max, COS ROM monitor booting CP/M and RML Extended BASIC. **No games library exists** — the CBM-II rule, only harder. The fullest inventory anywhere ([vt100.net](https://vt100.net/rm/software/)) lists six games — Adventure, Startrek, Games Package, Wordsquare, Hike, Fives and Threes — all text, none held. MAME ships no software list for `rm380z` or `rm480z`, so nothing has ever been dumped. The dedicated archive at `rml380z.org` was abandoned in July 2012 with every section left an empty stub (its Games page is one line plus a system-disk image), and the domain is now dead. A collector with a school 380Z and its complete original software haul confirms he has no games for it. Emulation is MAME-only with no browser build, but the library settles it before that matters. Reopens only if a genuinely dumped games library surfaces.
+- **GCE / Milton Bradley Vectrex** (1982) — **shipped, then removed 04/07/2026** (replaced by the Sega Master System). The only browser core, jsvecx, has AY-3-8912 sound emulation that overruns tones and can't voice Spike's speech; confirmed against upstream jsvecx and the libretro `vecx` core, so it's the emulation lineage rather than a bundle bug, with no practical browser alternative. Fails the site's accuracy bar. Door reopens only if a browser Vectrex emulator with correct AY sound appears.
 - **Sinclair ZX80** (1980) — re-investigated 07/06/2026. ROMs OK. JtyOne ZX80 mode is broken (display-sync state machine never fires the keyboard scan). zame-dev's `js-zx8x` works correctly but ships without an SPDX licence header. Door stays open if either gets fixed.
+- **Acorn Atom** — removed 26/05/2026. Investigated as jsbeeb's Atom mode + tape files; didn't meet the quality bar, JS patch reverted.
+
+*Undated below: never shipped, so no commit dates them — all were recorded when this page was written (05/06/2026).*
+- **Sinclair QL** (1984) — no turn-key bundle; sQLux build is ~4h project
 - **Cambridge Z88** (1988) — OZvm is Java/C++ desktop only
 - **Sinclair NewBrain** (1982) — MAME driver broken (VFD doesn't get data)
 - **Sinclair MK14** (1977) — MAME-only, very obscure (256-byte RAM kit)
 - **Microvision** (1979) — split-CPU emulators don't pair with available ROMs
 - **Commodore CBM-II / B-series** (1982-84) — VICE cores exist but the library is ~5 commercial games + business productivity. Not enough content for a 10-entry bundle.
-- **Research Machines RM 380Z** (1977) — surveyed 14/07/2026. RM's first machine and one of the first built for UK schools, predating the BBC Micro: a £7,000 card-cage CP/M box (~£56,000 in today's money) — S100-style IEEE bus, 2 MHz Z80 (not a Z80A), 64 K max, COS ROM monitor booting CP/M and RML Extended BASIC. **No games library exists** — the CBM-II rule, only harder. The fullest inventory anywhere ([vt100.net](https://vt100.net/rm/software/)) lists six games — Adventure, Startrek, Games Package, Wordsquare, Hike, Fives and Threes — all text, none held. MAME ships no software list for `rm380z` or `rm480z`, so nothing has ever been dumped. The dedicated archive at `rml380z.org` was abandoned in July 2012 with every section left an empty stub (its Games page is one line plus a system-disk image), and the domain is now dead. A collector with a school 380Z and its complete original software haul confirms he has no games for it. Emulation is MAME-only with no browser build, but the library settles it before that matters. Reopens only if a genuinely dumped games library surfaces.
-- **Acorn Atom** — investigated, didn't meet quality bar.
-- **GCE / Milton Bradley Vectrex** (1982) — **shipped, then removed 04/07/2026** (replaced by the Sega Master System). The only browser core, jsvecx, has AY-3-8912 sound emulation that overruns tones and can't voice Spike's speech; confirmed against upstream jsvecx and the libretro `vecx` core, so it's the emulation lineage rather than a bundle bug, with no practical browser alternative. Fails the site's accuracy bar. Door reopens only if a browser Vectrex emulator with correct AY sound appears.
 
 ### Out of scope (16-bit, removed)
+- **Sega Genesis** (`genesis/`) — removed 05/06/2026; Motorola 68000 16-bit
 - **Macintosh Plus** (`macplus/`) — removed 25/05/2026
 - **Acorn Archimedes** (`archimedes-live/`) — removed 25/05/2026
 - **Atari ST** (`estyjs/`) — removed 25/05/2026
 - **Commodore Amiga 500** (`amiga/`) — removed 25/05/2026
-- **Atari 5200** — removed from menu tree
-- **Sega Genesis** (`genesis/`) — removed 05/06/2026; Motorola 68000 16-bit
+- **Atari 5200** — removed 11/05/2026 from the menu tree (an external-links platform, stripped in the self-hosting push)
 
 ---
 
