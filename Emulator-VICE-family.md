@@ -1,4 +1,4 @@
-# EmulatorJS + VICE — the whole Commodore family
+# VICE — the whole Commodore family
 
 The VICE-family bundle was the first time we leaned on [EmulatorJS](https://emulatorjs.org) as a host framework instead of integrating a standalone emulator. Six sub-systems (VIC-20, MAX, C64, C16, Plus/4, C128) share one copy of EmulatorJS and four VICE libretro cores in `systems/_shared-ejs/`. Every gotcha listed below was paid for at least once.
 

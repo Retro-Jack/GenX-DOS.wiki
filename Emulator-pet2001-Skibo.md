@@ -1,4 +1,4 @@
-# Skibo's pet2001 — Commodore PET in vanilla JS
+# Skibo's pet2001 — Commodore PET
 
 The PET originally shipped as the seventh member of the [[Emulator-VICE-family|VICE-family bundle]] under EmulatorJS. Every other VICE machine worked fine, but the PET sub-system's keyboard was unusable — pressing `Enter` produced `P`, letters scrambled, keys stuck, and there was a noticeable input delay. We migrated to Thomas Skibo's standalone [pet2001](http://www.skibo.net/6502/) emulator in June 2026 and the keyboard became boring (in a good way).
 

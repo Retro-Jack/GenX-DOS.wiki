@@ -1,4 +1,4 @@
-# EmulatorJS + FCEUmm — NES
+# FCEUmm — NES
 
 The NES bundle lives at `systems/jsnes/`. The directory name is a legacy artefact — the bundle migrated from bfirsh/jsnes to EmulatorJS + FCEUmm a while ago. The dir was kept to avoid forcing every `fs.js` link to change. If you're looking at the directory and wondering why an EmulatorJS bundle is named `jsnes/`, that's why.
 
