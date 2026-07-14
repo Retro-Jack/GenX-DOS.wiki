@@ -60,9 +60,6 @@ See [[Emulators]] for the per-platform integration stories.
 
 ## ⏳ Still to go
 
-### Someday-maybe (parked, not committed)
-- **Research Machines RM 380Z** (1977) — RM's first machine and one of the first built for UK schools, predating the BBC Micro: a £7,000 card-cage box (~£56,000 in today's money) — S100-style IEEE bus, 2 MHz Z80 (not a Z80A), 64 K max, COS ROM monitor booting CP/M and RML Extended BASIC. **The library looks like the real blocker, not the build.** It was a teaching machine: the software is BASIC tutorials, teacher's packs, an assembler and CP/M tools rather than games, so the CBM-II rule below would apply unless a genuine ten-game library turns up — worth a proper survey before any build work. Emulation is MAME-only (`rm380z` driver, no turn-key browser build), so a WASM MAME port would be the route. Parked.
-
 ### Out of scope under the 8-bit-feel rule
 Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 
@@ -82,6 +79,7 @@ Listed for clarity — these are the 16-bit/32-bit transition and beyond.
 - **Sinclair MK14** (1977) — MAME-only, very obscure (256-byte RAM kit)
 - **Microvision** (1979) — split-CPU emulators don't pair with available ROMs
 - **Commodore CBM-II / B-series** (1982-84) — VICE cores exist but the library is ~5 commercial games + business productivity. Not enough content for a 10-entry bundle.
+- **Research Machines RM 380Z** (1977) — surveyed 14/07/2026. RM's first machine and one of the first built for UK schools, predating the BBC Micro: a £7,000 card-cage CP/M box (~£56,000 in today's money) — S100-style IEEE bus, 2 MHz Z80 (not a Z80A), 64 K max, COS ROM monitor booting CP/M and RML Extended BASIC. **No games library exists** — the CBM-II rule, only harder. The fullest inventory anywhere ([vt100.net](https://vt100.net/rm/software/)) lists six games — Adventure, Startrek, Games Package, Wordsquare, Hike, Fives and Threes — all text, none held. MAME ships no software list for `rm380z` or `rm480z`, so nothing has ever been dumped. The dedicated archive at `rml380z.org` was abandoned in July 2012 with every section left an empty stub (its Games page is one line plus a system-disk image), and the domain is now dead. A collector with a school 380Z and its complete original software haul confirms he has no games for it. Emulation is MAME-only with no browser build, but the library settles it before that matters. Reopens only if a genuinely dumped games library surfaces.
 - **Acorn Atom** — investigated, didn't meet quality bar.
 - **GCE / Milton Bradley Vectrex** (1982) — **shipped, then removed 04/07/2026** (replaced by the Sega Master System). The only browser core, jsvecx, has AY-3-8912 sound emulation that overruns tones and can't voice Spike's speech; confirmed against upstream jsvecx and the libretro `vecx` core, so it's the emulation lineage rather than a bundle bug, with no practical browser alternative. Fails the site's accuracy bar. Door reopens only if a browser Vectrex emulator with correct AY sound appears.
 
