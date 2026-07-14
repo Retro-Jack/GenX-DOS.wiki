@@ -1,5 +1,3 @@
-# File Structure
-
 A tour of where things live in the repo. The shape is deliberately flat — no `src/` vs `dist/` distinction, no build outputs, no node_modules. Everything you see is what gets served.
 
 ```

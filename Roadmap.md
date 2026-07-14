@@ -1,5 +1,3 @@
-# Roadmap
-
 What we've shipped, what's next, and what we've ruled out. This page is the project's running ledger — when a candidate comes up, the answer is here.
 
 ## The scope rule: 8-bit feel

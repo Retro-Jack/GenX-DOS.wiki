@@ -1,5 +1,3 @@
-# Font System
-
 We don't use a webfont. Every character on screen is its own `<div>`, and CSS picks a 12×12 region of a sprite sheet to show the right glyph. This is more work than a single `<canvas>` would be, but it means each character can carry its own attributes (palette index, original value for command-line scanning, classnames for blinking cursor offset), which makes the terminal logic far simpler.
 
 ## The sprite sheets

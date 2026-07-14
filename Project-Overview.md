@@ -1,5 +1,3 @@
-# Project Overview
-
 GenX-DOS is a static page that recreates a 1990s DOS prompt in the browser. Visitors land on a fake AMIBIOS POST screen, get dropped into a `C:\>` prompt, and navigate numbered menus to launch emulated games — all running locally in the page.
 
 There's no server, no build step, no framework. The whole thing is HTML and JavaScript that runs straight out of GitHub Pages.

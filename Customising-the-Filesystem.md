@@ -1,5 +1,3 @@
-# Customising the Filesystem
-
 The virtual filesystem lives in `prompt/javascript/fs.js` as a JS array called `fs`. Every directory and every file is an object in that tree. No server, no database — edit the file, hard-refresh, the prompt picks up the change.
 
 ## What a node looks like

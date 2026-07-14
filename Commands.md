@@ -1,5 +1,3 @@
-# Commands
-
 The prompt understands a small subset of DOS commands. Commands are case-insensitive. Multiple commands can be chained with ` && ` (e.g. `cd\emulators && dir`).
 
 ## Navigation

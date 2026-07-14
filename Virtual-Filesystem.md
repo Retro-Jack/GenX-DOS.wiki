@@ -1,5 +1,3 @@
-# Virtual Filesystem
-
 The simulated `C:` drive lives in `prompt/javascript/fs.js` as a JS object tree. Every directory and file the user can `dir` is defined there. It's editable: change the file, hard-refresh, the prompt sees the new tree.
 
 ## Top-level layout
