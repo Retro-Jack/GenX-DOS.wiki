@@ -20,3 +20,4 @@
 **Read more**
 
 - [Feature article: Booting a Museum in a Browser Tab](https://github.com/Retro-Jack/GenX-DOS/blob/master/docs/tech_article.md)
+  — *"A museum that boots in a tab — and you're allowed to touch everything."*
