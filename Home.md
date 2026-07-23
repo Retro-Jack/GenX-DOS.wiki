@@ -20,7 +20,7 @@ This wiki is the long-form companion to the repo. The [README](https://github.co
 ## In the repo
 
 - [README.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/README.md) — quick start + layout summary
-- [Booting a Museum in a Browser Tab](https://github.com/Retro-Jack/GenX-DOS/blob/master/docs/tech_article.md) — the feature article. *"A museum that boots in a tab — and you're allowed to touch everything."*
+- [Booting a Museum in a Browser Tab](https://retro-jack.github.io/GenX-DOS/docs/tech_article.html) — the feature article. *"A museum that boots in a tab — and you're allowed to touch everything."*
 - [CHANGELOG.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/CHANGELOG.md) — release notes
 - [ATTRIBUTION.md](https://github.com/Retro-Jack/GenX-DOS/blob/master/ATTRIBUTION.md) — canonical record of every bundled third-party emulator, BIOS, ROM, bezel, and dependency
 - [Packages](https://github.com/Retro-Jack/GenX-DOS/packages) — the whole site published on each release as a container image (`ghcr.io/retro-jack/genx-dos`) and an npm package (`@retro-jack/genx-dos`)
