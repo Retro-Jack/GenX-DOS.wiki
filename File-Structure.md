@@ -10,7 +10,7 @@ genx-dos/
 ├── CONTRIBUTING.md           local setup + PR ground rules
 ├── CODE_OF_CONDUCT.md        Contributor Covenant 2.1
 ├── serve.sh                  starts local http.server, opens browser
-├── index.html                <meta refresh> to prompt/
+├── index.html                landing page (intro, spec sheet, links) → prompt/
 ├── favicon.ico
 ├── make_fonts.py             generates f12.N.png palette variants
 ├── package.json / index.js   the npm package (@retro-jack/genx-dos)
@@ -130,7 +130,7 @@ Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, 
 
 | File | Purpose |
 |------|---------|
-| `index.html` (repo root) | `<meta refresh>` to `prompt/` — the POST animation lives in the prompt page now |
+| `index.html` (repo root) | the landing page — intro, CP437 spec sheet, screenshots and links, with the way into `prompt/`; touch devices get a keyboard-required graphic instead |
 | `prompt/index.html` | Loads the JS modules in order, hosts the terminal `<div>` |
 | `prompt/img/ami-logo.png` | AMIBIOS POST splash logo |
 | `prompt/img/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
