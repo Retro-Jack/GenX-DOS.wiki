@@ -1,4 +1,4 @@
-19 emulator engines ship with GenX-DOS, driving 33 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Every engine — plus each libretro core the shared EmulatorJS framework hosts — has its own integration story, so the index below runs to more rows than the engine count: one row per story page.
+18 emulator engines ship with GenX-DOS, driving 33 sub-systems between them. Some of the integrations were one-liners; others took a week of trial and failure. Every engine — plus each libretro core the shared EmulatorJS framework hosts — has its own integration story, so the index below runs to more rows than the engine count: one row per story page.
 
 ## The engines
 
@@ -53,9 +53,9 @@ All six VICE-family + 800XL bundles route through a small `empty.prg` for the BA
 
 ## Controls reference pages
 
-Every emulator directory has a `controls.html` documenting its keyboard / joystick mapping. Same dark-amber DOS-flavoured style across all pages; the page-level CSS lives in `systems/_shared/genx-controls.css`.
+Every emulator directory has a `controls.html` documenting its keyboard / joystick mapping. Same dark-amber DOS-flavoured style across all pages; the page-level CSS lives in `systems/_shared/styles/genx-controls.css`.
 
-**Per-game instruction pages** at `gamedocs/<platform>/<key>.html` replace `controls.html` when a game has researched gameplay instructions. The `genx-controls-link.js` script reads `?game=`, `?tape=`, or `?rom=` from the URL and routes to the matching gamedocs page, falling back to `controls.html` when no game param is present (prompt/BASIC entries).
+**Per-game instruction pages** at `docs/games/<platform>/<key>.html` replace `controls.html` when a game has researched gameplay instructions. The `genx-controls-link.js` script reads `?game=`, `?tape=`, or `?rom=` from the URL and routes to the matching gamedocs page, falling back to `controls.html` when no game param is present (prompt/BASIC entries).
 
 Every emulator's main entry HTML carries a small bottom-right `controls` link (fixed position, semi-transparent, Wikipedia-style external-link SVG icon). The link sits in the entry HTML itself — `play.html` for the wrapped emulators, the upstream `index.html` for the URL-driven ones (`bbcmicro`, `bbcmaster`, `msx1`, `msx2`). It's **not** in the virtual filesystem; the DOS prompt's `dir` output shows only `.bat` launchers and menu scripts, never raw `.html` files.
 
@@ -85,7 +85,7 @@ Note: Atari 400 + 800XL run the **same atari800 engine** but ship as two self-co
 ## Testing changes
 
 ```sh
-./serve.sh        # or: python3 -m http.server 8765
+./GenX-DOS.sh        # or: python3 -m http.server 8765
 ```
 
 After editing `fs.js` or any emulator wrapper, hard-refresh the prompt page (Ctrl+Shift+R). Browsers aggressively cache `fs.js` between visits.

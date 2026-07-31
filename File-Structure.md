@@ -9,15 +9,19 @@ genx-dos/
 ├── SECURITY.md               scope + private vulnerability reporting
 ├── CONTRIBUTING.md           local setup + PR ground rules
 ├── CODE_OF_CONDUCT.md        Contributor Covenant 2.1
-├── serve.sh                  starts local http.server, opens browser
+├── GenX-DOS.sh / GenX-DOS.bat    local dev server (Linux / Windows), opens the landing page
 ├── index.html                landing page (intro, spec sheet, links) → prompt/
 ├── favicon.ico
-├── make_fonts.py             generates f12.N.png palette variants
-├── package.json / index.js   the npm package (@retro-jack/genx-dos)
-├── Dockerfile                the ghcr.io container image (site served by nginx)
-├── .github/                  publish-package workflow (release → ghcr + npm), Dependabot config, issue/PR templates
+├── build-portable.sh         builds the portable site (what the release zip + export contain)
+├── .github/                  issue/PR templates
 │
-├── docs/                     tech article + README screenshots + social-preview image
+├── docs/                     front-facing documentation (served)
+│   ├── article/             the feature article (index.html)
+│   ├── wiki/                self-hosted wiki (generated from wiki-src/)
+│   ├── wiki-src/            wiki markdown source + build.py generator
+│   ├── badges/             local README badge copies (no runtime network)
+│   ├── games/              per-game instruction pages — <platform>/<key>.html
+│   └── images/             landing/README screenshots + social card (genx-social.png)
 │
 ├── prompt/                   the DOS terminal
 │   ├── index.html
@@ -34,27 +38,17 @@ genx-dos/
 │   │   ├── commands.js       echo, cls, setcol, help
 │   │   └── init.js           entry point + AMIBIOS POST animation
 │   └── img/
-│       ├── ami-logo.png      AMIBIOS POST logo
-│       ├── f12.7.png         master sprite sheet (light grey)
-│       └── f12.<0-15>.png    CGA palette variants
-│
-├── gamedocs/                per-game instruction pages
-│   └── <platform>/          one HTML file per game, named by URL param key
+│       └── ami-logo.png      AMIBIOS POST logo   (f12.* sheets now live in systems/_shared/styles/VGA_font/)
 │
 └── systems/
-    ├── _shared/             shared CSS used by every gamedoc + controls.html (360 pages)
-    │                        + corner controls-link CSS/JS
-    │                        + genx-frame.css (universal play.html page reset + .err/.loading)
-    │                        + genx-noscript.css (no-JS overlay)
-    │                        + genx-game-loader.js (?game=KEY → games.json lookup helper)
-    │                        + genx-numlock-warn.js (NumLock-off banner for VICE bundles)
-    │                        + genx-vice-softkeys.js (RUN/STOP remap to Scroll Lock/Pause)
-    │                        + genx-savestate.js / genx-savestate-std.js (save/load slots → IndexedDB)
-    │                        + genx-bbc-copykey.js / genx-trs80-softkeys.js (COPY / CLEAR soft buttons)
-    │                        + genx-gamepad-keys.js (USB pad → key events, per-bundle map)
-    │                        + favicon.ico / animated_favicon1.gif (site favicon, linked by every page)
-    │                        + bezels/   PNG monitor frames (every platform now bezeled)
-    │                        + textures/ 70s wallpaper tile (sitewide body background)
+    ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (360 pages) + play.html
+    │   ├── genx-*.js        controls-link, game-loader, numlock-warn, vice-softkeys,
+    │   │                    savestate(-std), bbc-copykey, trs80-softkeys, gamepad-keys, repo-link
+    │   ├── styles/          all shared CSS (genx-controls/frame/noscript/savestate/controls-link.css)
+    │   │   └── VGA_font/    DOS-prompt CP437 sheets f12.<0-15>.png + make_fonts.py generator
+    │   ├── bezels/          PNG monitor frames (every platform now bezeled)
+    │   ├── textures/        70s wallpaper tile (sitewide body background)
+    │   └── favicon.ico / animated_favicon1.gif   site favicon, linked by every page
     ├── _shared-ejs/         shared EmulatorJS framework + 4 VICE cores + gearcoleco + FCEUmm + Stella + gambatte + handy + genesis_plus_gx + prosystem cores
     │                        (14 bundles share; saves ~25 MB vs per-bundle copies)
     ├── apple1/              Apple I            (copied from scullin/apple1js)
@@ -133,7 +127,7 @@ Each `play.html`-based emulator has a `games.json` mapping `<key>` → `{title, 
 | `index.html` (repo root) | the landing page — intro, CP437 spec sheet, screenshots and links, with the way into `prompt/`; touch devices get a keyboard-required graphic instead |
 | `prompt/index.html` | Loads the JS modules in order, hosts the terminal `<div>` |
 | `prompt/img/ami-logo.png` | AMIBIOS POST splash logo |
-| `prompt/img/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
-| `prompt/img/f12.<N>.png` | Pre-tinted variant for CGA palette index N |
-| `make_fonts.py` | One-shot PIL script that tints `f12.7.png` into the other variants |
-| `serve.sh` | `python3 -m http.server 8765` wrapper that also opens the browser |
+| `systems/_shared/styles/VGA_font/f12.7.png` | 192×192 px, 16×16 grid of 12×12 px CP437 glyphs (light grey) |
+| `systems/_shared/styles/VGA_font/f12.<N>.png` | Pre-tinted variant for CGA palette index N |
+| `systems/_shared/styles/VGA_font/make_fonts.py` | One-shot PIL script that tints `f12.7.png` into the other variants (run it from beside the sheets) |
+| `GenX-DOS.sh` / `GenX-DOS.bat` | Local dev server for Linux / Windows — `python3 -m http.server` wrapper that finds a free port, opens the landing page, and stops when the browser window closes |

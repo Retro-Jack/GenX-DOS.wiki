@@ -3,8 +3,8 @@ We don't use a webfont. Every character on screen is its own `<div>`, and CSS pi
 ## The sprite sheets
 
 ```
-prompt/img/f12.7.png         master  (light grey on transparent)
-prompt/img/f12.<0..15>.png   per-CGA-colour variants
+systems/_shared/styles/VGA_font/f12.7.png         master  (light grey on transparent)
+systems/_shared/styles/VGA_font/f12.<0..15>.png   per-CGA-colour variants
 ```
 
 Each sheet is 192×192 px — a 16×16 grid of 12×12 px CP437 glyphs, indexed by character code 0–255.
@@ -28,7 +28,7 @@ plus two utility classes:
 
 ```html
 <div class="font f-65"
-     style="background-color:#000000; background-image:url(img/f12.7.png)"
+     style="background-color:#000000; background-image:url(../systems/_shared/styles/VGA_font/f12.7.png)"
      v="A"></div>
 ```
 
@@ -67,4 +67,4 @@ Active colours live in `txtPal = { bg, fg }` (indices into the table below). Cha
 
 ## Regenerating colour variants
 
-`make_fonts.py` (in the repo root) takes `f12.7.png` and writes the other 15 variants by re-tinting the alpha channel. Run it after editing the master sheet.
+`make_fonts.py` (in `systems/_shared/styles/VGA_font/`, beside the sheets) takes `f12.7.png` and writes the other 15 variants by re-tinting the alpha channel. Run it after editing the master sheet.
