@@ -78,7 +78,19 @@ sdltrs uses the **software** video path (`SDL_GetWindowSurface` / `SDL_UpdateWin
 
 ## Why `.cmd`, not disk images
 
-The lineup is 10 self-contained `.cmd` arcade games (Big Five Software / Adventure International). Disk boot was investigated and dropped: the RetroStore `disk_0.*` images aren't bootable system disks (the games ship as `command.CMD` to run on a bare machine), and a bare machine with a non-bootable disk hangs on the black FDC boot-wait. The `.cmd`-as-positional-arg path sidesteps boot entirely.
+The lineup is 10 self-contained `.cmd` arcade games (Big Five Software, Adventure International, Cornsoft Group). Disk boot was investigated and dropped: the RetroStore `disk_0.*` images aren't bootable system disks (the games ship as `command.CMD` to run on a bare machine), and a bare machine with a non-bootable disk hangs on the black FDC boot-wait. The `.cmd`-as-positional-arg path sidesteps boot entirely.
+
+### The self-contained build is the thing to check
+
+**Eliminator was dropped in August 2026 and replaced with Space Castle**, and the reason is worth recording because it will come up again.
+
+Eliminator had been shipping dead — a black screen, on the Model I before the Model III swap and after it. The file itself was fine: 56 contiguous load blocks, a sensible entry point, every byte accounted for. Chasing it turned up three things:
+
+- Our copy is **byte-identical to RetroStore's `command.CMD`** for that title, so the self-contained conversion is broken at source, not here.
+- The **genuine binary needs a DOS**. Both public-domain discs — the Model I TRSDOS one and the Model III LDOS one — carry the identical 13 973-byte build, loading `83EC–B9A1`, above where the DOS sits. Extracted by hand and tried on a bare machine it loads, runs, and then fills the screen with garbage.
+- **It is not a model-compatibility problem.** That build was run as a Model I and as a Model III: same failure, byte for byte the same picture. There is no separate Model III build to find.
+
+So the rule for adding a title here: a `.cmd` that loads **low**, below where a DOS would be, is a bare-machine build and will work. One that loads high wants a DOS we do not provide, however clean its structure looks. Structural validity says nothing about it — the broken one parsed perfectly.
 
 > Sourcing note: RetroStore's RPC (`retrostore.org/rpc?m=pubapplist` → `downloadapp?appId=…`) yields a ZIP with the self-contained `command.CMD` plus a disk image; we keep the `.cmd`.
 
