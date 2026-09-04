@@ -62,7 +62,7 @@ genx-dos/
 │       └── ami-logo.png      AMIBIOS POST logo   (f12.* sheets now live in systems/_shared/styles/VGA_font/)
 │
 └── systems/
-    ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (360 pages) + play.html
+    ├── _shared/             shared JS + CSS + assets for every gamedoc + controls.html (361 pages) + play.html
     │   ├── genx-*.js        controls-link, game-loader, numlock-warn, vice-softkeys,
     │   │                    apple2-flipdisk (two-sided disks),
     │   │                    atari-console (OPTION/SELECT/START buttons),
@@ -95,6 +95,7 @@ genx-dos/
     ├── msx1/                MSX1               (mirror of ppeccin/WebMSX, boots M=MSX1)
     ├── msx2/                MSX2               (full copy of the same WebMSX engine, boots M=MSX2)
     ├── sms/                 Sega Master System (EmulatorJS + genesis_plus_gx)
+    ├── jsvecx/              GCE Vectrex (JSVecX, our fork — speech DAC added)
     ├── jsspeccy/            Sinclair Spectrum  (copied from gasman/JSSpeccy 3)
     ├── jtyone/              Sinclair ZX81      (copied from JtyOne)
     ├── xroar/               Tandy CoCo         (copied from 6809.org.uk/xroar)
@@ -109,7 +110,6 @@ genx-dos/
     ├── c64/                 Commodore 64       (EmulatorJS + VICE x64)
     ├── c16/                 Commodore 16       (EmulatorJS + VICE xplus4 in c16pal mode)
     ├── plus4/               Commodore Plus/4   (EmulatorJS + VICE xplus4)
-    ├── c128/                Commodore 128      (EmulatorJS + VICE x128 native mode)
     ├── coleco/              ColecoVision       (EmulatorJS + gearcoleco + BIOS)
     ├── intv/                Intellivision      (jzIntv WASM + custom loader + BIOS)
     ├── odyssey2/            Magnavox Odyssey²  (libretro-o2em + custom SDL2 frontend + BIOS)
@@ -134,6 +134,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `gamegear/` | EmulatorJS + genesis_plus_gx | `play.html` | `roms/*.gg` |
 | `msx1/`, `msx2/` | stock `wmsx.js` engine + our wrapper `index.html` (a full copy in each) | the bundle's own `index.html` (URL-driven; `&M=MSX1` / `&M=MSX2`) | `games/*.zip` |
 | `sms/` | EmulatorJS + genesis_plus_gx | `play.html` (`?game=<key>`) | `roms/*.sms` |
+| `jsvecx/` | JSVecX (our fork) | `play.html` (`?game=<key>`) | `games/*.bin` + `overlays/*.png` |
 | `jsspeccy/` | `jsspeccy/jsspeccy.js` + WASM Z80 in Web Worker | `play.html` | `games/*.z80`/`*.tap` |
 | `jtyone/` | `zx81_emu.js` + `roms/zx81.rom` | `play.html` | `tapes/*.p` |
 | `xroar/` | `xroar.js` + `xroar.wasm` + 9 system ROMs | `play.html` | `roms/*.ccc` |
@@ -142,7 +143,7 @@ Every emulator-specific page can be told in one row. Where there's an integratio
 | `js99er/` | vanilla-JS modules + `lib/` (jQuery + zip.js) | `play.html` (`.rpk` first, `.bin` fallback) | `carts/*.rpk` |
 | `atari400/`, `atari800/` | `atari800.js` + `atari800.wasm` (a full copy in each) | `play.html` (`?game=<key>`; 400 boots OS-B, 800XL boots OS-XL, both from genuine Atari ROMs in `roms/`) | `roms/*.atr` + `*.rom` |
 | `pet/` | Thomas Skibo's pet2001 (vanilla JS, `pet2001/` modules) | `play.html` (`?game=<key>`, IEEE-488 PRG injection) | `games/*.prg` |
-| `vic20`, `max`, `c64`, `c16`, `plus4`, `c128` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
+| `vic20`, `max`, `c64`, `c16`, `plus4` | EmulatorJS framework + VICE libretro core (shared) | `play.html` (per-game `model`/`video` overrides) | `games/*.prg`/`*.d64`/`*.crt` |
 | `coleco/` | EmulatorJS + gearcoleco + `colecovision.rom` BIOS | `play.html` (`EJS_defaultControls` numpad remap) | `games/*.col` |
 | `cpc/` | floooh/tiny8bit CPC WASM | `play.html` (URL rewrite to sokol_args `?file=&input=`) | `games/*.dsk` |
 | `intv/` | jzIntv WASM + `exec.bin` + `grom.bin` BIOS | `play.html` (calls `Module.launchJzintv()`) | `games/*.int` |
