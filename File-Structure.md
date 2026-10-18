@@ -5,7 +5,8 @@ genx-dos/
 ├── README.md                 one-page entry point
 ├── CHANGELOG.md
 ├── ATTRIBUTION.md            canonical record of every bundled third-party asset
-├── LICENSE.TXT               CC BY-NC 4.0 for the original work (third-party excluded)
+├── LICENSE.TXT               the two licences the original work is under (third-party excluded)
+├── COPYING                   GPL-3.0 text, for the emulator-facing glue
 ├── SECURITY.md               scope + private vulnerability reporting
 ├── REMOVAL.md                removal upon request: what it covers, and how to ask
 ├── CONTRIBUTING.md           local setup + PR ground rules
@@ -22,6 +23,9 @@ genx-dos/
 │                             each goes (ships in the release zip only)
 ├── check-doc-counts.sh       verifies the counts quoted in the docs and on the social card
 │                             still match the tree, and that no doc still names a renamed file
+├── _paddiag.html             gamepad probe — reads the Gamepad API and prints what the
+│                             browser reports, for working out a pad's button numbering.
+│                             Repo only: build-portable.sh excludes it from the ship
 ├── tools/                   developer tooling — excluded from the shipping file set
 │   ├── beautify-glue.sh     formats the Emscripten glue we compile ourselves and adds a
 │   │                        provenance banner; upstream-built glue is left alone
@@ -60,7 +64,8 @@ genx-dos/
 │   ├── wiki.css             the wiki frame only: sidebar, top bar, search
 │   ├── error.css            404/403/500 layout — kept out of the pages so the
 │   │                        three cannot drift, and so they need no inline styles
-│   └── fonts/               self-hosted woff2 — Michroma, IBM Plex Mono, VGA437
+│   └── fonts/               self-hosted — Michroma and IBM Plex Mono as woff2,
+│                             VGA437 as woff (the only format it ships in)
 │
 ├── prompt/                   the DOS terminal
 │   ├── index.html
